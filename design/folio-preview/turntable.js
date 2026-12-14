@@ -52,7 +52,7 @@ const objects=games.map((game,i)=>{
 const count=N,dist=23,view=2*dist*Math.tan(Math.PI/15);
 let lastTap=0,raised=-1,shown=-1,logged=0;
 const readout=$('#readout'),hint=$('.hint');
-readout.innerHTML='<button aria-label="上一张">‹</button><span></span><span></span><button aria-label="下一张">›</button>';
+const title=readout.querySelector('strong'),counter=readout.querySelector('.pageCount');
 const [back,forward]=readout.querySelectorAll('button');
 function size(){
  const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -98,8 +98,8 @@ function render(now){
  const selected=mod(Math.round(position));
  if(shown!==selected){
    shown=selected;
-   readout.children[1].textContent=games[shown].title;
-   readout.children[2].textContent=(shown+1)+' / '+N;
+   title.textContent=games[shown].title;
+   counter.textContent=String(shown+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
 
  }
  // 停稳后才翻动右页。经过其他插槽只更新转盘下方的索引。

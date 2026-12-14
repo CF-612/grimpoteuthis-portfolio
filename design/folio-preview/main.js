@@ -26,11 +26,19 @@ const entries=[
  ['在失去光明的世界里，遇见离灯。','十人以上','人物美术','冒险','Bunana 小队']
 ];
 const originalFiles=window.portfolioData.games;
-const awards=['最佳演出奖、优胜奖','国赛一等奖','TapTap 年度参展入选','GGJ 现场人气第一名','','省赛三等奖','高校极限开发优胜奖',''];
+// 页签在各自纸面内独立定位，不随抽卡、筛选或排序左右翻转。
+const fileNotes=[
+ ['right',22,'流程与关卡','统筹整体流程，设计最后一关，撰写全部剧情和对白，负责版本整合。'],
+ ['left',96,'角色与动作','绘制猎手和护卫的角色动作、半身像、遗物图标及部分宣传素材。'],
+ ['left',5,'桌面规则','吞噬软件能获得能力，内存占用也会影响移动速度。'],
+ ['right',92,'视角与遮挡','切换墙面检查遮挡，用胶带固定家具，让房间经得起查房。'],
+ ['right',0,'创作缘起','为纪念宠物兔而作。策划案记录了跳跃机制和夜间城市的谜题流程。'],
+ ['left',31,'修复流程','从村口柴房到宗祠，规划材料合成、拖拽修复和建筑知识反馈。'],
+ ['right',58,'72 小时开发','从怪物草图到正式形象，档案还收录了过场、结局与技能树界面。'],
+ ['left',80,'人物美术','离灯的立绘与跳跃切片，以及第二关祭司和尾王的设计。']
+];
 function populate(i){
  const holder=drawers[i].querySelector('.tabs'),ids=lists[i];
- // 纸张、页签和卡片共用开口坐标。抽卡仅改变卡片本身的位移。
- const centers=[72,34,77,25,66,28,74,22];
  holder.parentElement.style.setProperty('--rows',ids.length);
  holder.replaceChildren(...ids.map((id,j)=>{
   const g=games[id],s=document.createElement('div'),info=entries[id];
@@ -39,30 +47,45 @@ function populate(i){
   const genre=old?.tags.join(' · ')||info[3];
   const role=old?.role||info[2];
   const summary=old?.summary||info[0];
-  s.className='sheet '+(j%2?'onLeft':'onRight');
-  s.style.setProperty('--depth',j+1);
+  const [side,place,topic,note]=fileNotes[id];
+  const credits=old?.recognition?.map(a=>a.text) || (id===0?['网易游戏雷火 × 三教杯 · 优胜奖、最佳演出奖']:id===1?[info[4]]:[]);
+  const key='project-card-'+i+'-'+id;
+  // 首层右缘为拉绳留位，单独打开年份抽屉时也适用。
+  s.className='sheet '+(j===0?'right':side);
   s.style.setProperty('--row',j);
   s.style.setProperty('--paper',papers[id]);
-  const center=g.title.length>7?(j%2?26:72):centers[j];
-  s.style.setProperty('--center',center+'%');
-  s.innerHTML='<button class="tab"><img alt="" src="'+g.src+'"><span>'+g.title+'</span><b aria-hidden="true"></b></button>'+
-   '<div class="pocket"><div class="flag off">'+
-     '<button class="putBack" aria-label="收起《'+g.title+'》卡片"></button>'+
-     '<img alt="'+g.title+'封面" src="'+g.src+'">'+
-     '<div class="fileInfo"><em>'+genre+'</em><strong>'+role+'</strong><span>'+info[1]+' · '+platform+'</span>'+
-     (awards[id]?'<i>'+awards[id]+'</i>':'')+
-     '<button class="readFile" data-game="'+id+'" aria-label="查看《'+g.title+'》作品档案">查看作品档案</button></div>'+
-   '</div></div>'+
-   '<button class="synopsis" data-game="'+id+'" aria-label="阅读《'+g.title+'》游戏档案">'+summary+'</button>';
-  const tab=s.querySelector('.tab'),card=s.querySelector('.flag');
+  s.style.setProperty('--place',place+'%');
+  s.innerHTML=`
+    <div class="folderFace">
+      <button class="tab" aria-controls="${key}"><img alt="" src="${g.src}"><span>${g.title}</span><b aria-hidden="true"></b></button>
+      <div class="fileFacts">
+        <div class="byline"><strong>${role}</strong><span>${genre}　/　${info[1]}　/　${platform}</span></div>
+        <p class="synopsis">${summary}</p>
+        ${credits.map(text=>'<p class="credit">'+text+'</p>').join('')}
+      </div>
+    </div>
+    <div class="pocket">
+      <button class="resting" data-game="${id}" aria-label="查看《${g.title}》作品档案"><img alt="" src="${g.src}"></button>
+      <div class="flag off" id="${key}" role="group" aria-label="${g.title}项目卡">
+        <button class="coverArt" data-game="${id}" aria-label="打开《${g.title}》作品档案"><img alt="${g.title}封面" src="${g.src}"></button>
+        <div class="fileInfo"><strong>${topic}</strong><p>${note}</p></div>
+        <div class="fileActions">
+          <button class="readFile" data-game="${id}">查看作品档案</button>
+          <button class="putBack" aria-label="收起《${g.title}》卡片">收起</button>
+        </div>
+      </div>
+    </div>`;
+  const tab=s.querySelector('.tab'),card=s.querySelector('.flag'),rest=s.querySelector('.resting');
   function show(on){
-    tab.setAttribute('aria-pressed',on);tab.setAttribute('aria-expanded',on);
+    tab.setAttribute('aria-expanded',on);
     tab.querySelector('b').textContent=on?'−':'＋';
-    tab.title=(on?'收起':'抽出')+g.title;
-    card.inert=!on;card.classList.toggle('off',!on)
+    tab.title=(on?'收起':'抽出')+g.title+'卡片';
+    rest.inert=on;
+    card.inert=!on;
+    card.classList.toggle('off',!on);
   }
   tab.onclick=()=>show(tab.ariaExpanded!=='true');
-  card.querySelector(".putBack").onclick=()=>{show(false);tab.focus({preventScroll:true})};
+  card.querySelector('.putBack').onclick=()=>{show(false);tab.focus({preventScroll:true})};
   show(state[i].includes(id));return s
  }))
 }
