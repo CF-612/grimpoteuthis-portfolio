@@ -16,18 +16,15 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 .folio #archive{max-width:1020px}
 #box .rail .railSurface{position:absolute;inset:0;width:100%;height:100%;padding:0}
 #box .filter{position:relative;font:17px note}
-#box .railSurface:after{content:'⌃';position:absolute;right:5%;top:12px;font:bold 25px system-ui}
-#box .railSurface[aria-label="打开展示柜"]:after{content:'⌄';top:6px}
 #box .cord:after{background:#ffe4a6;color:#774131;font-weight:bold}
 #box .cord{filter:drop-shadow(1px 2px 1px #48202044)}
 #box .tab{max-width:52%;height:42px;gap:9px;padding:0 14px 0 11px;font:17px note}
 #box .tab b{font:17px system-ui;color:#744433;border-radius:50%;background:#fff8e2aa;display:grid;place-items:center;width:22px;height:22px;flex:none}
 #box .tab:hover b{background:white}
 #box .sheet:before{top:37px;height:calc(var(--total) - var(--y) - 37px)}
-#box .synopsis{position:absolute;top:42px;display:flex;justify-content:space-between;gap:6px;align-items:center;width:51%;line-height:1.38;font-size:13px;pointer-events:auto}
+#box .synopsis{position:absolute;display:flex;align-items:center;width:51%;min-height:32px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;text-align:left;font:inherit;line-height:1.38;font-size:13px;pointer-events:auto}
 .onRight .synopsis{right:10%}.onLeft .synopsis{left:6%}
-#box .synopsis button{flex:none;padding:3px 9px;border-radius:14px;background:#fffaf0b5;color:#773e39;font-weight:600;font-size:13px}
-#box .synopsis button:hover{background:#fff}
+#box .synopsis:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
 #box .flag{width:23%;max-width:215px;display:grid;grid-template-columns:54% 46%;align-items:center;padding:4px;border-radius:11px;overflow:hidden;box-shadow:0 4px 0 #7c493630;background:#fff9e9}
 #box .flag:after{display:none}
 #box .flag img{object-fit:contain;aspect-ratio:16/9;height:auto;width:100%}
@@ -40,9 +37,7 @@ header nav{gap:clamp(12px,2.3vw,42px)}
  #box .tab{max-width:55%;padding:0 6px;font:clamp(11px,3.1cqw,15px) system-ui;gap:4px;height:42px}
  #box .tab b{width:18px;height:18px;font-size:13px}
  #box .filter{font:clamp(11px,3.6cqw,15px) note;padding:5px}
- #box .railSurface:after{right:2%;font-size:19px}
  #box .synopsis{top:40px;width:55%;font-size:clamp(10px,2.95cqw,13px);line-height:1.32;gap:2px}
- #box .synopsis button{font-size:11px;padding:4px}
  .onRight .synopsis{right:4%}.onLeft .synopsis{left:4%}
  #box .inside{--h:70px}
  #box .flag{width:32%;display:flex;flex-direction:column;padding:2px;left:var(--sa);max-width:170px}
@@ -130,7 +125,6 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 #box .sheet:before{top:33px;height:calc(var(--total) - var(--y) - 33px)}
 #box .synopsis{top:39px}
 #box .onRight .synopsis{right:9%}
-#box .synopsis button{min-width:44px}
 #box .rail .railSurface{cursor:pointer}
 @container(max-width:779px){
  #box .inside{--h:78px}
@@ -144,7 +138,6 @@ header nav{gap:clamp(12px,2.3vw,42px)}
  #box .flag img{height:40px}
  #box .synopsis{top:43px;width:55%;line-height:1.38;font-size:clamp(11px,3.15cqw,14px)}
  #box .onRight .synopsis{right:3%}
- #box .synopsis button{min-width:32px;padding:5px 3px}
  #box .cord,#box .cord:hover{height:72px}
  #box .cord:before{height:31px}
  #box .cord:hover:before{height:35px}

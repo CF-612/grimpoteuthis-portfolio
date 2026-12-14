@@ -38,7 +38,7 @@ function populate(i){
   for(const [k,v] of Object.entries({depth:j+1,paper:papers[id],center:x+'%',y:24+j*74+'px',at:at+'%',sx:sx+'%',sy:27+j*85+'px',sa:sa+'%'}))s.style.setProperty('--'+k,v);
   s.innerHTML='<button class="tab"><img alt="" src="'+g.src+'"><span>'+g.title+'</span><b aria-hidden="true"></b></button>'+
    '<div class="pocket"><button class="flag off" aria-label="收起'+g.title+'卡片"><img alt="" src="'+g.src+'"><span><em>'+info[3]+'</em>'+info[2]+'<i>'+info[1]+'</i></span></button></div>'+
-   '<div class="synopsis"><span>'+info[0]+'</span><button data-game="'+id+'">详情</button></div>';
+   '<button class="synopsis" data-game="'+id+'" aria-label="阅读《'+g.title+'》游戏档案">'+info[0]+'</button>';
   const tab=s.querySelector('.tab'),card=s.querySelector('.flag');
   function show(on){
     tab.setAttribute('aria-pressed',on);tab.setAttribute('aria-expanded',on);
