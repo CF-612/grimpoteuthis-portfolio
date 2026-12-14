@@ -69,12 +69,12 @@ function render(now){
  // 抽出中的卡带始终保留自身身份，完全退回后才让下一张升起。
  const retract=raised>=0&&(raised!==desired||!mode);
  zoom=ease(zoom,mode===2&&!retract&&raised===desired?1:0,15);
- if(retract&&zoom===0&&!pointer){
+ if(retract&&zoom===0){
    popup=ease(popup,0,22);
    if(!popup)raised=-1
  }
- if(!pointer&&!retract)position=ease(position,target,14);
- if(mode&&raised<0&&Math.abs(position-target)<.035)raised=desired;
+ if(!pointer)position=ease(position,target,14);
+ if(mode&&raised<0&&position===target)raised=desired;
  if(raised>=0&&!retract)popup=ease(popup,1,17);
  const angle=.42*(1-zoom);
  cam.position.set(0,dist*Math.sin(angle),dist*Math.cos(angle));cam.lookAt(0,0,0);
@@ -107,17 +107,17 @@ function render(now){
    logged=selected;
    window.showLog(selected);
  }
- if(!pointer&&(position!==target||retract||popup!==(mode?1:0)||zoom!==(mode===2?1:0)))wake()
+ if(retract||(!pointer&&(position!==target||popup!==(mode?1:0)||zoom!==(mode===2?1:0))))wake()
 }
 function setMode(next){
  mode=next;
  if(mode!==2){pitch=0;yaw=0;lastTap=0}
- hint.textContent=['上下拨动 · 点卡弹出 · 再点检视','再点卡带检视 · 点空白放回','拖动旋转 · 双击回正'][mode];
+ hint.textContent=['上下拨动 · 停稳选中','上下拨动 · 点选中的卡带检视','拖动旋转 · 双击回正'][mode];
  $('#inspect').textContent=mode===2?'返回转盘':'360° 检视';
  back.disabled=forward.disabled=mode===2;
  wake()
 }
-function step(d){if(mode!==2&&!pointer){target+=d;setMode(0)}}
+function step(d){if(mode!==2&&!pointer){target+=d;setMode(1)}}
 back.onclick=()=>step(-1);forward.onclick=()=>step(1);
 function slotAngle(n){
  const a=(n<0?n*.49-.205*Math.sin(Math.min(1,-n)*Math.PI/2)*Math.min(1,4+n):n*.49)+Math.sign(n)*Math.max(0,Math.abs(n)-2.7)**2*((Math.PI-1.96)/1.69);
@@ -186,28 +186,28 @@ canvas.onpointerup=e=>{
    const distance=position-p.start;
    target=Math.round(position+clamp(v*.067,-.49,.49));
    if(Math.abs(distance)>.32&&target===Math.round(p.start))target+=Math.sign(distance);
-   setMode(0)
+   setMode(1)
  }else if(p.idx===undefined)setMode(0);
  else{
-   const same=mode===1&&mod(target)===p.idx;
+   const same=mode===1&&raised===p.idx&&mod(target)===p.idx;
    target=p.idx+N*Math.round((position-p.idx)/N);
    setMode(same?2:1)
  }
 };
 canvas.onlostpointercapture=canvas.onpointercancel=e=>{
  if(pointer?.id!==e.pointerId)return;
- pointer=null;target=Math.round(position);wake()
+ pointer=null;target=Math.round(position);setMode(mode===2?2:1)
 };
 canvas.ondblclick=()=>{pitch=yaw=0;wake()};
-$('#inspect').onclick=()=>setMode(mode===2?0:2);
+$('#inspect').onclick=()=>setMode(mode===2?1:2);
 canvas.onkeydown=e=>{
- if(e.key==='Escape')setMode(0);
- if(e.key==='Enter')setMode((mode+1)%3);
+ if(e.key==='Escape')setMode(mode===2?1:0);
+ if(e.key==='Enter')setMode(mode===1?2:1);
  if(e.key.startsWith('Arrow')){
    e.preventDefault();let d=['ArrowDown','ArrowRight'].includes(e.key)?1:-1;
    if(mode!==2)step(d);
    else{if(['ArrowLeft','ArrowRight'].includes(e.key))yaw+=d*.35;else pitch=clamp(pitch+d*.2,-1.32,1.32);wake()}
  }
 };
-new ResizeObserver(size).observe(canvas);size();setMode(0)
+new ResizeObserver(size).observe(canvas);size();setMode(1)
 })();

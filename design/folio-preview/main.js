@@ -25,20 +25,35 @@ const entries=[
  ['替魔王经营工厂，用劣质装备拖垮勇者。','四人团队','美术 · 策划','反套路经营','腾讯游戏高校极限开发赛事 · 优胜奖'],
  ['在失去光明的世界里，遇见离灯。','十人以上','人物美术','冒险','Bunana 小队']
 ];
+const originalFiles=window.portfolioData.games;
+const awards=['最佳演出奖、优胜奖','国赛一等奖','TapTap 年度参展入选','GGJ 现场人气第一名','','省赛三等奖','高校极限开发优胜奖',''];
 function populate(i){
  const holder=drawers[i].querySelector('.tabs'),ids=lists[i];
- // 每页预先留出一行简介，开合时固定页位。立牌放在对应纸页的侧面。
- const rows=[[64,19,65,21],[30,78,28,78],[71,22,69,21],[24,78,32,78],[61,16,63,19],[36,80,29,78],[75,22,69,24],[21,70,24,71]];
- const inside=holder.parentElement;
- inside.style.setProperty('--high',(109+(ids.length-1)*74)+'px');
- inside.style.setProperty('--short',(120+(ids.length-1)*85)+'px');
+ // 纸张、页签和卡片共用开口坐标。抽卡仅改变卡片本身的位移。
+ const centers=[72,34,77,25,66,28,74,22];
+ holder.parentElement.style.setProperty('--rows',ids.length);
  holder.replaceChildren(...ids.map((id,j)=>{
-  const g=games[id],s=document.createElement('div'),[x,at,sx,sa]=rows[j],info=entries[id];
-  s.className='sheet '+(sa<50?'onRight':'onLeft');
-  for(const [k,v] of Object.entries({depth:j+1,paper:papers[id],center:x+'%',y:24+j*74+'px',at:at+'%',sx:sx+'%',sy:27+j*85+'px',sa:sa+'%'}))s.style.setProperty('--'+k,v);
+  const g=games[id],s=document.createElement('div'),info=entries[id];
+  const old=originalFiles.find(item=>item.link===g.href.replace('../dist/',''));
+  const platform=old?.platform||'TapTap';
+  const genre=old?.tags.join(' · ')||info[3];
+  const role=old?.role||info[2];
+  const summary=old?.summary||info[0];
+  s.className='sheet '+(j%2?'onLeft':'onRight');
+  s.style.setProperty('--depth',j+1);
+  s.style.setProperty('--row',j);
+  s.style.setProperty('--paper',papers[id]);
+  const center=g.title.length>7?(j%2?26:72):centers[j];
+  s.style.setProperty('--center',center+'%');
   s.innerHTML='<button class="tab"><img alt="" src="'+g.src+'"><span>'+g.title+'</span><b aria-hidden="true"></b></button>'+
-   '<div class="pocket"><button class="flag off" aria-label="收起'+g.title+'卡片"><img alt="" src="'+g.src+'"><span><em>'+info[3]+'</em>'+info[2]+'<i>'+info[1]+'</i></span></button></div>'+
-   '<button class="synopsis" data-game="'+id+'" aria-label="阅读《'+g.title+'》游戏档案">'+info[0]+'</button>';
+   '<div class="pocket"><div class="flag off">'+
+     '<button class="putBack" aria-label="收起《'+g.title+'》卡片"></button>'+
+     '<img alt="'+g.title+'封面" src="'+g.src+'">'+
+     '<div class="fileInfo"><em>'+genre+'</em><strong>'+role+'</strong><span>'+info[1]+' · '+platform+'</span>'+
+     (awards[id]?'<i>'+awards[id]+'</i>':'')+
+     '<button class="readFile" data-game="'+id+'" aria-label="查看《'+g.title+'》作品档案">查看作品档案</button></div>'+
+   '</div></div>'+
+   '<button class="synopsis" data-game="'+id+'" aria-label="阅读《'+g.title+'》游戏档案">'+summary+'</button>';
   const tab=s.querySelector('.tab'),card=s.querySelector('.flag');
   function show(on){
     tab.setAttribute('aria-pressed',on);tab.setAttribute('aria-expanded',on);
@@ -47,7 +62,7 @@ function populate(i){
     card.inert=!on;card.classList.toggle('off',!on)
   }
   tab.onclick=()=>show(tab.ariaExpanded!=='true');
-  card.onclick=()=>{show(false);tab.focus({preventScroll:true})};
+  card.querySelector(".putBack").onclick=()=>{show(false);tab.focus({preventScroll:true})};
   show(state[i].includes(id));return s
  }))
 }
@@ -105,8 +120,9 @@ document.addEventListener('click',e=>{
  return
  }
  const g=games[id],info=entries[id];
+ const old=originalFiles.find(item=>item.link===g.href.replace('../dist/',''));
  const media=id<2?'<video controls playsinline preload="metadata" poster="'+g.src+'" src="folio-preview/c'+id+'.mp4"></video>':'<img src="'+g.src+'" alt="'+g.title+'">';
- present('<small>GAME FILE　/　0'+(id+1)+'</small><h2>'+g.title+'</h2><p>'+info[2]+'　·　'+info[1]+'　·　'+info[3]+'</p><strong>'+info[4]+'</strong><p>'+info[0]+'</p>'+media+(info[5]?'<h3>我的工作</h3><p>'+info[5]+'</p>':'')+'<a class="visit" target="_blank" rel="noopener" href="'+g.href+'">'+(id<2?'在 TapTap 查看作品':'阅读完整游戏档案')+'</a>')
+ present('<small>GAME FILE　/　0'+(id+1)+'</small><h2>'+g.title+'</h2><p>'+info[2]+'　·　'+info[1]+'　·　'+info[3]+'　·　'+(old?.platform||'TapTap')+'</p><strong>'+info[4]+'</strong><p>'+(old?.summary||info[0])+'</p>'+media+(info[5]?'<h3>我的工作</h3><p>'+info[5]+'</p>':'')+'<a class="visit" target="_blank" rel="noopener" href="'+g.href+'">'+(id<2?'在 TapTap 查看作品':'阅读完整游戏档案')+'</a>')
 });
 const octo=document.createElement('button');octo.className='littleFriend';octo.ariaLabel='和小章鱼打招呼';octo.innerHTML='<img src="../dist/assets/octopus.png" alt="">';
 $('#path').append(octo);

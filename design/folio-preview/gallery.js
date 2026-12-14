@@ -1,7 +1,7 @@
 // 沿用正式站的散页构图、换位动效和弧形缩略图轨道。两册分别记住正在看的作品。
 (() => {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const names=['个人插画','游戏美术'],bookmarks=[0,0];
+  const names=['个人插画','游戏美术'];
   const albums=[
     window.portfolioData.arts.map(a=>({...a,stage:'../dist/'+a.stage,thumb:'../dist/'+a.thumb,original:'../dist/'+a.original})),
     ['猎手 · 角色设定','护卫 · 角色设定','猎手 · 半身像线稿','堂吉诃德 · 角色立绘','公主 · 角色立绘','风车 · 立绘'].map((name,i)=>{
@@ -9,7 +9,7 @@
       return {name,stage,thumb:stage,project:i<3?1:0}
     })
   ];
-  let category=0,revision=0;
+  let category=0;
   const data={arts:albums[0]};
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
@@ -61,7 +61,7 @@
   ];
   function openArt(i){
 
-    const art=data.arts[i];
+    const art=albums[category][i];
     const source=art.project==null?'':'<button class="visit" data-game="'+art.project+'">查看《'+games[art.project].title+'》</button>';
     present('<img class="artOriginal" alt="'+art.name+'" src="'+(art.original||art.stage)+'"><p>'+art.name+'</p>'+source);
 
@@ -83,6 +83,7 @@
     strip.classList.toggle('has-overflow',data.arts.length>1);
   }
   function layoutThumbs(){
+    if(category)return;
     const orbit=strip.querySelector('.thumb-orbit');
     if(!orbit||!thumbButtons.length)return;
     const width=strip.clientWidth,compact=innerWidth<=700;
@@ -109,6 +110,7 @@
     strip.dataset.arcCenterY=String(centerY-radius);
   }
   function layout() {
+    if(category)return;
     const orbit=strip.querySelector('.thumb-orbit');
     if(orbit){
       const position=thumbPitch?strip.scrollLeft/thumbPitch:(data.arts.length>1?data.arts.length:0);
@@ -136,7 +138,7 @@
     thumbButtons.forEach(button=>{const active=Number(button.dataset.artIndex)===focused;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
   }
   async function rearrange(change) {
-    if(busy)return;busy=true;const current=revision;
+    if(busy)return;busy=true;
     const before=nodes.map(node=>({rect:node.getBoundingClientRect(),visible:node.style.visibility!=='hidden',transform:node.style.transform}));
     change();layout();
     if(!reduced.matches){
@@ -154,7 +156,6 @@
       });
       await Promise.all(motions);
     }
-    if(current!==revision)return;
     layout();busy=false;
   }
   function centerThumb(i) {
@@ -186,19 +187,8 @@
   }
   function rotateOrbit(){return rearrange(()=>{orbitQueue.push(...orbitQueue.splice(0,4));around=orbitQueue.slice(0,5);});}
 
-  function loadAlbum(index){
-    stopThumbMotion();
-    category=index;
-    data.arts=albums[index];
-    nodes.length=thumbButtons.length=0;
-    focused=bookmarks[index];
-    orbitQueue=data.arts.map((_,i)=>i).filter(i=>i!==focused);
-    thumbPitch=0;
-    const other=1-index, altAlbum=albums[other];
-    flip.lastElementChild.textContent='翻到'+names[other];
-    const covers=other===1?[4,3]:[5,0];
-    flip.querySelectorAll('img').forEach((img,k)=>img.src=altAlbum[covers[k]].thumb);
-    stage.setAttribute('aria-label',names[index]);
+  function loadIllustrations(){
+    stage.setAttribute('aria-label',names[0]);
     data.arts.forEach((art,i)=>{
     const figure=make('figure','orbit-art');const button=make('button');button.type='button';
     const img=make('img');img.alt=art.name;img.loading='lazy';img.decoding='async';img.addEventListener('load',()=>placeCaption(figure));button.append(img);button.addEventListener('click',()=>focus(i));
@@ -216,13 +206,66 @@
     setThumbOffset((data.arts.length+focused)*thumbPitch);
     syncThumbs();
   }
+  // 插画保留散页与环形缩略图，设定稿按项目排在同一跨页。
   const flip=document.querySelector('.flipBook');
+  const book=make('div','projectBook');
+  book.id='projectArt';
+  flip.setAttribute('aria-controls','artStage projectArt');
+  book.hidden=true;
+  stage.before(book);
+  const chapters=[
+    {name:'TROY',project:1,works:[0,1,2],label:'角色设定与半身像'},
+    {name:'堂吉诃德',project:0,works:[3,4,5],label:'角色与场景立绘'}
+  ];
+  const indexBar=make('div','chapterMarks');
+  indexBar.setAttribute('role','group');
+  indexBar.setAttribute('aria-label','按游戏翻阅');
+  const spread=make('div','artSpread');
+  book.append(indexBar,spread);
+  chapters.forEach(({name},i)=>{
+    const marker=make('button','',name);
+    marker.onclick=()=>turnPage(i);
+    indexBar.append(marker);
+  });
+  function turnPage(i){
+    const chapter=chapters[i];
+    [...indexBar.children].forEach((tab,j)=>tab.setAttribute('aria-pressed',String(i===j)));
+    const front=make('div','artLeaf'),back=make('div','artLeaf');
+    const head=make('div','leafHead');
+    head.append(make('small','', '0'+(i+1)+'   /   '+chapter.label),make('h3','',games[chapter.project].title));
+    front.append(head);
+    chapter.works.forEach((id,n)=>{
+      const art=albums[1][id];
+      const plate=make('button','artPlate');
+      const img=make('img');
+      img.src=art.stage;img.alt=art.name;
+      plate.append(img,make('span','',art.name));
+      plate.onclick=()=>openArt(id);
+      (n?back:front).append(plate);
+    });
+    const link=make('button','albumLink','查看作品档案');
+    link.dataset.game=chapter.project;
+    back.append(link);
+    spread.dataset.project=chapter.project;
+    spread.replaceChildren(front,back);
+    if(!reduced.matches)back.animate([{transform:'perspective(1000px) rotateY(-30deg)'},{transform:'none'}],{duration:350,easing:'ease-out'});
+  }
+  turnPage(0);
+  function updateCover(){
+    const other=1-category;
+    flip.lastElementChild.textContent='翻到'+names[other];
+    flip.querySelectorAll('img').forEach((img,k)=>img.src=albums[other][(category?[5,0]:[4,3])[k]].thumb);
+  }
+  updateCover();
   flip.onclick=()=>{
-    bookmarks[category]=focused;
-    ++revision;
-    busy=false;
-    loadAlbum(1-category);
-    if(!reduced.matches)stage.animate([{opacity:.35,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:300});
+    stopThumbMotion();
+    category=1-category;
+    const bound=category===1;
+    book.hidden=!bound;
+    gallery.classList.toggle('bound',bound);
+    updateCover();
+    if(!bound)layout();
+    if(!reduced.matches)(bound?book:stage).animate([{opacity:.45,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:300});
   };
   strip.tabIndex=0;strip.setAttribute('role','group');
   strip.setAttribute('aria-label','拖动画作，或使用左右方向键选择绘画作品');
@@ -273,11 +316,11 @@
   strip.addEventListener('scroll',()=>{setThumbOffset(strip.scrollLeft);syncThumbs();},{passive:true});
   strip.addEventListener('wheel',stopThumbMotion,{passive:true});
   new ResizeObserver(()=>{if(!busy)layout();}).observe(strip);
-  document.querySelector('.gallery').classList.add('enhanced');loadAlbum(0);
+  document.querySelector('.gallery').classList.add('enhanced');loadIllustrations();
   addEventListener('resize',()=>{if(!busy)layout();});
   const gallery=document.querySelector('.gallery');let galleryVisible=false;
 
   const galleryObserver=new IntersectionObserver(entries=>{galleryVisible=entries[0].isIntersecting;},{threshold:.2});galleryObserver.observe(stage);
-  setInterval(()=>{if(galleryVisible&&!drag&&!busy&&!reduced.matches&&!document.hidden&&!gallery.matches(':hover')&&!gallery.contains(document.activeElement)&&!dialog.open)rotateOrbit();},5600);
+  setInterval(()=>{if(!category&&galleryVisible&&!drag&&!busy&&!reduced.matches&&!document.hidden&&!gallery.matches(':hover')&&!gallery.contains(document.activeElement)&&!dialog.open)rotateOrbit();},5600);
 
 })();
