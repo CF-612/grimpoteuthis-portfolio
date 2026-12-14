@@ -71,23 +71,22 @@ new MutationObserver(()=>{
 }).observe($('#drawers'),{subtree:true,attributes:true,attributeFilter:['aria-expanded']});
 // 以下数据仅用于界面原型，不代表账号数据或作者本人评价。
 const samples=[
- [26,4,4,'第一次把桥拆掉，把刚才用过的木板拿去搭下一段路时，我才明白为什么骑士可以随时停下来。'],
- [37,6,5,'我最喜欢留着神力等队友接手的回合。换一下出手顺序，原本撑不过去的那一轮突然就有了解法。'],
- [9,1,4,'明明只是在整理桌面，换到文件夹的视角后，连鼠标经过都让我有点紧张。'],
- [8,2,4,'最有趣的是换个角度才发现，刚刚藏好的东西又露出了一截。'],
- [12,0,4,'同样的桌椅缩放到兔兔的视角，就成了需要重新观察的地形。'],
- [43,3,5,'喜欢修好一栋建筑后再回头看小镇。猫猫讲起的细节也比单独放一页说明更容易记住。'],
- [14,0,4,'平时玩经营游戏总想把装备做好，这次竟然得认真琢磨怎样才能让它更差。'],
- [6,1,4,'最先记住了离灯的轮廓。周围越暗，视线越容易落在角色身上。']
+ [26,4,'关卡引导','骑士不能跳，玩家要先替他搭路。让骑士停在断口前，就能看清下一块木板该放在哪里。'],
+ [37,6,'回合顺序','神力在队员间传递，排在前面的人会改变后手的选择。把资源流向和行动顺序放在一起看，才容易判断该让谁先出手。'],
+ [9,1,'操作与视角','平时用来管理文件的鼠标，在文件夹的视角里成了追逐者。玩家凭借桌面操作经验就能预判危险。'],
+ [8,2,'空间解谜','同一件家具，从正面看遮住了异常，换个角度就会露出破绽。验收时的视角决定了玩家要检查哪些盲区。'],
+ [12,0,'场景尺度','缩小角色后，桌椅之间的距离成了平台跳跃的难度。用熟悉的家具做参照，还能帮玩家估计跳跃距离。'],
+ [43,3,'长期反馈','修复建筑会改变小镇的外观。每次回到同一片场景，玩家都能从变化里看出采集和合成的成果。'],
+ [14,0,'目标设计','替魔王做劣质装备，颠倒了常见的经营目标。关键是让玩家看见装备的缺陷怎样影响勇者下一次冒险。'],
+ [6,1,'视觉引导','暗场里的亮部会先吸引视线。角色和可通行区域同时出现时，需要靠轮廓把两者区分开。']
 ];
 window.showLog=i=>{
- const [all,recent,stars,text]=samples[i],d=$('.diary');
+ const [all,recent,topic,text]=samples[i],d=$('.diary');
  d.querySelector('h3').textContent=games[i].title;
  d.querySelector('.platform').textContent=entries[i][3]+'　·　PC';
  d.querySelectorAll('dd').forEach((el,j)=>el.innerHTML=(j?recent:all)+' <i>小时</i>');
- d.querySelector('.rating').textContent='个人评分　'+'★'.repeat(stars)+'☆'.repeat(5-stars);
+ d.querySelector('h4').textContent='设计观察 · '+topic;
  d.querySelector('.review').textContent=text;
- if(!reduce)d.animate([{opacity:.65,translate:'0 3px'},{opacity:1,translate:'0 0'}],{duration:190})
 };
 showLog(0);
 
@@ -109,23 +108,6 @@ document.addEventListener('click',e=>{
  const media=id<2?'<video controls playsinline preload="metadata" poster="'+g.src+'" src="folio-preview/c'+id+'.mp4"></video>':'<img src="'+g.src+'" alt="'+g.title+'">';
  present('<small>GAME FILE　/　0'+(id+1)+'</small><h2>'+g.title+'</h2><p>'+info[2]+'　·　'+info[1]+'　·　'+info[3]+'</p><strong>'+info[4]+'</strong><p>'+info[0]+'</p>'+media+(info[5]?'<h3>我的工作</h3><p>'+info[5]+'</p>':'')+'<a class="visit" target="_blank" rel="noopener" href="'+g.href+'">'+(id<2?'在 TapTap 查看作品':'阅读完整游戏档案')+'</a>')
 });
-const artworks=window.portfolioData.arts.map(a=>({name:a.name,img:'../dist/'+a.stage,thumb:'../dist/'+a.thumb,full:'../dist/'+a.original}));
-const sketches=['猎手 · 角色设定','护卫 · 角色设定','猎手 · 半身像线稿','堂吉诃德 · 角色立绘','公主 · 角色立绘','风车 · 立绘'].map((name,i)=>({name,img:'folio-preview/p'+i+'.webp',project:i<3?1:0}));
-let category=0,selected=[0,0];
-function display(){
- const list=category?sketches:artworks,index=selected[category],item=list[index];
- $('.print img').src=item.img;$('.print img').alt=item.name;
- $('.print').onclick=()=>present('<img alt="'+item.name+'" src="'+(item.full||item.img)+'"><p>'+item.name+'</p>');
- $('.caption h3').textContent=item.name;$('.caption small').textContent=String(index+1).padStart(2,'0')+'　/　'+list.length;
- const rel=$('.related');rel.hidden=!category;
- if(category){rel.textContent='所属项目 · '+games[item.project].title;rel.dataset.game=item.project}
- document.querySelectorAll('.choices button').forEach((b,i)=>{b.ariaPressed=String(category===i);b.onclick=()=>{category=i;display()}});
- $('.proofs').replaceChildren(...list.map((a,j)=>{
-  const b=document.createElement('button');b.ariaPressed=String(index===j);b.title=a.name;b.innerHTML='<img loading="lazy" alt="'+a.name+'" src="'+(a.thumb||a.img)+'">';
-  b.onclick=()=>{selected[category]=j;display();$('.proofs').children[j].focus({preventScroll:true})};return b
- }))
-}
-display();
 const octo=document.createElement('button');octo.className='littleFriend';octo.ariaLabel='和小章鱼打招呼';octo.innerHTML='<img src="../dist/assets/octopus.png" alt="">';
 $('#path').append(octo);
 octo.onclick=()=>{if(!reduce)octo.animate([{transform:'rotate(0)'},{transform:'translate(-38px,-45px) rotate(-30deg)'},{transform:'rotate(12deg)'},{transform:'rotate(0)'}],{duration:850})};

@@ -50,7 +50,7 @@ const objects=games.map((game,i)=>{
 
 // 径向插槽共用同一圆心。透视相机从上方看向近侧，深度全部交给几何体。
 const count=N,dist=23,view=2*dist*Math.tan(Math.PI/15);
-let lastTap=0,raised=-1,shown=-1;
+let lastTap=0,raised=-1,shown=-1,logged=0;
 const readout=$('#readout'),hint=$('.hint');
 readout.innerHTML='<button aria-label="上一张">‹</button><span></span><span></span><button aria-label="下一张">›</button>';
 const [back,forward]=readout.querySelectorAll('button');
@@ -100,7 +100,12 @@ function render(now){
    shown=selected;
    readout.children[1].textContent=games[shown].title;
    readout.children[2].textContent=(shown+1)+' / '+N;
-   window.showLog(shown);
+
+ }
+ // 停稳后才翻动右页。经过其他插槽只更新转盘下方的索引。
+ if(!pointer && !retract && position===target && logged!==selected){
+   logged=selected;
+   window.showLog(selected);
  }
  if(!pointer&&(position!==target||retract||popup!==(mode?1:0)||zoom!==(mode===2?1:0)))wake()
 }

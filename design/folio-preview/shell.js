@@ -120,7 +120,7 @@
   const navObserver=new IntersectionObserver(entries=>{
     for(const entry of entries)if(entry.isIntersecting)navLinks.forEach(link=>{const active=link.hash==='#'+entry.target.id;link.classList.toggle('current',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
   },{rootMargin:'-15% 0px -55% 0px'});
-  for(const section of document.querySelectorAll('main>section'))navObserver.observe(section);
+  for(const section of document.querySelectorAll('main>section, main>.folio>section'))navObserver.observe(section);
 })();
 
 
