@@ -22,7 +22,32 @@ html[data-intro-loading] #intro-loading{position:fixed;inset:0;z-index:1001;disp
     history.scrollRestoration = 'manual';
   }
   window.PortfolioBoot = {gameReturn, release: () => root.removeAttribute('data-intro-loading')};
+  // 脚本和素材还在加载时，也接受首次点击或按键。
+  const boot = window.PortfolioBoot;
+  boot.onSkip = finish => {
+    function skip(event) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      finish();
+    }
+    window.addEventListener('click', skip, true);
+    window.addEventListener('keydown', skip, true);
+    return () => {
+      window.removeEventListener('click', skip, true);
+      window.removeEventListener('keydown', skip, true);
+    };
+  };
   if (!gameReturn && !matchMedia('(prefers-reduced-motion: reduce)').matches && (new URLSearchParams(location.search).has('intro') || !location.hash || location.hash === '#hero')) root.setAttribute('data-intro-loading', '');
+  if (root.hasAttribute('data-intro-loading')) {
+    const stop = boot.onSkip(() => {
+      boot.skipped = true;
+      boot.release();
+    });
+    boot.release = () => {
+      stop();
+      root.removeAttribute('data-intro-loading');
+    };
+  }
   addEventListener('error', event => {
     if (event.target.tagName === 'SCRIPT' && /intro(?:-flow)?\.js/.test(event.target.src)) window.PortfolioBoot.release();
     if (event.target.tagName === 'SCRIPT' && /design\.js/.test(event.target.src)) root.removeAttribute('data-game-return');
@@ -31,7 +56,7 @@ html[data-intro-loading] #intro-loading{position:fixed;inset:0;z-index:1001;disp
 })();
 </script>
 <link rel="stylesheet" href="../dist/design.css"><link rel="stylesheet" href="../dist/intro.css?v=27"><link rel="stylesheet" href="../dist/refinement.css"><link rel="stylesheet" href="../dist/polish.css?v=13"><link rel="stylesheet" href="../dist/editorial.css?v=41"><link rel="stylesheet" href="folio-preview/base.css"><link rel="stylesheet" href="folio-preview/home.css">
-<script src="../dist/data.js"></script><script defer src="../dist/intro-flow.js"></script><script defer src="folio-preview/intro.js"></script></head><body data-complete="true"><button id="skipIntro">跳过开场</button>
+<script src="../dist/data.js"></script><script defer src="../dist/intro-flow.js"></script><script defer src="folio-preview/intro.js"></script></head><body data-complete="true">
 <div id="intro-loading" role="status" aria-label="作品集正在加载"><div><span class="quote-line">世界是<span class="azkaban">阿兹卡班</span>，</span><span class="quote-line">故事是<span class="parole">假释</span></span></div></div>
 <svg class="defs" aria-hidden="true"><defs><clipPath id="hero-cloud-edge" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.74C1 .845 .915 .885 .85 .85C.81 .955 .73 .985 .65 .94C.59 1.01 .48 1.01 .40 .945C.32 .99 .205 .945 .17 .84C.09 .88 0 .835 0 .745Z"/></clipPath><clipPath id="hero-cloud-edge-mobile" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.88C1 .94 .88 .98 .75 .945C.67 1.005 .33 1.005 .25 .945C.12 .98 0 .94 0 .88Z"/></clipPath><linearGradient id="cloud-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffefd"/><stop offset=".58" stop-color="#fffaf2"/><stop offset="1" stop-color="#e5deec"/></linearGradient><symbol id="cloud" viewBox="0 0 400 155"><path d="M32 125C8 122 9 90 35 82C25 51 67 33 91 55C96 18 141 12 161 43C185 8 239 20 244 57C273 39 311 48 319 78C349 59 387 84 380 111C374 139 65 143 32 125Z" fill="url(#cloud-shade)"/><path d="M39 119C100 139 302 137 365 113" fill="none" stroke="#d8d0e4" stroke-width="6" opacity=".35"/><path d="M99 55C111 26 139 31 152 49M174 42C199 25 224 40 229 57" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></symbol></defs></svg>
 <header><a class="brand" href="#hero" aria-label="烟灰蛸，回到首页"><img class="brand-symbol" src="../dist/assets/octopus.png?v=18" width="1000" height="1000" alt=""><span class="brand-name">烟灰蛸<small>PORTFOLIO</small></span></a><nav><a href="#about">关于我</a><a href="#archive">游戏档案</a><a href="#perch">原创企划</a><a href="#gallery">视觉画廊</a><a href="#collection">游戏收藏</a><a href="#path">我的足迹</a><a href="#contact">云下邮箱</a></nav></header>

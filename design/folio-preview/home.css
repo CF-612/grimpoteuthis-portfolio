@@ -1,7 +1,5 @@
 /* 仅在独立预览页加载。保留原站首屏、个人资料与邮箱的样式。 */
 html.reading{overflow:hidden}
-#skipIntro{position:fixed;top:24px;right:24px;background:#fff9eee6;color:#654151;padding:.55rem 1rem;border:1px solid #64403344;border-radius:32px;cursor:pointer;z-index:100001}
-html:not([data-intro-playing]) #skipIntro{display:none}
 header nav{gap:clamp(12px,2.3vw,42px)}
 .startLinks{display:flex;gap:15px;margin-top:24px;position:relative;z-index:3;pointer-events:auto}
 .startLinks button,#folioModal .visit{font:18px note,serif;padding:10px 24px;border-radius:18px 21px 17px 23px;border:1px solid #936566;color:#614052;background:#fff9ec;box-shadow:0 3px #99596930;cursor:pointer}

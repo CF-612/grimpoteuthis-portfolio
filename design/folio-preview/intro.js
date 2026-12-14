@@ -170,13 +170,11 @@
       current.ready.then(() => { if (current === player) assetsReady = true; });
     }
     watch(player);
-    document.getElementById('skipIntro').onclick=cleanup;
-    addEventListener('keydown',escapeIntro);
-    function escapeIntro(e){if(e.key==='Escape')cleanup()}
+    const stopSkip = window.PortfolioBoot.onSkip(cleanup);
     function cleanup() {
       if (finished) return;
       finished = true;
-      removeEventListener('keydown',escapeIntro);
+      stopSkip();
       cancelAnimationFrame(frame);
       player.remove();
       document.documentElement.removeAttribute('data-intro-playing');
@@ -229,7 +227,7 @@
   }));
   const forced = new URLSearchParams(location.search).has('intro');
   // Homepage loads wait for critical images; chapter links and reduced motion stay direct.
-  if (!window.PortfolioBoot?.gameReturn && !reduced.matches && !document.hidden && (forced || (document.body.dataset.complete && (!location.hash || location.hash === '#hero')))) {
+  if (!window.PortfolioBoot?.skipped && !window.PortfolioBoot?.gameReturn && !reduced.matches && !document.hidden && (forced || (document.body.dataset.complete && (!location.hash || location.hash === '#hero')))) {
     scrollTo({top: 0, behavior: 'instant'});
     window.playPortfolioIntro();
   } else window.PortfolioBoot?.release();
