@@ -2,9 +2,9 @@
 html.reading{overflow:hidden}
 header nav{gap:clamp(12px,2.3vw,42px)}
 .startLinks{display:flex;gap:15px;margin-top:24px;position:relative;z-index:3;pointer-events:auto}
-.startLinks button,#folioModal .visit{font:18px note,serif;padding:10px 24px;border-radius:18px 21px 17px 23px;border:1px solid #936566;color:#614052;background:#fff9ec;box-shadow:0 3px #99596930;cursor:pointer}
-.startLinks button:first-child{color:#fffaf0;background:#865165}
-.startLinks button:hover{transform:translateY(-3px)}
+.startLinks :is(button,a),#folioModal .visit{text-decoration:none;font:18px note,serif;padding:10px 24px;border-radius:18px 21px 17px 23px;border:1px solid #936566;color:#614052;background:#fff9ec;box-shadow:0 3px #99596930;cursor:pointer}
+.startLinks :is(button,a):first-child{color:#fffaf0;background:#865165}
+.startLinks :is(button,a):hover{transform:translateY(-3px)}
 .folio{position:relative;display:flow-root;color:#553746;background:linear-gradient(#fffbf4,#f7e9df 700px,#fad9c9 1250px);font:15px system-ui}
 .folio section{width:min(1060px,92%);margin:70px auto 120px;scroll-margin-top:112px}
 .folio h2{font:clamp(28px,3vw,45px) pen;color:#604050;letter-spacing:.075em}
@@ -67,7 +67,7 @@ header nav{gap:clamp(12px,2.3vw,42px)}
  .folio section>div:first-child{margin-bottom:20px}
  .folio aside{font-size:12px}
  .startLinks{margin-top:12px;gap:10px}
- .startLinks button{font-size:15px;padding:8px 15px}
+ .startLinks :is(button,a){font-size:15px;padding:8px 15px}
  header nav{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:20px!important;overflow-x:auto;scrollbar-width:none;width:100%;padding:4px 0}
  header nav a{flex:none}
  .hint{font-size:11px!important}
@@ -127,7 +127,7 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 
 /* 只在纸张上沿裁切卡片。柜头允许被抽出的卡片遮挡。 */
 #box .open .inside{overflow:visible;clip-path:inset(-240px 0 0)}
-#box .inside{transition:height .42s}
+#box .inside{overflow:visible;clip-path:inset(0);transition:height .42s}
 #box .sheet{position:absolute;inset:auto 0 0;background:var(--paper);border-radius:16px 16px 0 0;border-top:2px solid var(--line);box-shadow:inset 0 4px #fff5,0 -3px 5px #5234251a;pointer-events:none}
 #box .folderFace{display:contents}
 #box .tab{position:absolute;pointer-events:auto;top:2px;left:calc(3% + var(--place)*.51);transform:translate(calc(-1 * var(--place)),-100%);display:flex;align-items:center;gap:9px;width:max-content;max-width:51%;height:var(--lip);padding:0 15px 0 11px;background:var(--paper);border:2px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:inset 0 4px #fff6;font:clamp(16px,2cqw,20px)/1.15 note}
@@ -156,7 +156,7 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 #box .putBack::after{content:"";grid-area:1/1;border:6px solid transparent;border-top:8px solid currentColor;border-bottom:0;margin-top:3px}
 #box .putBack:is(:hover,:focus-visible){color:#fffaf0}
 #box .putBack:is(:hover,:focus-visible)::before{background:#814c3b}
-#box .coverArt,#box .fileTitle{cursor:pointer}
+#box .coverArt,#box .fileTitle{cursor:pointer;text-decoration:none}
 @media(prefers-reduced-motion:no-preference){
  #box .print{transition:transform .32s cubic-bezier(.22,.72,.22,1),box-shadow .32s}
  #box .underprint{transition:opacity .15s}
@@ -352,14 +352,14 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 .artLeaf:first-child .artPlate img{height:clamp(260px,32vw,430px)}
 .artSpread[data-project="0"] .artLeaf+.artLeaf{grid-template:1fr auto / 1fr 1fr}
 .artSpread[data-project="0"] .artPlate img{height:clamp(270px,31vw,400px)}
-.albumLink{justify-self:end;color:#874c44;border-bottom:1px solid #ac8267;grid-column:1/-1}
+.albumLink{text-decoration:none;justify-self:end;color:#874c44;border-bottom:1px solid #ac8267;grid-column:1/-1}
 .artPlate:hover span,.albumLink:hover{color:#ac572f}
-@media(max-width:700px){
+@media(max-width:760px){
  .projectBook{margin-top:24px}
  .chapterMarks button{padding:8px 14px 11px;font-size:15px}
- .artSpread{grid-template-columns:1fr;padding:6px}
- .artLeaf,.artLeaf+.artLeaf{background:#fffdf6;gap:12px}
- .artLeaf+.artLeaf{border-top:1px dashed #cdac98}
- .artSpread[data-project="0"] .artLeaf+.artLeaf img{height:190px}
- .artPlate{font-size:13px}
+ .artSpread{grid-template-columns:minmax(0,1fr);gap:30px;padding:clamp(14px,4vw,26px);border:6px solid #805760;background:#fffdf6;box-shadow:inset 0 -3px #e6d6c1,0 8px 18px #694c4429}
+ .artLeaf,.artLeaf+.artLeaf{display:contents}
+ .artSpread .artLeaf .artPlate{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);font-size:15px}
+ .artSpread .artLeaf .artPlate img{height:auto;width:100%}
+ .albumLink{justify-self:center;margin-bottom:8px}
 }

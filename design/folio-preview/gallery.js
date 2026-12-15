@@ -62,7 +62,7 @@
   function openArt(i){
 
     const art=albums[category][i];
-    const source=art.project==null?'':'<button class="visit" data-game="'+art.project+'">查看《'+games[art.project].title+'》</button>';
+    const source=art.project==null?'':'<a class="visit" href="'+games[art.project].href+'">查看《'+games[art.project].title+'》</a>';
     present('<img class="artOriginal" alt="'+art.name+'" src="'+(art.original||art.stage)+'"><p>'+art.name+'</p>'+source);
 
   }
@@ -243,12 +243,12 @@
       plate.onclick=()=>openArt(id);
       (n?back:front).append(plate);
     });
-    const link=make('button','albumLink','查看作品档案');
-    link.dataset.game=chapter.project;
+    const link=make('a','albumLink','查看作品档案');
+    link.href=games[chapter.project].href;
     back.append(link);
     spread.dataset.project=chapter.project;
     spread.replaceChildren(front,back);
-    if(!reduced.matches)back.animate([{transform:'perspective(1000px) rotateY(-30deg)'},{transform:'none'}],{duration:350,easing:'ease-out'});
+    if(!reduced.matches && !matchMedia("(max-width: 760px)").matches)back.animate([{transform:'perspective(1000px) rotateY(-30deg)'},{transform:'none'}],{duration:350,easing:'ease-out'});
   }
   turnPage(0);
   function updateCover(){
@@ -320,6 +320,10 @@
   addEventListener('resize',()=>{if(!busy)layout();});
   const gallery=document.querySelector('.gallery');let galleryVisible=false;
 
+  if(previousView?.chapter){
+    flip.click();
+    turnPage(Math.max(0,chapters.findIndex(c=>c.name===previousView.chapter)));
+  }
   const galleryObserver=new IntersectionObserver(entries=>{galleryVisible=entries[0].isIntersecting;},{threshold:.2});galleryObserver.observe(stage);
   setInterval(()=>{if(!category&&galleryVisible&&!drag&&!busy&&!reduced.matches&&!document.hidden&&!gallery.matches(':hover')&&!gallery.contains(document.activeElement)&&!dialog.open)rotateOrbit();},5600);
 

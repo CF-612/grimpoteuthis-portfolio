@@ -117,10 +117,24 @@
     if(entries.some(entry=>entry.isIntersecting)){document.querySelector('#about').classList.add('about-visible');aboutObserver.disconnect();}
   },{threshold:.18});aboutObserver.observe(document.querySelector('#about'));
   const navLinks=[...document.querySelectorAll('nav a[href^="#"]')];
-  const navObserver=new IntersectionObserver(entries=>{
-    for(const entry of entries)if(entry.isIntersecting)navLinks.forEach(link=>{const active=link.hash==='#'+entry.target.id;link.classList.toggle('current',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
-  },{rootMargin:'-15% 0px -55% 0px'});
-  for(const section of document.querySelectorAll('main>section, main>.folio>section'))navObserver.observe(section);
+  const sections=navLinks.map(link=>document.querySelector(link.hash));
+  let frame=0, selected;
+  function updateSection(){
+    frame=0;
+    const line=Math.max(document.querySelector('header').getBoundingClientRect().bottom+24,innerHeight*.34);
+    let index=sections.findLastIndex(section=>section.getBoundingClientRect().top<=line);
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)index=sections.length-1;
+    if(index===selected)return;
+    selected=index;
+    navLinks.forEach((link,i)=>{
+      link.classList.toggle('current',i===index);
+      if(i===index)link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function scheduleSection(){if(!frame)frame=requestAnimationFrame(updateSection)}
+  addEventListener('scroll',scheduleSection,{passive:true});
+  addEventListener('resize',scheduleSection);
+  new ResizeObserver(scheduleSection).observe(document.body);
+  scheduleSection();
 })();
-
-

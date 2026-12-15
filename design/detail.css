@@ -80,3 +80,9 @@ header{gap:24px}.brand{display:grid;gap:8px;min-width:0}.brand small{font:12px/1
   .arsenal-art .sign-grid,.factory-story .sign-grid { grid-template-columns: 1fr; gap: 20px; }
   .factory-chapter h3 { font-size: 21px; }
 }
+
+/* 新项目名含原手写字体子集未收录的字。 */
+.preview-detail h1{font-family:system-ui,sans-serif;font-weight:650;line-height:1.28;text-wrap:balance;font-size:clamp(27px,5vw,55px)}
+.preview-detail .project-notes{margin:0 0 54px}
+.preview-detail .project-notes p{font:16px/1.9 system-ui;color:#57424b;max-width:44em}
+.preview-detail .document-grid img{max-height:520px;object-fit:contain}

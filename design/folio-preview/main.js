@@ -1,13 +1,13 @@
 const $=s=>document.querySelector(s), games=[
-['和堂吉诃德一起攻克难关','don','制作人 · 策划 · 美术','https://www.taptap.cn/app/1143445'],
-['TROY','troy','角色美术 · 国赛一等奖','https://www.taptap.cn/app/978827'],
+['和堂吉诃德一起攻克难关','don','制作人 · 策划 · 美术'],
+['TROY','troy','角色美术 · 国赛一等奖'],
 ['新建文件夹','folder','策划 · 美术 · 参展入选'],
 ['这里什么都没发生','nothing','策划 · 美术 · 人气第一'],
 ['兔兔拯救世界','rabbit','独立开发'],
 ['修复江南：猫猫小镇','jiangnan','主策 · 队长 · 省三等奖'],
 ['勇者扑街兵工厂','arsenal','美术 · 策划 · 优胜奖'],
 ['终末逐光','light-title','人物美术']
-].map(([title,id,role,link],i)=>({title,id,role,src:i<2?'prototype-'+id+'.webp':'../dist/assets/games/'+id+'.webp',href:link||'../dist/games/'+id.split('-')[0]+'.html'}))
+].map(([title,id,role],i)=>({title,id,role,src:i<2?'prototype-'+id+'.webp':'../dist/assets/games/'+id+'.webp',href:'games/'+id.split('-')[0]+'.html?from=portfolio'}))
 const underprints=['folio-preview/p3.webp','folio-preview/p0.webp',...[
  'screens/folder-tap-2.webp','screens/nothing-tap-2.webp','screens/rabbit-gameplay.jpg',
  'evidence/jiangnan-plan-22.webp','evidence/arsenal-good-ending-v35.webp','screens/light-tap-2.webp'
@@ -58,7 +58,7 @@ function populate(i){
  holder.parentElement.style.setProperty('--rows',ids.length);
  holder.replaceChildren(...ids.map((id,j)=>{
   const g=games[id],s=document.createElement('div'),info=entries[id];
-  const old=originalFiles.find(item=>item.link===g.href.replace('../dist/',''));
+  const old=originalFiles.find(item=>item.link===g.href.split('?')[0]);
   const platform=old?.platform||'TapTap';
   const genre=old?.tags.join(' · ')||info[3];
   const role=old?.role||info[2];
@@ -93,8 +93,8 @@ function populate(i){
     </div>
     <div class="pocket">
       <div class="flag off" id="${key}" role="group" aria-label="${g.title}项目卡">
-        <button class="coverArt" aria-haspopup="dialog" data-game="${id}" aria-label="打开《${g.title}》作品档案"><span class="photoPair"><img class="underprint" alt="" loading="lazy" src="${underprints[id]}"><img class="print" alt="${g.title}封面" src="${g.src}"></span></button>
-        <div class="fileInfo"><button class="fileTitle" data-game="${id}" aria-haspopup="dialog">${g.title}</button><p>${summary}</p></div>
+        <a class="coverArt" href="${g.href}" aria-label="打开《${g.title}》作品档案"><span class="photoPair"><img class="underprint" alt="" loading="lazy" src="${underprints[id]}"><img class="print" alt="${g.title}封面" src="${g.src}"></span></a>
+        <div class="fileInfo"><a class="fileTitle" href="${g.href}">${g.title}</a><p>${summary}</p></div>
         <button class="putBack" title="收起卡片" aria-label="收起《${g.title}》卡片"></button>
       </div>
     </div>`;
@@ -185,6 +185,26 @@ drawers.forEach((d,i)=>{
 });
 openDrawer(0);
 rail.forEach((b,i)=>b.onclick=()=>switchDrawer(0,groups[i]));
+// 只恢复当前历史记录的浏览位置，普通刷新仍从默认展示柜开始。
+const previousView=window.PortfolioBoot.gameReturn && history.state?.archiveView;
+if(previousView){
+ const {group,drawer,selected}=previousView;
+ lists[0]=groups[group];
+ populate(0);
+ rail.forEach((button,j)=>button.setAttribute('aria-pressed',j===group));
+ openDrawer(drawer);
+ selected.forEach(id=>document.querySelector('.open .tab[aria-controls="'+id+'"]')?.click());
+}
+document.addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="games/"]');
+ if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ const archiveView={
+  group:groups.indexOf(lists[0]),drawer:current,
+  selected:[...document.querySelectorAll('.open .tab[aria-expanded=true]')].map(tab=>tab.getAttribute('aria-controls')),
+  chapter:document.querySelector('#gallery.bound .chapterMarks [aria-pressed=true]')?.textContent
+ };
+ history.replaceState({...history.state,archiveView},'');
+});
 const events=[['2026.12','和堂吉诃德一起攻克难关','网易游戏雷火 × 三教杯 · 最佳演出奖、优胜奖'],['2026.10','TROY 上线','绘制猎手、护卫及角色动作。'],['2026 年初','这里什么都没发生','Global Game Jam 北京 ACG 站现场人气投票第一名。'],['2025','新建文件夹','在成都参加聚光灯 48 小时 Game Jam。'],['初中','湖中栖木','开始构思石女的故事。']];
 function timeline(full){
  $('ol').innerHTML=events.slice(0,full?events.length:1).map(([y,n,d],i)=>'<li><div><time>'+y+'</time><b>'+n+'</b>'+d+'</div><img alt="" src="'+(i===4?'../dist/assets/authored/hero-painted-v11.webp':games[[0,1,3,2][i]].src)+'"></li>').join('');
@@ -227,15 +247,9 @@ modal.querySelector('.dismiss').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal&& (e.clientX<modal.getBoundingClientRect().left||e.clientX>modal.getBoundingClientRect().right||e.clientY<modal.getBoundingClientRect().top||e.clientY>modal.getBoundingClientRect().bottom))modal.close()};
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-game]');if(!el)return;
- const id=Number(el.dataset.game);
- if(id===8){
+ if(el.dataset.game==="8"){
  present('<small>个人原创企划　 /　A PERCH IN THE SEA</small><h2>湖中栖木</h2><p>我从初中开始构思这个故事。首页里坠落的石女，正随着黄金之神体内倾泻而出的海水，再次落向深海。</p><h3>阿瓦隆 · 两次回到原路</h3><p>第一次来到悬崖，石女只能落到低处绕路。学会二段跳后，她就能从对岸跳回来。再过一段时间，泥地里的灌木长成巨树，通往上层雨林的路才会出现。</p><a href="folio-preview/p7.webp" target="_blank"><img alt="阿瓦隆地图规划" src="folio-preview/p7.webp"></a><h3>概念动态分镜 · 初剪</h3><p>个人概念策划，尚未制作成可玩游戏。部分概念图和分镜画面使用 AI 辅助制作。</p><video controls playsinline preload="none" poster="folio-preview/p6.webp" src="folio-preview/c2.mp4"></video>');
- return
  }
- const g=games[id],info=entries[id];
- const old=originalFiles.find(item=>item.link===g.href.replace('../dist/',''));
- const media=id<2?'<video controls playsinline preload="metadata" poster="'+g.src+'" src="folio-preview/c'+id+'.mp4"></video>':'<img src="'+g.src+'" alt="'+g.title+'">';
- present('<small>GAME FILE · 0'+(id+1)+'</small><h2>'+g.title+'</h2><p>'+info[2]+'　·　'+info[1]+'　·　'+info[3]+'　·　'+(old?.platform||'TapTap')+'</p><strong>'+info[4]+'</strong><p>'+(old?.summary||info[0])+'</p>'+media+(info[5]?'<h3>我的工作</h3><p>'+info[5]+'</p>':'')+'<a class="visit" target="_blank" rel="noopener" href="'+g.href+'">'+(id<2?'在 TapTap 查看作品':'阅读完整游戏档案')+'</a>')
 });
 const octo=document.createElement('button');octo.className='littleFriend';octo.ariaLabel='和小章鱼打招呼';octo.innerHTML='<img src="../dist/assets/octopus.png" alt="">';
 $('#path').append(octo);
