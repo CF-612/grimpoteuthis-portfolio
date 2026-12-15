@@ -249,7 +249,7 @@ modal.onclick=e=>{if(e.target===modal&& (e.clientX<modal.getBoundingClientRect()
 document.addEventListener('click',e=>{
  const el=e.target.closest('[data-game]');if(!el)return;
  if(el.dataset.game==="8"){
- present('<small>个人原创企划　 /　A PERCH IN THE SEA</small><h2>湖中栖木</h2><p>我从初中开始构思这个故事。首页里坠落的石女，正随着黄金之神体内倾泻而出的海水，再次落向深海。</p><h3>阿瓦隆 · 两次回到原路</h3><p>第一次来到悬崖，石女只能落到低处绕路。学会二段跳后，她就能从对岸跳回来。再过一段时间，泥地里的灌木长成巨树，通往上层雨林的路才会出现。</p><a href="folio-preview/p7.webp" target="_blank"><img alt="阿瓦隆地图规划" src="folio-preview/p7.webp"></a><h3>概念动态分镜 · 初剪</h3><p>个人概念策划，尚未制作成可玩游戏。部分概念图和分镜画面使用 AI 辅助制作。</p><video controls playsinline preload="none" poster="folio-preview/perch-dive.webp" src="folio-preview/c2.mp4"></video>');
+ present('<small>个人原创企划　 /　A PERCH IN THE SEA</small><h2>湖中栖木</h2><p>我从初中开始构思这个故事。首页里坠落的石女，正随着黄金之神体内倾泻而出的海水，再次落向深海。</p><h3>阿瓦隆 · 两次回到原路</h3><p>第一次来到悬崖，石女只能落到低处绕路。学会二段跳后，她就能从对岸跳回来。再过一段时间，泥地里的灌木长成巨树，通往上层雨林的路才会出现。</p><a href="folio-preview/p7.webp" target="_blank"><img alt="阿瓦隆地图规划" src="folio-preview/p7.webp"></a><h3>概念动态分镜 · 初剪</h3><p>个人概念策划，尚未制作成可玩游戏。部分概念图和分镜画面使用 AI 辅助制作。</p><video controls playsinline preload="none" src="folio-preview/c2.mp4"></video>');
  }
 });
 const octo=document.createElement('button');octo.className='littleFriend';octo.ariaLabel='和小章鱼打招呼';octo.innerHTML='<img src="../dist/assets/octopus.png" alt="">';

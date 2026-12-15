@@ -34,7 +34,7 @@
     const backFacing=x<0;
     decoration.style.visibility=backFacing?'hidden':'visible';
     interior.style.visibility=backFacing?'visible':'hidden';
-    panel.setAttribute('fill',backFacing?'#5991a7':'url(#doorBlue)');
+    panel.setAttribute('fill',backFacing?'#a54150':'url(#doorCoral)');
   }
   function animateMailbox(){
     cancelAnimationFrame(mailFrame);
