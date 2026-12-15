@@ -21,13 +21,6 @@ main>.folio:not(.notes){--surface-height:clamp(305px,30vw,455px);background:line
 .folio.notes :is(#collection,#path)>div:first-child{border-color:#d0eff944}
 .folio.notes :is(#collection,#path)>div:first-child :is(h2,small,aside),#contact h2,#contact h2 .section-english,#contact h2:before{color:#fff2dc}
 .folio.notes :is(#collection,#path)>div:first-child :is(aside,small){color:#d8f3fc}
-#path li div{color:#e4edf8}
-#path li b{color:#fff6e8}
-#path li time{color:#ffcf9c}
-#path ol:before{border-color:#9dd4e8}
-#path li:after{color:#ffe2a5;background:#2c4b70;box-shadow:0 0 18px #87f1ff42,inset 1px 1px 1px #fff7}
-#path button[aria-expanded]{color:#fff1d5;background:#263a61;border:1px solid #9ec8de;box-shadow:inset 0 -4px 6px #89c4e22e,0 0 20px #8bd4f822}
-#path button[aria-expanded]:hover{background:#37547b}
 #path .littleFriend{filter:drop-shadow(0 0 14px #ffb96059)}
 #contact{background:#1c3262!important}
 #contact:after{

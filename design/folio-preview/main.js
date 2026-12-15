@@ -52,10 +52,43 @@ function folderPrint(id,cover){
  </div>`;
 }
 
+// 在纸张自身的坐标系中画出从左边缘经页签到右边缘的一条连续曲线。
+// 只观察宽度和页签尺寸，抽卡和收柜动画不参与轮廓计算。
+function traceFolder(edge){
+ const sheet=edge.closest('.sheet'),svg=sheet.querySelector('.paperRim');
+ const style=getComputedStyle(edge),w=sheet.clientWidth;
+ if(!w)return;
+ const x=parseFloat(style.left)+new DOMMatrix(style.transform).e;
+ const end=x+edge.offsetWidth,top=72+edge.offsetTop-edge.offsetHeight;
+ const l=2,r=w-2,y=72;
+ const shoulder=Math.min(13,x/3,(w-end)/3),radius=Math.min(18,x/2,(w-end)/2);
+ const bend=[2,-2,1.7,-1.8,-2.2,1.5,-1.4,2][sheet.dataset.project];
+ function run(a,b){
+  const d=(b-a)/3;
+  return `C${a+d} ${y+bend*1.8} ${b-d} ${y-bend*1.7} ${b} ${y}`;
+ }
+ const outline=`M${l+14} 230 L${l} ${y+radius}
+ Q${l} ${y} ${l+radius} ${y}
+ ${run(l+radius,x-shoulder)}
+ Q${x} ${y} ${x} ${y-shoulder}
+ L${x} ${top+17} Q${x+1} ${top} ${x+20} ${top}
+ C${x+36} ${top-bend} ${end-36} ${top+bend} ${end-19} ${top}
+ Q${end} ${top} ${end} ${top+18}
+ L${end} ${y-shoulder} Q${end} ${y} ${end+shoulder} ${y}
+ ${run(end+shoulder,r-radius)}
+ Q${r} ${y} ${r} ${y+radius} L${r-14} 230`;
+ svg.querySelectorAll('path').forEach(path=>path.setAttribute('d',outline));
+}
+const contourObserver=new ResizeObserver(entries=>{
+ const edges=new Set(entries.map(({target})=>target.matches('.edge')?target:target.parentElement?.querySelector('.edge')));
+ for(const edge of edges)if(edge?.isConnected)traceFolder(edge);
+});
+
 function populate(i){
  let steps=0;
  const holder=drawers[i].querySelector('.tabs'),ids=lists[i];
  holder.parentElement.style.setProperty('--rows',ids.length);
+ holder.querySelectorAll('.edge,.paperRim').forEach(el=>contourObserver.unobserve(el));
  holder.replaceChildren(...ids.map((id,j)=>{
   const g=games[id],s=document.createElement('div'),info=entries[id];
   const old=originalFiles.find(item=>item.link===g.href.split('?')[0]);
@@ -82,10 +115,7 @@ function populate(i){
   s.style.setProperty('--place',place+'%');
   s.innerHTML=`
     <div class="folderFace">
-      <svg class="paperRim" viewBox="0 0 960 18" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 20Q2 3 17 5Q101 1 164 6T299 5C366 1 463 10 533 5S671 9 740 5Q816 2 854 5T943 5Q958 6 960 20V26H0Z"/>
-        <path d="M4 17Q9 7 22 9L97 8M109 8L136 9M303 9Q351 6 421 10M642 10L727 9M828 8Q920 12 941 9"/>
-      </svg>
+      <svg class="paperRim" aria-hidden="true"><path/><path class="tone"/><path class="rimLight"/></svg>
       ${folderPrint(id,g.src)}
       <div class="edge">
         <button class="tab" aria-controls="${key}"><img alt="" src="${g.src}"><span>${g.title}</span><b aria-hidden="true"></b></button>
@@ -98,7 +128,15 @@ function populate(i){
     </div>
     <div class="pocket">
       <div class="flag off" id="${key}" role="group" aria-label="${g.title}项目卡">
-        ${awards[id] && id !== 2 ? `<svg class="medal" role="img" aria-label="${awards[id]}" viewBox="0 0 40 49" stroke="#623849" stroke-width="2.3" stroke-linejoin="round"><path fill="#87bada" d="M10 24 4 45l9-4 4 6 4-16 6 16 3-7 8 3-8-20Z"/><circle cx="20" cy="18" r="16" fill="#ffb565"/><path fill="#fff6bd" d="m20 6 3.8 7.5 8.2 1.3-6 5.6 1.4 8-7.4-4-7.4 4 1.4-8-6-5.6 8.2-1.3Z" stroke-width="1.7"/></svg>` : ""}
+        ${awards[id] && id !== 2 ? `<svg class="medal" role="img" aria-label="${awards[id]}" viewBox="0 0 56 70" stroke="#673548" stroke-width="2" stroke-linejoin="round">
+          <path d="M12 32 5 63l11-5 6 9 6-25 6 25 7-10 10 6-7-32Z" fill="#cb5450"/>
+          <path d="M17 39 12 56m28-17 4 16" stroke="#ffd191"/>
+          <path d="M28 2l6 4 8 0 3 7 7 5-1 8 2 7-6 5-3 8-8 1-8 4-7-4-9-1-3-8-6-5 2-8-1-8 7-4 3-7 8 0Z" fill="#eda040"/>
+          <circle cx="28" cy="26" r="19" fill="#ffdd7c" stroke="#ffeab5" stroke-width="2.5"/>
+          <circle cx="28" cy="26" r="16" stroke="#b36031" stroke-width="1.5" fill="#ffb74c"/>
+          <path d="m28 12 4.1 8.6 9.7 1.4-7.2 6.7 2 9.2-8.6-4.4-8.6 4.4 2-9.2-7.2-6.7 9.7-1.4Z" fill="#fff8cd" stroke="#9d492e" stroke-width="1.7"/>
+          <path d="M12 4q0 8 8 9-8 1-8 9-1-8-9-9 8-1 9-9" fill="#fffef5" stroke="none"/>
+        </svg>` : ""}
         <a class="coverArt" href="${g.href}" aria-label="打开《${g.title}》作品档案"><span class="photoPair"><img class="underprint" alt="" loading="lazy" src="${underprints[id]}"><img class="print" alt="${g.title}封面" src="${g.src}"></span></a>
         <div class="fileInfo"><a class="fileTitle" href="${g.href}">${g.title}</a><p>${summary}</p></div>
         <button class="putBack" title="收起卡片" aria-label="收起《${g.title}》卡片"></button>
@@ -117,6 +155,7 @@ function populate(i){
   card.querySelector('.putBack').onclick=()=>{show(false);tab.focus({preventScroll:true})};
   show(false);return s
  }));
+ holder.querySelectorAll('.edge,.paperRim').forEach(el=>contourObserver.observe(el));
  holder.parentElement.style.setProperty('--steps',steps);
  refreshCord(drawers[i]);
 }
@@ -212,11 +251,49 @@ document.addEventListener('click',event=>{
  history.replaceState({...history.state,archiveView},'');
 });
 const events=[['2026.12','和堂吉诃德一起攻克难关','网易游戏雷火 × 三教杯 · 最佳演出奖、优胜奖'],['2026.10','TROY 上线','绘制猎手、护卫及角色动作。'],['2026 年初','这里什么都没发生','Global Game Jam 北京 ACG 站现场人气投票第一名。'],['2025','新建文件夹','在成都参加聚光灯 48 小时 Game Jam。'],['初中','湖中栖木','开始构思石女的故事。']];
-function timeline(full){
- $('ol').innerHTML=events.slice(0,full?events.length:1).map(([y,n,d],i)=>'<li><div><time>'+y+'</time><b>'+n+'</b>'+d+'</div><img alt="" src="'+(i===4?'../dist/assets/authored/hero-painted-v11.webp':games[[0,1,3,2][i]].src)+'"></li>').join('');
- const btn=$('#path button');btn.textContent=full?'收起时间线':'展开完整时间线';btn.setAttribute('aria-expanded',full);btn.onclick=()=>{timeline(!full);if(full)$('#path').scrollIntoView()}
+// 每个时间点沿中轴串接。展开时保留第一枚节点，避免图片重载和首屏跳动。
+const moments=$('#moments'), tideToggle=$('#path .tideToggle');
+function memoryNode([date,title,caption],index){
+ const item=document.createElement('li');
+ const art=[
+  '<span class="millScene"><img alt="" src="folio-preview/p5.webp"><img alt="" src="folio-preview/p3.webp"></span>',
+  '<span class="hunterScene"><img alt="" src="folio-preview/p0.webp"><img alt="" src="folio-preview/p2.webp"></span>',
+  '<img alt="" src="'+games[3].src+'">',
+  '<img alt="" src="'+games[2].src+'">',
+  '<img alt="" src="../dist/assets/authored/hero-painted-v11.webp">'
+ ][index];
+ item.innerHTML=`
+  <svg class="current" viewBox="-25 0 50 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0C-1 32-14 49 0 100S4 159 0 200"/>
+    <path d="M0 0C3 42 9 49 0 100S-10 175 0 200"/>
+    <circle cx="-6" cy="56" r="2.6"/><circle cx="6" cy="153" r="2"/>
+  </svg>
+  <div><time>${date}</time><b>${title}</b><span>${caption}</span></div>
+  <figure class="memory">
+   ${art}
+   <svg viewBox="0 0 360 208" aria-hidden="true" preserveAspectRatio="none">
+    <path d="M17 67Q34 15 125 13M140 12L152 12M327 158Q301 190 227 196" stroke="#fffcdf" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g fill="#fff3bd"><path d="M33 4Q34 20 47 21Q34 22 33 37Q31 22 19 21Q31 20 33 4M320 170Q322 187 336 189Q322 190 320 207Q318 190 305 189Q318 187 320 170"/><circle cx="343" cy="170" r="3"/></g>
+    <g stroke="#ade1ee" fill="#c3eaff2a"><circle cx="337" cy="17" r="10"/><circle cx="352" cy="-3" r="4"/><circle cx="7" cy="153" r="5"/></g>
+    <path d="M331 16q1-5 6-5" stroke="#fff" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+   </svg>
+  </figure>`;
+ return item;
 }
-timeline(false);
+moments.append(memoryNode(events[0],0));
+tideToggle.onclick=()=>{
+ const expand=tideToggle.getAttribute('aria-expanded')!=='true';
+ tideToggle.setAttribute('aria-expanded',expand);
+ tideToggle.querySelector('span').textContent=expand?'收起时间线':'展开完整时间线';
+ if(expand){
+  moments.append(...events.slice(1).map((event,i)=>memoryNode(event,i+1)));
+  moments.children[1].scrollIntoView({behavior:reduce?'instant':'smooth',block:'nearest'});
+ }else{
+  while(moments.childElementCount>1)moments.lastElementChild.remove();
+  $('#path').scrollIntoView({behavior:'instant',block:'start'});
+ }
+};
+
 
 $('.railSurface').onclick=()=>switchDrawer(current<0?0:-1);
 new MutationObserver(()=>{

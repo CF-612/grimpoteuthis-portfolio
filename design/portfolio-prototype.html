@@ -74,6 +74,10 @@ html[data-intro-loading] #intro-loading{position:fixed;inset:0;z-index:1001;disp
 <section id="archive"><div><h2>游戏档案 <small>GAME ARCHIVES</small></h2><aside>点页签抽卡，点封面或标题查看作品</aside></div>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
  <defs>
+  <linearGradient id="folderLight" x2="0" y2="1">
+   <stop stop-color="#fff" stop-opacity=".32"/><stop offset=".34" stop-color="#fff" stop-opacity="0"/>
+   <stop offset=".7" stop-color="#865342" stop-opacity=".12"/>
+  </linearGradient>
   <filter id="pencil" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
    <feFlood flood-color="white" result="paper"/>
    <feComposite in="SourceGraphic" in2="paper" operator="over"/>
@@ -102,7 +106,35 @@ html[data-intro-loading] #intro-loading{position:fixed;inset:0;z-index:1001;disp
 <dl><div><dt>累计游玩</dt><dd></dd></div><div><dt>近两周</dt><dd></dd></div></dl>
 <h4></h4><p class="review"></p><span class="stamp">游玩笔记</span></article></div>
 </section>
-<section id="path"><div><h2>我的足迹 <small>TIMELINE</small></h2><aside>从现在，往回看</aside></div><ol></ol><button aria-expanded="false">展开完整时间线</button></section>
+<section id="path"><div><h2>我的足迹 <small>TIMELINE</small></h2><aside>从现在，往回看</aside></div><ol id="moments"></ol><button class="tideToggle" aria-expanded="false" aria-controls="moments">
+ <svg aria-hidden="true" class="scallop" viewBox="0 0 180 108" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+   <linearGradient id="nacre" x2=".25" y2="1">
+    <stop stop-color="#fff1ca"/><stop offset=".38" stop-color="#ffbdad"/><stop offset=".8" stop-color="#bc79a1"/><stop offset="1" stop-color="#785f9c"/>
+   </linearGradient>
+   <radialGradient id="pearl" cx=".32" cy=".25" r=".77">
+    <stop stop-color="#fff"/><stop offset=".45" stop-color="#fff5cd"/><stop offset=".78" stop-color="#ffdba8"/><stop offset="1" stop-color="#d8999d"/>
+   </radialGradient>
+   <path id="frond" d="M76 88Q54 85 35 64Q53 67 57 77Q47 65 50 55Q60 62 59 79Q71 84 76 88M58 82Q42 74 26 80Q34 88 58 82" fill="#76bfc0" stroke="#a2dad0" stroke-width="1"/>
+  </defs>
+  <use href="#frond"/><use href="#frond" transform="translate(180 4) scale(-1 1)"/>
+  <g class="shellLid">
+   <path d="M90 85C76 82 42 62 47 50Q48 45 55 44Q52 29 69 29Q74 15 88 23Q100 15 108 28Q124 27 124 42Q136 45 131 58Q126 72 90 85Z" fill="url(#nacre)" stroke="#ffdfbe" stroke-width="2"/>
+   <path d="M55 44Q62 58 84 77M69 29Q72 54 87 75M88 23L90 75M108 28Q102 57 93 75M124 42Q119 57 97 76" stroke="#ae6585" stroke-width="2.4"/>
+   <path d="M60 39Q62 35 66 35M74 29Q78 23 83 26M94 25Q98 23 102 27M111 32Q119 33 119 39" stroke="#fff7df" stroke-width="3"/>
+  </g>
+  <ellipse cx="90" cy="77" rx="33" ry="12" fill="#935b86" stroke="#ffcdad" stroke-width="2"/>
+  <g class="shellPearl">
+   <circle cx="90" cy="62" r="17" fill="url(#pearl)" stroke="#fffce0" stroke-width="2"/>
+   <path d="M80 60Q82 53 88 53" stroke="#fff" stroke-width="4"/>
+  </g>
+  <path d="M55 74Q90 86 125 74Q126 85 114 86Q110 95 101 92Q91 100 80 92Q70 95 66 86Q56 86 55 74Z" fill="url(#nacre)" stroke="#ffdeb9" stroke-width="2"/>
+  <path d="M67 85L71 80M80 91L82 82M100 91L98 82M113 86L109 80" stroke="#fff3d5" stroke-width="2"/>
+  <path d="M35 32Q36 41 44 42Q36 43 35 52Q34 43 26 42Q34 41 35 32M139 18Q141 31 150 31Q140 32 139 43Q138 32 128 31Q137 30 139 18" fill="#ffedb6"/>
+  <circle cx="53" cy="19" r="3" fill="#ffefc6"/><circle cx="147" cy="56" r="4" stroke="#b2eeff" stroke-width="1.6"/>
+ </svg>
+ <span>展开完整时间线</span>
+</button></section>
 </div>
 <dialog id="folioModal"><button class="dismiss" aria-label="关闭">×</button><div class="paper"></div></dialog>
 <section class="contact" id="contact"><h2>深海邮箱<span class="section-english" lang="en">DEEP SEA MAIL</span></h2><img class="cloud contact-cloud-a" src="../dist/assets/cloud-puff-3.svg" alt="" aria-hidden="true" loading="lazy"><img class="cloud contact-cloud-b" src="../dist/assets/cloud-puff-4.svg" alt="" aria-hidden="true" loading="lazy"><div class="mailbox-hint" aria-hidden="true"><span class="mailbox-hint-label">寄一封信</span><svg viewBox="0 0 140 90"><path d="M8 6C65 2 63 49 100 76M88 69L100 76 101 62"/></svg></div><div class="mail-scene"><div class="mail-message"><i class="octopus-watermark mail-mascot" aria-hidden="true"></i><svg class="mail-message-tail" viewBox="0 0 40 44" aria-hidden="true"><path d="M1 3L37 22L1 41"/></svg><span class="letter-kicker">A LETTER TO ME</span><span class="letter-title">有话可以寄到这里</span><i class="letter-stamp" aria-hidden="true">✧<small>POST</small></i><p>邮箱：<a href="mailto:2122457659@qq.com">2122457659@qq.com</a></p><div><a href="mailto:2122457659@qq.com">写邮件</a><button class="copy-email" type="button">复制地址</button></div><span class="copy-status" role="status"></span></div><button class="mailbox" type="button" aria-expanded="false" aria-label="打开邮箱"><div class="mail-assembly">
