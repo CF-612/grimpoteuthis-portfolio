@@ -8,6 +8,10 @@ const $=s=>document.querySelector(s), games=[
 ['勇者扑街兵工厂','arsenal','美术 · 策划 · 优胜奖'],
 ['终末逐光','light-title','人物美术']
 ].map(([title,id,role,link],i)=>({title,id,role,src:i<2?'prototype-'+id+'.webp':'../dist/assets/games/'+id+'.webp',href:link||'../dist/games/'+id.split('-')[0]+'.html'}))
+const underprints=['folio-preview/p3.webp','folio-preview/p0.webp',...[
+ 'screens/folder-tap-2.webp','screens/nothing-tap-2.webp','screens/rabbit-gameplay.jpg',
+ 'evidence/jiangnan-plan-22.webp','evidence/arsenal-good-ending-v35.webp','screens/light-tap-2.webp'
+].map(path=>'../dist/assets/games/'+path)];
 const papers=['#bce1de','#f5ceb6','#ffe0a0','#cfdaed','#e6d4ea','#cedfb2','#f6c1aa','#c1d4e0'],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let current=0;
 const groups=[[0,1,2,3,4,5,6,7],[0,2,3,4,5,6],[0,1,2,3,6,7],[4]], lists=[groups[0],[0,1,3,5],[2]];
@@ -89,12 +93,9 @@ function populate(i){
     </div>
     <div class="pocket">
       <div class="flag off" id="${key}" role="group" aria-label="${g.title}项目卡">
-        <button class="coverArt" data-game="${id}" aria-label="打开《${g.title}》作品档案"><img alt="${g.title}封面" src="${g.src}"></button>
-        <div class="fileInfo"><strong>${g.title}</strong><p>${summary}</p></div>
-        <div class="fileActions">
-          <button class="readFile" data-game="${id}">查看<span>作品</span>档案</button>
-          <button class="putBack" aria-label="收起《${g.title}》卡片">收起</button>
-        </div>
+        <button class="coverArt" aria-haspopup="dialog" data-game="${id}" aria-label="打开《${g.title}》作品档案"><span class="photoPair"><img class="underprint" alt="" loading="lazy" src="${underprints[id]}"><img class="print" alt="${g.title}封面" src="${g.src}"></span></button>
+        <div class="fileInfo"><button class="fileTitle" data-game="${id}" aria-haspopup="dialog">${g.title}</button><p>${summary}</p></div>
+        <button class="putBack" title="收起卡片" aria-label="收起《${g.title}》卡片"></button>
       </div>
     </div>`;
   const tab=s.querySelector('.tab'),card=s.querySelector('.flag');
