@@ -71,7 +71,7 @@ function populate(i){
         <button class="coverArt" data-game="${id}" aria-label="打开《${g.title}》作品档案"><img alt="${g.title}封面" src="${g.src}"></button>
         <div class="fileInfo"><strong>${topic}</strong><p>${note}</p></div>
         <div class="fileActions">
-          <button class="readFile" data-game="${id}">查看作品档案</button>
+          <button class="readFile" data-game="${id}">查看<span>作品</span>档案</button>
           <button class="putBack" aria-label="收起《${g.title}》卡片">收起</button>
         </div>
       </div>

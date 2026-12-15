@@ -196,12 +196,15 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 }
 @container (max-width:680px){
  #box .inside{--pitch:248px;--lip:60px}
- #box .flag{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+ /* 窄屏卡片从袋口向上量，纸面文字换行不再拉长卡片。 */
+ #box .pocket{--lift:clamp(178px,34cqw,194px)}
+ #box .flag{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:5px}
  #box .coverArt{flex:1}
  #box .fileInfo{line-height:1.35}
- #box .fileInfo strong{font-size:14px}
- #box .fileInfo p{margin-top:2px}
- #box .fileActions{font-size:12px;font-family:system-ui}
+ #box .fileInfo strong{font-size:14px;line-height:1.1}
+ #box .fileInfo p{margin:0}
+ #box .fileActions{font:12px/1.2 system-ui;padding-top:3px}
+ #box .fileActions button{min-height:30px}
  #box .putBack{padding:5px 8px}
  #box .fileFacts{padding-top:10px}
  #box .byline{display:grid}
@@ -213,6 +216,8 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 }
 @container (max-width:410px){
  #box .inside{--pitch:268px;--lip:68px}
+ #box .pocket{--lift:170px}
+ #box .fileInfo strong{display:none}
  #box .fileInfo{font-size:11px}
  #box .byline{font-size:11px}
  #box .byline strong{font-size:13px}
@@ -227,8 +232,8 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 }
 @container (max-width:315px){
  #box .inside{--pitch:296px;--lip:82px}
- #box .fileActions{flex-wrap:wrap;justify-content:center;gap:3px}
- #box .fileActions button{padding:4px}
+ #box .fileActions button{padding:3px}
+ #box .readFile span{display:none}
  #box .tab{font-size:12px}
 }
 
