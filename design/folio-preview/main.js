@@ -9,12 +9,12 @@ const $=s=>document.querySelector(s), games=[
 ['终末逐光','light-title','人物美术']
 ].map(([title,id,role,link],i)=>({title,id,role,src:i<2?'prototype-'+id+'.webp':'../dist/assets/games/'+id+'.webp',href:link||'../dist/games/'+id.split('-')[0]+'.html'}))
 const papers=['#bce1de','#f5ceb6','#ffe0a0','#cfdaed','#e6d4ea','#cedfb2','#f6c1aa','#c1d4e0'],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let current=0,timer;
+let current=0;
 const groups=[[0,1,2,3,4,5,6,7],[0,2,3,4,5,6],[0,1,2,3,6,7],[4]], lists=[groups[0],[0,1,3,5],[2]];
 const names=['展示柜','2026','2025'];
 $('.rail').innerHTML='<button class="railSurface" title="收起当前抽屉" aria-label="收起当前抽屉"></button>'+['全部作品','策划作品','游戏美术','独立开发'].map((n,i)=>'<button class="filter" aria-pressed="'+(!i)+'">'+n+'</button>').join('');
-$('#drawers').innerHTML=names.map((n,i)=>'<div class="drawer"><div class="inside" inert><button class="cord" aria-label="拉绳收起'+n+'"></button><div class="tabs"></div></div><button class="face" aria-expanded="false">'+n+'</button></div>').join('');
-const drawers=[...document.querySelectorAll('.drawer')], state=[[],[],[]];
+$('#drawers').innerHTML=names.map((n,i)=>'<div class="drawer"><div class="inside" inert><button class="cord" aria-label="收起全部卡片" title="收起全部卡片"></button><div class="tabs"></div></div><button class="face" aria-expanded="false">'+n+'</button></div>').join('');
+const drawers=[...document.querySelectorAll('.drawer')];
 const entries=[
  ['为不会跳跃的骑士搭路，轮流跨过错位的故事。','六人团队','制作人 · 策划 · 美术','物理解谜','三教杯 · 最佳演出奖、优胜奖','我规划游戏的整体流程，设计最后一关，写了全部剧情和角色对白。前面关卡的具体设计由关卡策划负责。我也参与了程序与美术制作，负责风格审核、项目排期、版本整合、问题修复和上传。'],
  ['安排战士出手次序，让神力在小队间传递。','团队项目','角色美术 · 动作设计','回合策略','全国大学生数字媒体科技作品及创意竞赛 · 国赛一等奖','我绘制了猎手与护卫、角色动作、半身像和遗物图标，也制作了部分界面和宣传素材。宣传五图的背景与游戏 LOGO 由团队 UI 成员制作。'],
@@ -27,16 +27,8 @@ const entries=[
 ];
 const originalFiles=window.portfolioData.games;
 // 页签在各自纸面内独立定位，不随抽卡、筛选或排序左右翻转。
-const fileNotes=[
- [85,'统筹整体流程，设计最后一关，撰写全部剧情和对白，负责版本整合。'],
- [49,'绘制猎手和护卫的角色动作、半身像、遗物图标及部分宣传素材。'],
- [7,'吞噬软件能获得能力，内存占用也会影响移动速度。'],
- [29,'切换墙面检查遮挡，用胶带固定家具，让房间经得起查房。'],
- [72,'为纪念宠物兔而作。策划案记录了跳跃机制和夜间城市的谜题流程。'],
- [94,'从村口柴房到宗祠，规划材料合成、拖拽修复和建筑知识反馈。'],
- [56,'从怪物草图到正式形象，档案还收录了过场、结局与技能树界面。'],
- [14,'离灯的立绘与跳跃切片，以及第二关祭司和尾王的设计。']
-];
+const fileLayout=[[9,51],[65,3],[93,14],[77,6],[23,54],[6,53],[92,18],[70,3]];
+const awards=['最佳演出奖 · 优胜奖','国赛一等奖','TapTap 年度参展入选','GGJ 现场人气第一','','省赛三等奖','优胜奖',''];
 function populate(i){
  const holder=drawers[i].querySelector('.tabs'),ids=lists[i];
  holder.parentElement.style.setProperty('--rows',ids.length);
@@ -47,32 +39,32 @@ function populate(i){
   const genre=old?.tags.join(' · ')||info[3];
   const role=old?.role||info[2];
   const summary=old?.summary||info[0];
-  const [place,note]=fileNotes[id];
+  const [place,x]=fileLayout[j===0?0:id];
+  s.dataset.wing=x<35?'left':'right';
   const credits=old?.recognition?.map(a=>a.text) || (id===0?['网易游戏雷火 × 三教杯 · 优胜奖、最佳演出奖']:id===1?[info[4]]:[]);
   const key='project-card-'+i+'-'+id;
   // 纸页和页签按项目定位。卡片在各自的袋口独立升起。
   s.className='sheet';
   s.style.setProperty('--lean',[-.35,.25,-.4,.16,.45,-.23,.34,-.19][id]+'deg');
-  s.style.setProperty('--card-x',(j===0?53:[53,3,15,8,49,55,12,45][id])+'%');
+  s.style.setProperty('--card-x',x+'%');
 
   s.style.setProperty('--drift',[0,3,-2,5,0,-4,4,0][j]+'px');
   s.style.setProperty('--tilt',[-1.6,1.2,-.7,1.8,-1.3,.75,-1.8,1.3][id]+'deg');
   s.style.setProperty('--row',j);
   s.style.setProperty('--paper',papers[id]);
-  s.style.setProperty('--place',(j===0?9:100-place)+'%');
+  s.style.setProperty('--place',place+'%');
   s.innerHTML=`
     <div class="folderFace">
       <button class="tab" aria-controls="${key}"><img alt="" src="${g.src}"><span>${g.title}</span><b aria-hidden="true"></b></button>
       <div class="fileFacts">
-        <div class="byline"><strong>${role}</strong><span>${genre}　/　${info[1]}　/　${platform}</span></div>
-        <p class="synopsis">${summary}</p>
-        <div class="honors">${credits.map(text=>'<p class="credit">'+text+'</p>').join('')}</div>
+        <div class="byline"><strong>${role}</strong><span>${genre} · ${info[1]} · ${platform}</span></div>
+        <div class="honors" title="${credits.join(' · ')}">${awards[id]}</div>
       </div>
     </div>
     <div class="pocket">
       <div class="flag off" id="${key}" role="group" aria-label="${g.title}项目卡">
         <button class="coverArt" data-game="${id}" aria-label="打开《${g.title}》作品档案"><img alt="${g.title}封面" src="${g.src}"></button>
-        <div class="fileInfo"><strong>${g.title}</strong><p>${note}</p></div>
+        <div class="fileInfo"><strong>${g.title}</strong><p>${summary}</p></div>
         <div class="fileActions">
           <button class="readFile" data-game="${id}">查看<span>作品</span>档案</button>
           <button class="putBack" aria-label="收起《${g.title}》卡片">收起</button>
@@ -89,12 +81,46 @@ function populate(i){
   }
   tab.onclick=()=>show(tab.ariaExpanded!=='true');
   card.querySelector('.putBack').onclick=()=>{show(false);tab.focus({preventScroll:true})};
-  show(state[i].includes(id));return s
+  show(false);return s
  }))
 }
 function openDrawer(i){current=i;drawers.forEach((d,j)=>{d.classList.toggle('open',i===j);d.querySelector('.face').setAttribute('aria-expanded',i===j);d.querySelector('.inside').inert=i!==j})}
-drawers.forEach((d,i)=>{populate(i);d.querySelector('.face').onclick=()=>{clearTimeout(timer);rail.forEach((el,j)=>el.setAttribute('aria-pressed',groups[j]===lists[0]));openDrawer(current===i?-1:i)};d.querySelector('.cord').onclick=()=>openDrawer(-1)});openDrawer(0)
-const rail=[...document.querySelectorAll('.rail .filter')];rail.forEach((b,i)=>b.onclick=()=>{clearTimeout(timer);if(lists[0]===groups[i]&&current===0)return;openDrawer(-1);rail.forEach(x=>x.setAttribute('aria-pressed',x===b));timer=setTimeout(()=>{lists[0]=groups[i];state[0]=[];populate(0);openDrawer(0)},reduce?0:470)})
+const rail=[...document.querySelectorAll('.rail .filter')];
+let switching=false;
+function retract(drawer){
+ drawer.querySelectorAll('.tab[aria-expanded="true"]').forEach(tab=>tab.click());
+}
+function settled(nodes,property){
+ return Promise.allSettled([...nodes].flatMap(node=>node.getAnimations()
+  .filter(a=>a.transitionProperty===property).map(a=>a.finished)));
+}
+async function switchDrawer(next,group=lists[0]){
+ if(switching || (current===next && group===lists[0]))return;
+ switching=true;
+ try{
+  if(current>=0){
+   const drawer=drawers[current],inside=drawer.querySelector('.inside');
+   retract(drawer);
+   inside.inert=true;
+   await settled(drawer.querySelectorAll('.flag'),'transform');
+   openDrawer(-1);
+   await settled([inside],'height');
+  }
+  if(group!==lists[0]){
+   lists[0]=group;
+   populate(0);
+   rail.forEach((el,j)=>el.setAttribute('aria-pressed',groups[j]===group));
+  }
+  if(next>=0)openDrawer(next);
+ }finally{switching=false}
+}
+drawers.forEach((d,i)=>{
+ populate(i);
+ d.querySelector('.face').onclick=()=>switchDrawer(current===i?-1:i);
+ d.querySelector('.cord').onclick=()=>retract(d);
+});
+openDrawer(0);
+rail.forEach((b,i)=>b.onclick=()=>switchDrawer(0,groups[i]));
 const events=[['2026.12','和堂吉诃德一起攻克难关','网易游戏雷火 × 三教杯 · 最佳演出奖、优胜奖'],['2026.10','TROY 上线','绘制猎手、护卫及角色动作。'],['2026 年初','这里什么都没发生','Global Game Jam 北京 ACG 站现场人气投票第一名。'],['2025','新建文件夹','在成都参加聚光灯 48 小时 Game Jam。'],['初中','湖中栖木','开始构思石女的故事。']];
 function timeline(full){
  $('ol').innerHTML=events.slice(0,full?events.length:1).map(([y,n,d],i)=>'<li><div><time>'+y+'</time><b>'+n+'</b>'+d+'</div><img alt="" src="'+(i===4?'../dist/assets/authored/hero-painted-v11.webp':games[[0,1,3,2][i]].src)+'"></li>').join('');
@@ -102,10 +128,7 @@ function timeline(full){
 }
 timeline(false);
 
-$('.railSurface').onclick=()=>{
- clearTimeout(timer);rail.forEach((el,j)=>el.setAttribute('aria-pressed',groups[j]===lists[0]));
- openDrawer(current<0?0:-1)
-};
+$('.railSurface').onclick=()=>switchDrawer(current<0?0:-1);
 new MutationObserver(()=>{
  const label=current<0?'打开展示柜':'收起当前抽屉';
  $('.railSurface').title=label;$('.railSurface').setAttribute('aria-label',label)
@@ -148,7 +171,7 @@ document.addEventListener('click',e=>{
  const g=games[id],info=entries[id];
  const old=originalFiles.find(item=>item.link===g.href.replace('../dist/',''));
  const media=id<2?'<video controls playsinline preload="metadata" poster="'+g.src+'" src="folio-preview/c'+id+'.mp4"></video>':'<img src="'+g.src+'" alt="'+g.title+'">';
- present('<small>GAME FILE　/　0'+(id+1)+'</small><h2>'+g.title+'</h2><p>'+info[2]+'　·　'+info[1]+'　·　'+info[3]+'　·　'+(old?.platform||'TapTap')+'</p><strong>'+info[4]+'</strong><p>'+(old?.summary||info[0])+'</p>'+media+(info[5]?'<h3>我的工作</h3><p>'+info[5]+'</p>':'')+'<a class="visit" target="_blank" rel="noopener" href="'+g.href+'">'+(id<2?'在 TapTap 查看作品':'阅读完整游戏档案')+'</a>')
+ present('<small>GAME FILE · 0'+(id+1)+'</small><h2>'+g.title+'</h2><p>'+info[2]+'　·　'+info[1]+'　·　'+info[3]+'　·　'+(old?.platform||'TapTap')+'</p><strong>'+info[4]+'</strong><p>'+(old?.summary||info[0])+'</p>'+media+(info[5]?'<h3>我的工作</h3><p>'+info[5]+'</p>':'')+'<a class="visit" target="_blank" rel="noopener" href="'+g.href+'">'+(id<2?'在 TapTap 查看作品':'阅读完整游戏档案')+'</a>')
 });
 const octo=document.createElement('button');octo.className='littleFriend';octo.ariaLabel='和小章鱼打招呼';octo.innerHTML='<img src="../dist/assets/octopus.png" alt="">';
 $('#path').append(octo);
