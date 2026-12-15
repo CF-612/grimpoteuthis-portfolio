@@ -196,7 +196,7 @@
     figure.style.setProperty('--float-duration',(5.3+i%4*.8)+'s');figure.style.setProperty('--float-delay',(-i*.67)+'s');figure.style.setProperty('--float-y',(7+i%3*3)+'px');figure.style.setProperty('--float-x',(i%2?-5:5)+'px');figure.append(button,caption);nodes.push(figure);
     for(let cycle=0;cycle<(data.arts.length>1?3:1);cycle++){
     const thumb=make('button');thumb.type='button';thumb.setAttribute('aria-label','选择'+art.name);thumb.setAttribute('aria-pressed','false');thumb.dataset.artIndex=String(i);thumb.dataset.slot=String(cycle*data.arts.length+i);
-    const small=make('img');small.alt=art.name;small.width=360;small.height=260;small.draggable=false;setImageSource(small,art.thumb);
+    const small=make('img');small.alt=art.name;small.width=360;small.height=260;small.draggable=false;small.src=art.thumb;
     thumb.title=art.name;thumb.dataset.number=String(i+1).padStart(2,'0');thumb.style.setProperty('--thumb-x',String(data.arts.length>1?i/(data.arts.length-1):.5));thumb.append(small);thumb.addEventListener('click',()=>focus(i,true));thumbButtons.push(thumb);
     }
   });

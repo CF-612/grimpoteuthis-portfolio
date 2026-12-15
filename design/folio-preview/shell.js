@@ -126,6 +126,7 @@
     if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)index=sections.length-1;
     if(index===selected)return;
     selected=index;
+    document.querySelector('header').classList.toggle('submerged',index>=sections.indexOf(document.querySelector('#gallery')));
     navLinks.forEach((link,i)=>{
       link.classList.toggle('current',i===index);
       if(i===index)link.setAttribute('aria-current','location');

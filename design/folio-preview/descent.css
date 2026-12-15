@@ -1,0 +1,114 @@
+/* 以栖木的海面为分界。不同段落在交界处共享同一水色。 */
+main{overflow-x:clip}
+#about{background:radial-gradient(ellipse at 9% 46%,#ece1ef88,transparent 45%),linear-gradient(#fff9f0,#fff6eb 75%,#fbf3ec)!important}
+main>.folio:not(.notes){--surface-height:clamp(335px,33vw,535px);background:linear-gradient(#fbf3ec,#fff6ea 14%,#ffd2b3 calc(100% - var(--surface-height)),#75bbce)}
+#archive::before{width:100vw;mask-image:linear-gradient(transparent,#000 20%,#000 73%,transparent)}
+#perch{position:relative;background:linear-gradient(#ffd2b3,#e79d98 35%,#627ca8 68%,#75bbce)}
+#perch .sea{height:var(--surface-height);background:none;border:0}
+#perch .sea img,#perch .sea:before{mask-image:linear-gradient(transparent,#000 32%,#000 72%,transparent)}
+#perch .sea img{object-position:55% 58%}
+#perch .sea:before{background:linear-gradient(90deg,#382340ad,transparent 70%),linear-gradient(transparent 55%,#3c648a99)}
+#perch .sea span{top:51%;text-shadow:0 2px 10px #472942}
+#perch .sea:after{content:"";position:absolute;inset:auto 0 -1px;height:26%;background:url(tide.svg) center bottom/100% 100% no-repeat;pointer-events:none}
+#gallery,#contact,.folio.notes{isolation:isolate}
+#gallery{background:linear-gradient(#75bbce,#90d2d9 14%,#65a4c1 50%,#416b96)!important;padding-top:clamp(56px,7vw,108px)}
+#gallery:before,#contact:before{content:none!important}
+#gallery .gallery-clouds,#contact :is(.cloud,.ground-landscape,.ground,.grasses){display:none!important}
+#gallery .gallery-decoration{opacity:.58;color:#ffedce}
+#gallery .gallery-decoration>*{color:inherit}
+#gallery .artHead{border-color:#18446444}
+#gallery .artHead :is(h2,small,.flipBook){color:#203854}
+#gallery .gallery-orbit{opacity:.24;stroke:#fff1ce}
+.folio.notes{
+ background:linear-gradient(#416b96,#2f507c 440px,#253963 920px,#1c3262 1270px);
+}
+.folio.notes :is(#collection,#path)>div:first-child{border-color:#d0eff944}
+.folio.notes :is(#collection,#path)>div:first-child :is(h2,small,aside),#contact h2,#contact h2 .section-english,#contact h2:before{color:#fff2dc}
+.folio.notes :is(#collection,#path)>div:first-child :is(aside,small){color:#d8f3fc}
+#path li div{color:#e4edf8}
+#path li b{color:#fff6e8}
+#path li time{color:#ffcf9c}
+#path ol:before{border-color:#9dd4e8}
+#path li:after{color:#ffe2a5;background:#2c4b70;box-shadow:0 0 18px #87f1ff42,inset 1px 1px 1px #fff7}
+#path button[aria-expanded]{color:#fff1d5;background:#263a61;border:1px solid #9ec8de;box-shadow:inset 0 -4px 6px #89c4e22e,0 0 20px #8bd4f822}
+#path button[aria-expanded]:hover{background:#37547b}
+#path .littleFriend{filter:drop-shadow(0 0 14px #ffb96059)}
+#contact{background:#1c3262!important}
+#contact:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse 22% 36% at 66% 58%,#ffb86a3d,transparent),url(seabed.webp) center bottom/100% 100% no-repeat;
+ mask-image:linear-gradient(transparent,#000 24%)
+}
+#contact .mailbox-hint,#contact .mailbox-hint-label{color:#fff0c6}
+#contact .mailbox-hint path{stroke:#ffe7b8}
+#contact .contact-postmark{color:#acdcf7;opacity:.34}
+#contact .mail-geometry{filter:drop-shadow(0 0 13px #ffb67442)}
+body footer{background:#101c41;color:#fff3de;border-top:0}
+.depthField{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;user-select:none}
+.depthField .sun{
+ position:absolute;top:-2px;left:-20%;width:140%;height:min(100%,1200px);
+ background:radial-gradient(ellipse 35% 46% at 65% 0,#fff8bd91,transparent),
+ conic-gradient(from 150deg at 69% -18%,transparent 22deg,#d3fff649 25deg,transparent 29deg 35deg,#ffffdd70 36deg,#fffecd33 41deg,transparent 42deg 44deg,#fffddd38 45deg,transparent 47deg 57deg,#fffed82e 58deg,transparent 62deg 69deg,#fffed835 70deg,transparent 75deg);
+ mask-image:linear-gradient(#000,transparent);transform-origin:69% 0
+}
+.depthField .drift{position:absolute;display:block;border-radius:50%;width:var(--r);height:var(--r);background:#fff6ca;opacity:var(--alpha)}
+.depthField .ring{background:radial-gradient(circle at 30% 25%,#fff8dcda 0 7%,transparent 14%);box-shadow:inset 1px 1px #ffffffba,inset -1px -2px #a2f8f361,0 0 8px #95f9ff47}
+.depthField svg{position:absolute;width:clamp(165px,24vw,480px);opacity:.38;fill:#143c63}
+.depthField .shoal-a{left:-3%;top:35%}
+.depthField .shoal-b{right:-2%;bottom:3%;scale:-1 1;width:clamp(128px,18vw,340px)}
+.notes .depthField .shoal-a{top:590px;fill:#162849}
+.notes .depthField .shoal-b{bottom:1%;fill:#93d4ee;opacity:.22}
+@media(prefers-reduced-motion:no-preference){
+ body.moving .depthField.inView .drift:nth-child(3n){animation:surface var(--duration) ease-in-out var(--delay) infinite alternate}
+ body.moving .depthField.inView .sun{animation:shimmer 13s ease-in-out infinite alternate}
+ body.moving .depthField.inView svg{animation:swim 21s ease-in-out infinite alternate}
+}
+@keyframes surface{from{transform:translate(-9px,27px)}to{transform:translate(8px,-52px);opacity:.16}}
+@keyframes shimmer{to{transform:skew(-6deg);opacity:.68}}
+@keyframes swim{to{transform:translate(17%,10%) rotate(4deg)}}
+@media(max-width:850px){
+ #perch .sea:after{background-size:165% 100%}
+ #perch .sea img{object-position:61% 50%}
+ #contact:after{background:radial-gradient(ellipse 35% 30% at 64% 62%,#ffb86a3d,transparent),url(seabed.webp) center bottom/100% auto no-repeat;mask-image:linear-gradient(transparent calc(100% - 49vw),#000 calc(100% - 34vw))}
+ #contact{background:linear-gradient(#1c3262,#203769 70%,#101c41)!important}
+ #gallery .depthField svg{opacity:.26}
+ #gallery .artHead{gap:4px}
+}
+#about:after{display:none}
+#about:before{mask-image:linear-gradient(#000 65%,transparent)}
+#gallery .depthField .sun{mask-image:linear-gradient(transparent,#000 9%,transparent)}
+#gallery,#contact,.folio.notes{box-shadow:0 -2px var(--join)}
+#gallery{--join:#75bbce}
+.folio.notes{--join:#416b96}
+#contact{--join:#1c3262}
+body footer{box-shadow:0 -2px #101c41}
+#contact .mailbox{filter:drop-shadow(0 0 28px #ffc87929)}
+@media(max-width:850px){
+ #contact:after{
+  bottom:clamp(35px,calc(106px - 5vw),78px);
+  background-size:auto,100% auto;
+  mask-image:linear-gradient(transparent calc(100% - 50vw),#000 calc(100% - 35vw),#000 99%,transparent)
+ }
+ #contact{background:linear-gradient(#1c3262,#203769 65%,#101c41 calc(100% - 74px))!important}
+}
+body header{transition:background-color .55s,color .55s}
+body header.submerged{background:#162b4bee!important;color:#fff4dc;border-bottom-color:#a2d5e837}
+body header.submerged :is(.brand-name,nav a){color:#fff4dc}
+body header.submerged :is(.brand-name small,nav a.current,nav a:hover){color:#ffbd8c}
+body header.submerged nav a.current:after{background:#ffbd8c}
+@media(prefers-reduced-motion:reduce){body header{transition:none}}
+/* 与首屏同一组云，越靠近海面越暖。 */
+main>.folio:not(.notes)::before{
+ content:"";position:absolute;z-index:8;pointer-events:none;
+ inset:-155px 0 auto;height:230px;
+ background:url(../../dist/assets/cloud-puff-2.svg) left -6vw bottom 4% / 18vw auto no-repeat,
+ url(../../dist/assets/cloud-puff-4.svg) right -5vw top 28% / 16vw auto no-repeat;
+ opacity:.68
+}
+@media(max-width:760px){
+ main>.folio:not(.notes)::before{inset:-85px 0 auto;height:100px;background-size:23vw auto,28vw auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.moving #perch .sea:after{left:-4%;right:-4%;animation:tidalDrift 9s ease-in-out infinite alternate;transform-origin:center bottom}
+}
+@keyframes tidalDrift{from{transform:translateX(-2%)}to{transform:translateX(3%) scaleY(1.09)}}
