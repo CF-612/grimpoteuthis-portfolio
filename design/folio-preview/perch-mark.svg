@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="976" viewBox="0 0 1600 976" role="img" aria-labelledby="title desc">
+  <title id="title">湖中栖木</title>
+  <desc id="desc">游戏标题彩色字标。湖青渐入暮紫，字中映着远岸，木字末笔生出一枝新叶。</desc>
+  <defs>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="125" y1="200" x2="1430" y2="646">
+      <stop stop-color="#307F86"/><stop offset=".20" stop-color="#276574"/><stop offset=".42" stop-color="#335B70"/><stop offset=".66" stop-color="#5D637E"/><stop offset=".85" stop-color="#786985"/><stop offset="1" stop-color="#946E85"/>
+    </linearGradient>
+    <linearGradient id="water-light" gradientUnits="userSpaceOnUse" x1="86" y1="139" x2="204" y2="463">
+      <stop stop-color="#92D4C4"/><stop offset=".24" stop-color="#3C9F9B"/><stop offset=".63" stop-color="#4A9CA1"/><stop offset="1" stop-color="#337686"/>
+    </linearGradient>
+    <linearGradient id="air" gradientUnits="userSpaceOnUse" x1="322" y1="90" x2="390" y2="377">
+      <stop stop-color="#D0E9CD" stop-opacity=".68"/><stop offset=".68" stop-color="#8BD4C8" stop-opacity=".38"/><stop offset="1" stop-color="#C4E4C9" stop-opacity=".14"/>
+    </linearGradient>
+    <linearGradient id="shore" gradientUnits="userSpaceOnUse" x1="540" y1="259" x2="545" y2="487">
+      <stop stop-color="#97C6BE" stop-opacity=".50"/><stop offset=".45" stop-color="#6A9CA7" stop-opacity=".34"/><stop offset="1" stop-color="#53758A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="664" y1="431" x2="686" y2="924">
+      <stop stop-color="#5C9BA6" stop-opacity="0"/><stop offset=".73" stop-color="#78BCC1" stop-opacity=".60"/><stop offset="1" stop-color="#A0D5CD" stop-opacity=".76"/>
+    </linearGradient>
+    <linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="936" y1="333" x2="1011" y2="648">
+      <stop stop-color="#F0C4AD" stop-opacity=".78"/><stop offset=".67" stop-color="#C3A5B5" stop-opacity=".52"/><stop offset="1" stop-color="#AE91A8" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="bough" gradientUnits="userSpaceOnUse" x1="1440" y1="552" x2="1504" y2="308">
+      <stop stop-color="#926C84"/><stop offset=".40" stop-color="#A47686"/><stop offset="1" stop-color="#C28E88"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1=".1" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#966F88"/><stop offset=".54" stop-color="#C98F91"/><stop offset="1" stop-color="#EAB699"/>
+    </linearGradient>
+    <linearGradient id="glint" gradientUnits="userSpaceOnUse" x1="540" y1="928" x2="831" y2="928">
+      <stop stop-color="#63A9AB" stop-opacity=".30"/><stop offset=".34" stop-color="#47919A"/><stop offset=".68" stop-color="#79B6B3"/><stop offset="1" stop-color="#B8CFBF" stop-opacity=".45"/>
+    </linearGradient>
+    <clipPath id="lake-interiors" clipPathUnits="userSpaceOnUse">
+      <path d="M255 235 H336 L352 212 L384 241 H255Z"/>
+      <path d="M276 145 L348 158 L333 168 V286 Q333 304 321 314 H279 V172Z"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M248 294 L282 305 H324 L343 285 L379 310 L367 320 V450 L324 459 V437 H296 V481 L250 491 V315Z M296 313 V430 H324 V313Z"/>
+      <path d="M383 162 L429 174 Q437 177 447 174 L476 146 L524 180 L507 195 V472 C507 512 496 534 466 538 L442 540 C441 518 431 500 406 485 L405 480 L449 481 Q459 481 459 469 V181 H432 V323 C432 424 408 492 330 542 C377 485 388 424 388 341 V203Z"/>
+      <path d="M427 260 H464 V267 H426Z M424 354 H465 V361 H423Z"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M521 225 L573 245 H761 L790 210 L839 244 L822 258 V358 L770 374 V346 H570 V373 L520 384Z M571 252 V339 H770 V252Z"/>
+      <path d="M643 80 L697 129 V721 C697 800 695 865 686 925 C679 872 669 823 650 756 Q645 744 645 730 V146Z"/>
+    </clipPath>
+    <clipPath id="wood-interiors" clipPathUnits="userSpaceOnUse">
+      <path d="M774 477 H883 L901 451 L932 483 H774Z"/>
+      <path d="M819 386 L883 399 L869 410 V718 L821 733 C824 697 825 662 825 617 V427Z"/>
+      <path d="M825 481 L850 486 C840 552 815 615 760 665 C790 610 812 553 825 481Z"/>
+      <path d="M867 515 C889 521 905 534 914 551 C918 561 918 570 914 577 C908 585 900 588 891 587 C888 561 877 537 867 525Z"/>
+      <path d="M891 416 C1006 418 1102 417 1236 416 H1260 V423 H899 Q894 422 891 416Z"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M916 499 L956 509 H1071 L1092 482 L1130 508 L1116 522 V717 L1075 726 V697 H958 V715 L916 728Z M958 517 V690 H1075 V517Z"/>
+      <path d="M970 419 H996 V529 C996 581 987 612 957 637 C970 607 973 572 972 540Z"/>
+      <path d="M1013 420 H1046 V581 Q1046 593 1059 593 H1083 V627 H1054 Q1013 627 1013 592Z"/>
+      <path d="M1225 416 H1379 L1407 381 L1456 423 H1225Z"/>
+      <path d="M1246 324 L1315 336 L1299 348 V654 L1249 667 V385Z"/>
+      <path d="M1249 421 L1283 424 C1255 505 1192 576 1119 620 C1180 550 1222 480 1249 421Z"/>
+      <path d="M1297 418 C1318 469 1358 524 1410 548 C1444 564 1478 568 1516 541 C1490 576 1460 603 1424 624 C1363 595 1319 530 1295 458Z"/>
+    </clipPath>
+  </defs>
+  <g id="lettering" fill="url(#ink)">
+    <g id="hu">
+      <g id="water" fill="url(#water-light)">
+        <path d="M62 206 C98 157 145 143 186 153 C234 164 265 204 264 247 C264 259 262 270 257 282 C259 253 251 227 232 204 C209 177 180 165 150 165 C117 165 88 182 62 206Z"/>
+        <path d="M46 443 C84 468 128 473 166 457 C212 438 239 393 245 334 C250 376 238 419 211 448 C186 476 147 489 108 483 C81 479 61 465 46 443Z"/>
+        <path d="M123 274 C147 248 180 244 204 260 C231 277 238 313 220 348 C227 317 220 292 201 277 C181 262 153 261 123 274Z"/>
+        <path d="M183 310 C201 312 214 326 215 342 C216 359 205 374 185 385 C200 369 207 355 204 341 C202 328 194 317 183 310Z"/>
+      </g>
+      <g id="gu">
+        <path d="M255 235 H336 L352 212 L384 241 H255Z"/>
+        <path d="M276 145 L348 158 L333 168 V286 Q333 304 321 314 H279 V172Z"/>
+        <path fill-rule="evenodd" d="M248 294 L282 305 H324 L343 285 L379 310 L367 320 V450 L324 459 V437 H296 V481 L250 491 V315Z M296 313 V430 H324 V313Z"/>
+      </g>
+      <g id="yue">
+        <path d="M383 162 L429 174 Q437 177 447 174 L476 146 L524 180 L507 195 V472 C507 512 496 534 466 538 L442 540 C441 518 431 500 406 485 L405 480 L449 481 Q459 481 459 469 V181 H432 V323 C432 424 408 492 330 542 C377 485 388 424 388 341 V203Z"/>
+        <path d="M427 260 H464 V267 H426Z M424 354 H465 V361 H423Z"/>
+      </g>
+    </g>
+    <g id="zhong">
+      <path fill-rule="evenodd" d="M521 225 L573 245 H761 L790 210 L839 244 L822 258 V358 L770 374 V346 H570 V373 L520 384Z M571 252 V339 H770 V252Z"/>
+      <path d="M643 80 L697 129 V721 C697 800 695 865 686 925 C679 872 669 823 650 756 Q645 744 645 730 V146Z"/>
+    </g>
+    <g id="qi">
+      <path d="M774 477 H883 L901 451 L932 483 H774Z"/>
+      <path d="M819 386 L883 399 L869 410 V718 L821 733 C824 697 825 662 825 617 V427Z"/>
+      <path d="M825 481 L850 486 C840 552 815 615 760 665 C790 610 812 553 825 481Z"/>
+      <path d="M867 515 C889 521 905 534 914 551 C918 561 918 570 914 577 C908 585 900 588 891 587 C888 561 877 537 867 525Z"/>
+      <path d="M891 416 C1006 418 1102 417 1236 416 H1260 V423 H899 Q894 422 891 416Z"/>
+      <path fill-rule="evenodd" d="M916 499 L956 509 H1071 L1092 482 L1130 508 L1116 522 V717 L1075 726 V697 H958 V715 L916 728Z M958 517 V690 H1075 V517Z"/>
+      <path d="M970 419 H996 V529 C996 581 987 612 957 637 C970 607 973 572 972 540Z"/>
+      <path d="M1013 420 H1046 V581 Q1046 593 1059 593 H1083 V627 H1054 Q1013 627 1013 592Z"/>
+    </g>
+    <g id="mu">
+      <path d="M1225 416 H1379 L1407 381 L1456 423 H1225Z"/>
+      <path d="M1246 324 L1315 336 L1299 348 V654 L1249 667 V385Z"/>
+      <path d="M1249 421 L1283 424 C1255 505 1192 576 1119 620 C1180 550 1222 480 1249 421Z"/>
+      <path d="M1297 418 C1318 469 1358 524 1410 548 C1444 564 1478 568 1516 541 C1490 576 1460 603 1424 624 C1363 595 1319 530 1295 458Z"/>
+    </g>
+  </g>
+  <g id="shoreline-in-the-letters" clip-path="url(#lake-interiors)">
+    <!-- Ink-wash planes follow the two typographic levels. -->
+    <path fill="url(#air)" d="M247 38 H858 V246 C806 239 768 272 731 267 C699 262 687 246 652 249 C619 253 597 271 565 265 C533 260 508 236 478 240 C457 243 448 253 424 254 C396 256 379 229 349 231 C307 235 278 265 247 269Z"/>
+    <path fill="url(#shore)" d="M245 327 C300 318 326 282 364 287 C389 291 400 307 424 307 C458 308 480 277 516 276 C549 276 566 298 596 298 C635 298 652 268 682 271 C712 274 720 289 748 287 C791 284 814 258 851 260 V498 H245Z"/>
+    <path fill="#CEF0DC" opacity=".66" d="M244 351 C317 336 353 349 400 344 C446 340 466 330 514 332 C553 334 568 341 595 339 C636 337 672 320 733 323 C679 323 642 344 595 344 C555 347 537 336 507 336 C467 334 445 348 396 349 C342 353 306 340 244 353Z"/>
+    <path fill="#AAD9D4" opacity=".58" d="M616 360 C646 353 685 351 731 356 C683 353 655 357 616 362Z"/>
+    <path fill="url(#deep)" d="M625 422 H716 V945 H625Z"/>
+    <path fill="#B8DECF" opacity=".66" d="M641 782 C666 768 682 764 709 765 C683 768 664 776 641 785Z"/>
+  </g>
+  <g id="light-in-the-wood" clip-path="url(#wood-interiors)">
+    <path fill="url(#dusk)" d="M746 321 H1520 V488 C1487 489 1469 502 1439 498 C1404 493 1387 460 1351 463 C1321 466 1290 499 1257 505 C1228 510 1207 490 1172 494 C1126 500 1114 535 1074 537 C1033 539 1016 512 982 511 C943 510 921 540 885 540 C843 540 815 522 782 536 L746 549Z"/>
+    <path fill="#F7D8BB" opacity=".61" d="M761 546 C824 517 854 535 890 532 C921 530 949 505 985 505 C1025 505 1040 523 1074 524 C1109 525 1135 505 1176 498 C1138 508 1113 530 1072 529 C1035 529 1018 511 986 511 C949 510 924 536 889 537 C855 540 820 523 761 549Z"/>
+    <path fill="#E9C9B8" opacity=".61" d="M1291 521 C1314 513 1348 512 1374 515 C1342 514 1316 517 1291 523Z"/>
+  </g>
+  <g id="lake-surface" fill="url(#glint)">
+    <path d="M560 921 C579 914 614 911 651 911 C620 913 591 916 572 921 C563 923 562 925 573 928 C604 935 657 936 706 935 C744 934 773 931 792 926 C777 934 746 938 706 939 C654 941 601 938 574 932 C559 929 550 925 560 921Z"/>
+    <path d="M714 910 C748 909 778 911 796 915 C802 916 807 918 808 920 C795 916 771 915 748 914Z"/>
+    <path d="M632 923 C644 919 660 918 673 919 C661 920 650 922 643 923 C653 926 676 926 696 925 C710 925 722 923 733 921 C724 925 712 927 697 928 C670 930 646 928 635 926 C631 925 629 924 632 923Z"/>
+  </g>
+  <g id="twig-at-mu" fill="url(#bough)">
+    <path d="M1433 576 C1478 558 1506 526 1520 489 C1533 451 1528 416 1516 385 C1506 359 1496 339 1486 321 C1501 342 1511 361 1522 384 C1537 419 1541 453 1529 491 C1518 528 1490 560 1467 579Z"/>
+    <path d="M1527 478 C1533 462 1543 454 1554 446 C1565 438 1572 429 1576 421 C1572 435 1562 444 1551 453 C1542 461 1535 470 1528 485Z"/>
+    <path d="M1526 434 C1518 415 1504 402 1490 390 C1476 378 1463 366 1456 344 C1467 362 1481 375 1494 385 C1510 397 1525 412 1530 427Z"/>
+    <path d="M1517 387 C1514 369 1517 352 1525 338 C1530 328 1533 320 1534 311 C1536 320 1533 332 1529 343 C1521 357 1521 369 1521 388Z"/>
+    <g fill="url(#leaf)">
+      <path d="M1489 329 C1469 321 1461 307 1456 292 C1452 278 1446 264 1437 252 C1461 263 1480 280 1486 299 C1490 310 1491 321 1489 329Z"/>
+      <path d="M1526 339 C1522 320 1527 305 1536 293 C1544 282 1554 276 1561 265 C1564 293 1552 320 1526 339Z"/>
+      <path d="M1459 351 C1434 348 1417 337 1401 318 C1392 308 1381 303 1372 300 C1397 297 1423 300 1439 314 C1449 324 1456 337 1459 351Z"/>
+      <path d="M1495 393 C1472 394 1453 390 1435 378 C1422 370 1413 369 1404 368 C1423 359 1448 360 1467 369 C1480 375 1489 382 1495 393Z"/>
+      <path d="M1550 451 C1547 437 1549 423 1556 410 C1561 401 1566 396 1569 387 C1575 407 1570 433 1550 451Z"/>
+    </g>
+    <g fill="#F0C4AB" opacity=".74">
+      <path d="M1486 322 C1478 303 1465 284 1455 273 C1469 285 1481 303 1486 322Z"/>
+      <path d="M1455 345 C1442 330 1428 318 1410 311 C1430 317 1447 329 1455 345Z"/>
+      <path d="M1529 332 C1538 317 1549 297 1556 282 C1551 302 1540 322 1529 332Z"/>
+    </g>
+  </g>
+</svg>

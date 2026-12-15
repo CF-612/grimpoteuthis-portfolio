@@ -3,12 +3,8 @@ main{overflow-x:clip}
 #about{background:radial-gradient(ellipse at 9% 46%,#ece1ef88,transparent 45%),linear-gradient(#fff9f0,#fff6eb 75%,#fbf3ec)!important}
 main>.folio:not(.notes){--surface-height:clamp(335px,33vw,535px);background:linear-gradient(#fbf3ec,#fff6ea 14%,#ffd2b3 calc(100% - var(--surface-height)),#75bbce)}
 #archive::before{width:100vw;mask-image:linear-gradient(transparent,#000 20%,#000 73%,transparent)}
-#perch{position:relative;background:linear-gradient(#ffd2b3,#e79d98 35%,#627ca8 68%,#75bbce)}
+#perch{position:relative}
 #perch .sea{height:var(--surface-height);background:none;border:0}
-#perch .sea img,#perch .sea:before{mask-image:linear-gradient(transparent,#000 32%,#000 72%,transparent)}
-#perch .sea img{object-position:55% 58%}
-#perch .sea:before{background:linear-gradient(90deg,#382340ad,transparent 70%),linear-gradient(transparent 55%,#3c648a99)}
-#perch .sea span{top:51%;text-shadow:0 2px 10px #472942}
 #perch .sea:after{content:"";position:absolute;inset:auto 0 -1px;height:26%;background:url(tide.svg) center bottom/100% 100% no-repeat;pointer-events:none}
 #gallery,#contact,.folio.notes{isolation:isolate}
 #gallery{background:linear-gradient(#75bbce,#90d2d9 14%,#65a4c1 50%,#416b96)!important;padding-top:clamp(56px,7vw,108px)}
@@ -35,14 +31,14 @@ main>.folio:not(.notes){--surface-height:clamp(335px,33vw,535px);background:line
 #path .littleFriend{filter:drop-shadow(0 0 14px #ffb96059)}
 #contact{background:#1c3262!important}
 #contact:after{
- content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
- background:radial-gradient(ellipse 22% 36% at 66% 58%,#ffb86a3d,transparent),url(seabed.webp) center bottom/100% 100% no-repeat;
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;
+ background:radial-gradient(ellipse 22% 36% at 66% 58%,#63e2ff31,transparent),url(seabed.webp) center bottom/100% 100% no-repeat;
  mask-image:linear-gradient(transparent,#000 24%)
 }
 #contact .mailbox-hint,#contact .mailbox-hint-label{color:#fff0c6}
 #contact .mailbox-hint path{stroke:#ffe7b8}
 #contact .contact-postmark{color:#acdcf7;opacity:.34}
-#contact .mail-geometry{filter:drop-shadow(0 0 13px #ffb67442)}
+#contact .mail-geometry{filter:drop-shadow(0 0 15px #79e6fe5e)}
 body footer{background:#101c41;color:#fff3de;border-top:0}
 .depthField{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;user-select:none}
 .depthField .sun{
@@ -68,8 +64,7 @@ body footer{background:#101c41;color:#fff3de;border-top:0}
 @keyframes swim{to{transform:translate(17%,10%) rotate(4deg)}}
 @media(max-width:850px){
  #perch .sea:after{background-size:165% 100%}
- #perch .sea img{object-position:61% 50%}
- #contact:after{background:radial-gradient(ellipse 35% 30% at 64% 62%,#ffb86a3d,transparent),url(seabed.webp) center bottom/100% auto no-repeat;mask-image:linear-gradient(transparent calc(100% - 49vw),#000 calc(100% - 34vw))}
+ #contact:after{background:radial-gradient(ellipse 35% 30% at 64% 62%,#63e2ff31,transparent),url(seabed.webp) center bottom/100% auto no-repeat;mask-image:linear-gradient(transparent calc(100% - 49vw),#000 calc(100% - 34vw))}
  #contact{background:linear-gradient(#1c3262,#203769 70%,#101c41)!important}
  #gallery .depthField svg{opacity:.26}
  #gallery .artHead{gap:4px}
@@ -82,7 +77,7 @@ body footer{background:#101c41;color:#fff3de;border-top:0}
 .folio.notes{--join:#416b96}
 #contact{--join:#1c3262}
 body footer{box-shadow:0 -2px #101c41}
-#contact .mailbox{filter:drop-shadow(0 0 28px #ffc87929)}
+#contact .mailbox{filter:drop-shadow(0 0 27px #84deff40)}
 @media(max-width:850px){
  #contact:after{
   bottom:clamp(35px,calc(106px - 5vw),78px);
@@ -112,3 +107,112 @@ main>.folio:not(.notes)::before{
  body.moving #perch .sea:after{left:-4%;right:-4%;animation:tidalDrift 9s ease-in-out infinite alternate;transform-origin:center bottom}
 }
 @keyframes tidalDrift{from{transform:translateX(-2%)}to{transform:translateX(3%) scaleY(1.09)}}
+
+/* 石女坠落至水面，字标沿用游戏项目的矢量原稿。 */
+#perch{background:linear-gradient(#ffd2b3,#ffe8db 46%,#ffe5d1 64%,#a8cdd5 85%,#75bbce)}
+#perch .sea:before{
+ inset:0;mask-image:linear-gradient(transparent,#000 18%,#000 64%,transparent 86%);
+ background:radial-gradient(ellipse at 28% 49%,#fff6df 1%,transparent 53%),linear-gradient(165deg,#fff5de,#f7d8e4 68%,#ffe9ca);
+ z-index:-2
+}
+#perch .sea .fall{
+ inset:0 0 0 auto;width:66%;height:93%;object-fit:cover;object-position:50% 50%;
+ mask-image:linear-gradient(90deg,transparent,#000 31%),linear-gradient(transparent,#000 23%,#000 66%,transparent 95%);
+ mask-composite:intersect;z-index:-1
+}
+#perch .sea span{
+ top:42%;left:13%;width:min(33vw,500px);text-align:center;
+ text-shadow:none;color:#654659;font:clamp(15px,1.45vw,22px) note;letter-spacing:.22em
+}
+#perch .sea b{
+ width:100%;aspect-ratio:1600/976;display:block;margin:0 auto;
+ font-size:0;background:url(perch-mark.svg) center/contain no-repeat
+}
+#perch .sea span small{font:clamp(9px,.86vw,14px) Georgia;letter-spacing:.28em;color:#6b4a60}
+#perch .sea i{
+ position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse 3px 3px at 57% 38%,#fffdf6 70%,transparent),
+ radial-gradient(ellipse 2px 2px at 85% 62%,#fffdf6 80%,transparent),
+ radial-gradient(circle at 69% 48%,transparent 28%,#fff7dc55 28.1%,transparent 28.25%);
+ mask-image:linear-gradient(transparent,#000 27%,#000 69%,transparent 80%)
+}
+@media(max-width:760px){
+ #perch .sea span{left:5%;width:43%;top:40%}
+ #perch .sea .fall{right:-9%;width:74%;object-fit:cover;object-position:50% 48%}
+ #perch .sea span small{letter-spacing:.12em}
+}
+@media(max-width:500px){
+ #perch .sea span{width:53%;left:3%;top:33%;font-size:14px}
+ #perch .sea .fall{width:86%;right:-17%;top:17%;height:66%}
+ #perch .sea b{margin-block:5px}
+ #perch .sea span small{display:none}
+}
+/* 浅海画册与深水手账，书页和书脊分别着色。 */
+#projectArt{--cloth:#295471;--ink:#183d59;--accent:#246472;--slip:#b6e6e2}
+#collection .book{--cloth:#193657;--ink:#203b5e;--accent:#2b5c7a;--slip:#abd9e7}
+#projectArt .artSpread,#collection .book{
+ background:var(--cloth);color:var(--ink);
+ box-shadow:0 15px 36px #10234747,0 3px 0 #132e50,inset 0 2px #c6f5ff66
+}
+#projectArt .chapterMarks button{
+ background:var(--slip);color:#1c415b;box-shadow:inset 0 2px #f2ffff88;
+ border-radius:13px 16px 0 0
+}
+#projectArt .chapterMarks button[aria-pressed=true]{background:var(--cloth);color:#ffecb9}
+#projectArt .chapterMarks button:hover{color:#0d3652;background:#d8fbf6}
+#projectArt .artLeaf,#collection .leftPage{
+ background:linear-gradient(90deg,#e7f6f7,#f6fbfa 14% 91%,#dfebee 98%,#afc6ce);
+ box-shadow:0 2px #bad8de,0 4px #719daf
+}
+#projectArt .artLeaf+.artLeaf{background:linear-gradient(90deg,#b3cbd4,#e3eff2 4%,#f6fbfa 13%,#eef8fa)}
+#projectArt .leafHead{border-color:#83adb6}
+#projectArt :is(.leafHead small,.albumLink,.artPlate span){color:var(--accent);border-color:currentColor}
+#projectArt .artPlate:hover span,#projectArt .albumLink:hover{color:#a35c2f}
+#collection .spinStage{background:radial-gradient(ellipse at 58% 28%,#f2fbfd,#d5e8ef 68%,#c3dce8)}
+#collection .diary{
+ background:repeating-linear-gradient(transparent 0 31px,#6a9db02b 31px 32px),linear-gradient(110deg,#f2fafc,#e5f2f8);
+ box-shadow:inset 18px 0 22px -21px #1f446b80,0 2px #bad8de,0 4px #719daf;
+ border-color:#85acbf
+}
+#collection :is(.logtop,.logtop small,.platform,.diary dt,.hint,.pageCount){color:var(--accent)}
+#collection :is(.diary dd,.diary h4){color:#145775}
+#collection .stamp{border-color:#48859999;color:#28647c}
+#collection #readout button{border-color:#809fbf91;color:#245778}
+#collection #inspect{background:#f2fdffda;color:#254b69}
+#collection #inspect:hover,#collection #readout button:enabled:hover{background:#c4e8f1;color:#153757}
+@media(max-width:820px){
+ #collection .book :is(.diary,.leftPage){background-color:#edf8fc;box-shadow:none}
+ #collection .leftPage{background:#edf8fc}
+}
+@media(max-width:760px){
+ #projectArt .artSpread{border-color:var(--cloth);background:#f2fbfc}
+}
+/* 深海邮箱，铜色小旗、封蜡和灯光保留暖色。 */
+#contact .mail-message{
+ color:#193d5f;border-color:#83b8d1;
+ background:repeating-linear-gradient(0deg,transparent 0 29px,#6898ad17 29px 30px),linear-gradient(155deg,#f6fcff,#e1f3f5);
+ box-shadow:5px 6px #77a6c788,0 12px 40px #0e233948
+}
+#contact .mail-message:before{background:repeating-linear-gradient(145deg,#619bb9 0 10px,#f5fcff 10px 18px,#8ad6c9 18px 28px,#f5fcff 28px 36px)}
+#contact .mail-message .letter-kicker,#contact .mail-message p,#contact .mail-message p a,#contact .copy-status{color:#385f7a}
+#contact .letter-title{color:#1a415f}
+#contact .mail-message .letter-stamp{color:#255b81;outline-color:#548eaa;border-color:#fff;background:#b1e1e5}
+#contact .mail-mascot{background-color:#5494b0;opacity:.14}
+#contact .mail-message>div a,#contact .mail-message .copy-email{background:#ffffff88;color:#20536d;border-color:#83b0c9}
+#contact .mail-message>div a{background:#28597c;color:#fff;border-color:#28597c}
+#contact .mail-message>div :is(a,button):hover{background:#176979;color:white}
+.depthField .foam{
+ position:absolute;width:clamp(84px,10vw,195px);height:auto;fill:none;
+ stroke:#b2faff;stroke-width:1.25;opacity:.73;
+ filter:drop-shadow(0 0 4px #78ecff47)
+}
+.depthField .foam .pearl{fill:#ebffff14;stroke:#e0ffff85}
+.depthField .foam .shine{stroke:#fbffff;stroke-width:2.4;stroke-linecap:round;fill:none}
+.depthField .foam .fleck{fill:#fff5ce;stroke:none}
+@media(prefers-reduced-motion:no-preference){
+ body.moving .depthField.inView svg.foam{animation:foamRise 11s ease-in-out var(--phase) infinite alternate}
+}
+@keyframes foamRise{from{transform:translate(0,14px) rotate(-4deg)}to{transform:translate(9px,-19px) rotate(6deg)}}
+@media(max-width:760px){
+ .depthField svg.foam{width:65px;opacity:.56}
+}
