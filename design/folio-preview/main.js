@@ -93,6 +93,7 @@ function populate(i){
     </div>
     <div class="pocket">
       <div class="flag off" id="${key}" role="group" aria-label="${g.title}项目卡">
+        ${awards[id] && id !== 2 ? `<svg class="medal" role="img" aria-label="${awards[id]}" viewBox="0 0 40 49" stroke="#623849" stroke-width="2.3" stroke-linejoin="round"><path fill="#87bada" d="M10 24 4 45l9-4 4 6 4-16 6 16 3-7 8 3-8-20Z"/><circle cx="20" cy="18" r="16" fill="#ffb565"/><path fill="#fff6bd" d="m20 6 3.8 7.5 8.2 1.3-6 5.6 1.4 8-7.4-4-7.4 4 1.4-8-6-5.6 8.2-1.3Z" stroke-width="1.7"/></svg>` : ""}
         <a class="coverArt" href="${g.href}" aria-label="打开《${g.title}》作品档案"><span class="photoPair"><img class="underprint" alt="" loading="lazy" src="${underprints[id]}"><img class="print" alt="${g.title}封面" src="${g.src}"></span></a>
         <div class="fileInfo"><a class="fileTitle" href="${g.href}">${g.title}</a><p>${summary}</p></div>
         <button class="putBack" title="收起卡片" aria-label="收起《${g.title}》卡片"></button>
