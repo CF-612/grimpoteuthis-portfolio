@@ -34,7 +34,7 @@
     const backFacing=x<0;
     decoration.style.visibility=backFacing?'hidden':'visible';
     interior.style.visibility=backFacing?'visible':'hidden';
-    panel.setAttribute('fill',backFacing?'#a54150':'url(#doorCoral)');
+    panel.setAttribute('fill',backFacing?'#76648f':'url(#doorPearl)');
   }
   function animateMailbox(){
     cancelAnimationFrame(mailFrame);
@@ -87,7 +87,9 @@
     hint.style.left=(tip.x-section.left-136)+'px';hint.style.top=(tip.y-section.top-110)+'px';
   }
   addEventListener('resize',placeMailHint);placeMailHint();
-  const hero=document.querySelector('.hero');const cloudBank=document.querySelector('.scroll-clouds');
+  const hero=document.querySelector('.hero');
+  const foreground=hero.querySelector('.hero-main');
+  const cloudBank=document.querySelector('.scroll-clouds');
   let cloudFrame=0,cloudTravel=0,cloudTime=0;
   const cloudStarts=[.06,.14,.24,.32,.40,.48,.55,.62,.68,.74,.80];
   function updateClouds(time){
@@ -107,6 +109,7 @@
       const [x,y,w]=positions[i];cloud.style.width=(w*100)+'%';
       cloud.style.opacity=String(eased);cloud.style.transform=`translate(${x*box.width}px,${(1.04+(y-1.04)*eased)*box.height}px) rotate(${[-8,6,-4,9,-6][i%5]}deg)`;
     });
+    foreground.style.setProperty('--fall', Math.min(1,cloudTravel)*box.height*.085+'px');
     const conceal=Math.max(0,Math.min(1,(cloudTravel-.77)/.16));
     document.querySelector('.hero-character').style.opacity=String(1-conceal*conceal*(3-2*conceal));
     if(Math.abs(target-cloudTravel)>.0001)requestClouds();else cloudTime=0;

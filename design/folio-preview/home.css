@@ -234,8 +234,8 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 @container(max-width:680px){
  #box .flag{inset:4px 3% -6px;padding-bottom:22px}
  #box .sheet[data-wing=left] .pocket{left:min(7%,var(--card-x))}
- #box .sheet:has([data-game="6"]) .pocket{left:11%}
- #box .sheet:has([data-game="7"]) .pocket{left:1.5%}
+ #box .sheet[data-project="6"][data-wing=left] .pocket{left:11%}
+ #box .sheet[data-project="7"][data-wing=left] .pocket{left:1.5%}
  #box .cord:after{font-size:10px}
 }
 #box .cord{touch-action:none;user-select:none;cursor:grab}
@@ -248,8 +248,6 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 /* 纸面按下一枚页签的位置叠放，抽卡不参与排版。 */
 #box .inside{--pitch:96px;--lip:40px;--nest:11px;--total:calc(var(--rows)*var(--pitch) - var(--steps)*var(--nest) + 23px)}
 #box .sheet{top:calc(var(--row)*var(--pitch) - var(--steps)*var(--nest) + var(--drift) + 10px + var(--lip));background:linear-gradient(178deg,#fff4,transparent 38px),repeating-linear-gradient(6deg,#75442d05 0 1px,transparent 1px 4px),var(--paper)}
-#box .etching{position:absolute;top:0;right:1%;width:36%;height:74px;stroke:#754030;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none;opacity:.32;pointer-events:none}
-#box .sheet:first-child .etching{right:6%}
 /* 纸签以页签为锚点，贴着夹口向较宽的一侧展开。 */
 #box .edge{position:absolute;z-index:1;top:3px;left:calc(5% + var(--place)*.90);transform:translate(calc(-1 * var(--place)),-100%);width:max-content;max-width:46%;height:calc(var(--lip) + 2px)}
 #box .edge .tab{position:relative;inset:auto;transform:none;max-width:100%;height:100%;font:700 clamp(17px,2.1cqw,21px)/1.15 system-ui;color:#39222a;letter-spacing:.015em}
@@ -276,7 +274,6 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 @container(min-width:761px) and (max-width:930px){
  #box .sheet:first-child .honors{translate:0 5px}
 }
-#box .etching{opacity:.22}
 @container(max-width:930px){
  #box .inside{--pitch:98px;--nest:4px}
  #box .edge .tab{padding-inline:9px;gap:5px}
@@ -288,21 +285,17 @@ header nav{gap:clamp(12px,2.3vw,42px)}
  #box .inside{--pitch:107px;--lip:47px;--nest:7px}
  #box .sheet[data-wing=right] .edge{max-width:45%;left:calc(3% + var(--place)*.46)}
  #box .sheet[data-wing=left] .edge{max-width:47%;left:calc(49% + var(--place)*.48)}
- #box .sheet:has([data-game="6"]) .edge{max-width:43%}
+ #box .sheet[data-project="6"] .edge{max-width:43%}
  #box .edge .tab{font-size:15px;padding-inline:7px}
  #box .slips{bottom:-13px}
  #box .slips span:not(:first-child){display:none}
  #box .fileFacts{top:15px;gap:12px}
  #box .byline small{display:block;margin:2px 0 0;font:12px/1.25 system-ui;color:#68514a;letter-spacing:0}
  #box .honors{font-size:12px;position:relative;top:5px}
- #box .sheet .etching{width:49%;right:0;top:42px;height:53px;opacity:.3}
- #box .sheet:has(+ .sheet[data-wing=left]) .etching{right:auto;left:0}
- #box .sheet:last-child .etching{top:4px}
 }
 @container(max-width:460px){
  #box .inside{--pitch:110px;--lip:49px;--nest:3px}
  #box .edge .tab{font-size:14px;gap:3px;padding-inline:5px;letter-spacing:0}
- #box .sheet:not(:last-child) .etching{top:50px}
  #box .fileFacts{top:20px;gap:8px}
  #box .byline{font-size:13px}
  #box .honors{font-size:11px;padding:3px 5px}

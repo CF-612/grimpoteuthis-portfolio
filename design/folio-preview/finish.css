@@ -1,0 +1,154 @@
+/* 纸袋的切边单独描线，插画、装订和卡片仍各自跟随同一张纸。 */
+#box .inside{
+ border-inline:0;
+ background:linear-gradient(90deg,#76434b 0 3px,#a16151 3px 10px,#74404b 14px,transparent 14px calc(100% - 14px),#74404b calc(100% - 14px),#a16151 calc(100% - 10px),#76434b calc(100% - 3px)),#a96356;
+}
+#box .tabs{position:absolute;inset:0 clamp(5px,1.2cqw,13px)}
+#box .drawer.open .inside{clip-path:inset(-240px 0 0 round 0 0 10px 10px)}
+#box .drawer .face{transition:margin-top .42s}
+#box .drawer.open .face{margin-top:-8px}
+#box .sheet{
+ left:0;right:0;bottom:-10px;border:0;box-shadow:none;
+ border-radius:0;background:transparent
+}
+#box .sheet::before{
+ content:"";position:absolute;inset:8px 0 0;
+ background:linear-gradient(180deg,#fff2 0,transparent 38px,#82533d15 110px),
+ url("data:image/svg+xml,%3Csvg viewBox='0 0 130 130' width='130' height='130' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.69' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.096'/%3E%3C/svg%3E"),var(--paper)
+}
+#box .paperRim{position:absolute;top:-6px;width:100%;height:19px;left:0;overflow:hidden;pointer-events:none}
+#box .paperRim path{stroke:#734a44;stroke-width:2.2;fill:var(--paper);stroke-linecap:round}
+#box .paperRim path+path{stroke:#fff9;fill:none;stroke-width:2.5}
+#box .sheet:nth-child(even) .paperRim{scale:-1 1}
+#box .edge .tab{
+ border-radius:26px 19px 0 0 / 19px 24px 0 0;
+ background:linear-gradient(168deg,#fff3,transparent 77%),var(--paper);
+ border-color:#734a44;box-shadow:inset 1px 3px #fff7
+}
+#box .sheet:nth-child(3n) .tab{border-radius:17px 29px 0 0 / 23px 18px 0 0}
+#box .imprint{
+ position:absolute;width:clamp(105px,14cqw,138px);aspect-ratio:150/86;top:4px;left:var(--print-x);
+ transform:translateX(-50%);overflow:hidden;mix-blend-mode:multiply;opacity:.32;
+ mask-image:linear-gradient(90deg,transparent,#000 21% 79%,transparent),linear-gradient(transparent,#000 10% 80%,transparent);
+ mask-composite:intersect
+}
+#box .imprint img{position:absolute;max-width:none;height:auto}
+#box .honors{background:color-mix(in srgb,var(--paper) 85%,white);border-style:double;border-width:3px;padding:2px 7px}
+#box .byline{letter-spacing:.04em}
+#box .pocket{top:calc(5px - var(--lift))}
+#box .flag{
+ background:linear-gradient(90deg,#ecbe8059 0 3px,transparent 3px),
+ repeating-linear-gradient(transparent 0 20px,#a6866911 20px 21px),linear-gradient(115deg,#fffdf5,#fff4df);
+ box-shadow:inset 0 0 0 4px #fffcf6,inset 0 0 0 5px #be926542,1px 2px 5px #593b3745
+}
+#box .putBack{top:3px;right:3px}
+#box .putBack::before{border:1px solid #dab68c;background:#ffe6b8;transition:background .18s}
+#box .photoPair .print{outline:3px solid #fffefa;box-shadow:1px 3px 6px 2px #4b302a49}
+#box .photoPair::after,#path li::before{
+ content:"";position:absolute;top:-6px;left:50%;width:32%;height:13px;
+ background:repeating-linear-gradient(55deg,#edd391b5 0 5px,#f5dfabc2 5px 10px);transform:translateX(-50%) rotate(-5deg);
+ clip-path:polygon(0 0,100% 0,97% 27%,100% 50%,98% 72%,100% 100%,0 100%,2% 72%,0 44%,2% 18%);
+ pointer-events:none;z-index:1
+}
+#box .sheet:nth-child(even) .photoPair::after{background:repeating-linear-gradient(55deg,#9ecdc5bd 0 5px,#c0ded6c7 5px 10px);rotate:7deg}
+#box .photoPair::after{transition:opacity .2s}
+#box .coverArt:is(:hover,:focus-visible) .photoPair::after{opacity:0}
+#box .fileTitle{font-weight:500}
+@container (max-width:760px){
+ #box .sheet .imprint{left:51%;width:88px;top:14px;opacity:.28}
+ #box .sheet .honors{padding:2px 4px}
+}
+@container (max-width:680px){
+ #box .sheet .flag{padding:8px 8px 23px}
+ #box .photoPair::after{height:9px;top:-3px}
+ #box .fileTitle{line-height:1.2}
+ #box .putBack{top:0;right:0}
+}
+@container(max-width:460px){
+ #box .sheet .imprint{left:50%;width:72px;opacity:.26}
+ #box .sheet .flag{padding:6px 6px 21px}
+ #box .photoPair img{object-fit:contain}
+ #box .sheet .honors{max-width:9em}
+ #box .sheet[data-project="3"] .imprint{top:18px}
+}
+
+/* 画册布签和深水里的影集 */
+#projectArt .chapterMarks{align-items:end;gap:9px}
+#projectArt .chapterMarks button{
+ position:relative;isolation:isolate;padding:11px 21px 12px 36px;
+ border-radius:14px 15px 0 0;transition:transform .25s,background-color .25s;
+ box-shadow:inset 0 2px #fff8,0 -2px 4px #214b641f;
+}
+#projectArt .chapterMarks button::before{
+ content:"";position:absolute;inset:4px 5px 0;border:1px dashed currentColor;
+ border-radius:10px 11px 0 0;border-bottom:0;opacity:.42
+}
+#projectArt .chapterMarks button::after{
+ content:"";position:absolute;left:16px;top:calc(50% - 5px);width:7px;height:7px;
+ border-radius:50%;background:#ffdf9b;border:1px solid #7f595d;box-shadow:inset 2px 2px #fff5d9,0 1px 1px #45243533
+}
+#projectArt .chapterMarks button[aria-pressed=true]{padding-top:15px;background:linear-gradient(120deg,#735580,var(--cloth) 70%)}
+#projectArt .chapterMarks button:hover{transform:none}
+#projectArt .artSpread{outline:1px dashed #ead5e18f;outline-offset:-5px}
+#path li::before{left:75%;width:clamp(42px,8%,90px);top:10px;rotate:6deg;height:clamp(13px,1.8vw,21px)}
+#path li:nth-child(even)::before{left:25%;rotate:-7deg;background:#c2e5e2bb}
+#path li img{border-color:#fff9e9;box-shadow:0 7px 19px #10203d61,0 2px #cfbda6}
+#path button[aria-expanded]{
+ position:relative;padding:12px 31px;background:linear-gradient(#fff4db,#ffdeac);color:#553f50;border:none;
+ border-radius:9px 12px 10px 12px;font:17px note;letter-spacing:.06em;
+ outline:1px dashed #a57464;outline-offset:-5px;
+ box-shadow:0 3px #ab7964,0 7px 18px #11224777;transition:translate .22s
+}
+#path button[aria-expanded]:before,#path button[aria-expanded]:after{content:"";position:absolute;top:50%;margin-top:-4px;left:13px;width:7px;height:7px;border-radius:50%;background:#314d71;box-shadow:0 1px #fff9dd}
+#path button[aria-expanded]:after{left:auto;right:13px}
+#path button[aria-expanded]:hover{background:#fff3d7;translate:0 2px}
+@media(max-width:760px){
+ #projectArt .chapterMarks button{font-size:15px;padding-inline:30px 15px}
+ #projectArt .chapterMarks button::after{left:13px}
+ #projectArt .artSpread{outline:none}
+ #path button[aria-expanded]{font-size:15px;padding:11px 26px}
+}
+
+#box .sheet[data-project="1"] .imprint{opacity:.62}
+#box .sheet[data-project="7"] .imprint{top:0;width:clamp(97px,11cqw,115px);opacity:.45}
+#box .sheet[data-project="1"] .imprint{top:9px}
+#box .sheet[data-project="4"] .imprint{top:8px}
+#box .sheet[data-project="5"] .imprint{top:6px}
+#box .sheet[data-project="3"] .imprint{top:1px}
+#box .sheet[data-project="6"] .imprint{top:8px}
+#box .sheet .edge{top:5px}
+#box .sheet .edge .tab{box-shadow:inset 1px 3px #fff7,inset -3px 0 #8e574215}
+#box .sheet .edge .tab:before,#box .sheet .edge .tab:after{
+ content:"";position:absolute;height:10px;width:10px;bottom:5px;
+ border-bottom:2px solid #734a44;box-shadow:0 4px 0 var(--paper);pointer-events:none
+}
+#box .sheet .edge .tab:before{right:100%;border-right:2px solid #734a44;border-radius:0 0 11px}
+#box .sheet .edge .tab:after{left:100%;border-left:2px solid #734a44;border-radius:0 0 0 11px}
+@container(max-width:760px){
+ #box .sheet[data-project="1"] .imprint{opacity:.42;top:14px}
+ #box .sheet[data-project="7"] .imprint{top:5px;left:68%}
+ #box .cord,#box .cord:hover{right:0;width:30px}
+ #box .cord:after{display:grid;place-items:center;width:26px;height:26px}
+}
+@container(max-width:460px){
+ #box .sheet[data-project="0"] .imprint{left:52%}
+ #box .sheet[data-project="1"] .imprint{left:56%}
+ #box .sheet[data-project="4"] .imprint{left:77%;width:98px;top:12px}
+ #box .sheet[data-project="7"] .imprint{left:67%;width:100px}
+ #box .sheet .edge .tab{border-radius:16px 17px 0 0}
+}
+/* 前景随下落略慢于云层，风线沿头发外缘掠过。 */
+#hero .sky-trails{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+#hero .sky-trails .wind{stroke:#fff7dd;stroke-width:1.35;stroke-linecap:round;fill:none;opacity:.7}
+#hero .sky-trails .mote{fill:#fffae5;transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ body.moving #hero .hero-main{translate:0 var(--fall,0px)}
+ body.moving #hero .wind{stroke-dasharray:26 16 115 490;animation:trailing 9s linear infinite}
+ body.moving #hero .wind:nth-child(2){animation-delay:-5s;animation-duration:11s}
+ body.moving #hero .mote{animation:glint 3.9s ease-in-out infinite alternate}
+ body.moving #hero .mote:nth-child(2n){animation-delay:-3s}
+}
+@keyframes trailing{to{stroke-dashoffset:-647}}
+@keyframes glint{from{opacity:.32;scale:.7}to{opacity:1;scale:1.18}}
+#contact h2{font-family:pen,serif}
+#path li b{text-wrap:balance}

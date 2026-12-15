@@ -34,24 +34,24 @@ const originalFiles=window.portfolioData.games;
 const fileLayout=[[9,51],[65,3],[93,14],[77,6],[23,54],[6,53],[92,18],[70,3]];
 const awards=['最佳演出奖 · 优胜奖','国赛一等奖','TapTap 年度参展入选','GGJ 现场人气第一','','省赛三等奖','优胜奖',''];
 // 每个项目在文件夹上留一幅单色边饰，沿纸边裁切。
-const etchings=[
- // 风车
- 'M0 67Q85 18 163 50T329 37M60 73Q163 22 330 62M185 63l7-42 12-11 14 13 6 43M192 23h26M201 60V46q4-6 8 0v14M203 26l-42-29-6 9 48 20 38-33 6 9-44 24 41 28 6-9-47-19-38 31-7-8zM93 27q6-5 12 1 4-7 11-5M127 16q5-4 10 1 5-6 9-4',
- // 石柱与山
- 'M0 66l71-24 15 4 40-22 65 42M66 69l81-39 49 19 48-27 86 43M142 65h123m-114-5h104m-94-5h84M154 23h98l-49-19zM174 19h57l-28-9zM161 27h85m-82 3h14l-3 4v21h-8V34zm30 0h14l-3 4v21h-8V34zm30 0h14l-3 4v21h-8V34z',
- // 桌面文件
- 'M26 57h43v-9h34v-9h24M122 47h12v10h-12zM149 18h28l6 6h31v34h-65zM149 58l7-28h66l-8 28M200 15V7m10 10 6-8m2 13 10-3M234 22l6 34 7-9 8 13 7-5-9-13 12-2zM100 24h9v9h-9zM274 14h12v12h-12z',
- // 客厅
- 'M14 65h310M121 62h21m-10 0V28m-15 0h30l-8-20h-14zM162 39V27q0-8 9-8h51q9 0 9 8v12M196 20v23m-34-3q-12-9-10 3l4 15h80l4-15q1-12-10-3l-3 5h-62zM161 58v6m70-6v6M249 56h25m-21 0v8m17-8v8m-15-19h12l-3 11h-6zM261 45q-14-11-10-15 9 0 10 15 2-20 12-18 2 7-12 18',
- // 兔子
- 'M0 68Q100 16 191 61M57 69q47-32 91-14m58 5q60-33 124-24M176 60q-20-21 5-28-8-25 0-26 5 0 8 25h4q2-25 9-24 6 4-1 26 17 10 3 27zM183 44v2m13-2v2m-9 4 3 2 3-2M140 12v16m-8-8h16M228 23v12m-6-6h12M275 3a19 19 0 1 0 20 24q-25 1-20-24z',
- // 拱桥
- 'M0 56h134a34 34 0 0 1 68 0h127M80 55q86-90 173 0M110 30v-9m19-1V10m19 4V5m20 7V2m19 12V5m20 15V10m19 21v-9M99 28Q168-21 237 29M76 62h54m10 0h35m28 0h49M232 36l35-21 34 21h-69m10 0v20m48 0V36m-36 20V42h13v14',
- // 齿轮
- 'M0 66l74-32 20 12 19-7 40 26M124 69V38h20V25l28 13V25l23 12M178 64h111m-77-24a21 21 0 1 0 42 0 21 21 0 1 0-42 0m13 0a8 8 0 1 0 16 0 8 8 0 1 0-16 0M229 19V9h8v10m17 17h10v8h-10m-42-8h-10v8h10m33-21 7-8 6 6-8 7m-34 0-8-7 6-6 7 8M132 47h8v8h-8z',
- // 山与日光
- 'M0 67l93-16 33-17 19 11 29-18 19 24 46-16 91 33M72 68l69-14 45 2 46-11 23 4 28-6 47 16M185 41a24 24 0 1 1 46-4M205 5V0m-28 16-9-8m30 20 7-1 3-11 3 11 8 1-8 2-3 11-3-11zM242 22l12-9m-109 9v-9m-5 5h10'
+// 以 150 × 86 的印框截取项目原画。只对印框使用铅笔描边，保留原稿。
+const imprints=[
+ ['folio-preview/p3.webp',152,11,-2,36],
+ ['folio-preview/p2.webp',84,34,3,64],
+ [null,280,-16,-9,32],
+ [null,256,-92,-65,64],
+ [null,220,18,-47,82],
+ [null,224,33,-40,33],
+ ['../dist/assets/games/evidence/arsenal-goblin-v35.webp',136,7,-14,29],
+ ['../dist/assets/games/evidence/light-art-1.webp',276,-95,-25,80]
 ];
+function folderPrint(id,cover){
+ const [src,width,x,y,center]=imprints[id];
+ return `<div class="imprint" aria-hidden="true" style="--print-x:${center}%">
+  <img alt="" src="${src||cover}" style="width:${width/1.5}%;left:${x/1.5}%;top:${y/0.86}%;filter:${id===1?'grayscale(1)':'url(#pencil)'}">
+ </div>`;
+}
+
 function populate(i){
  let steps=0;
  const holder=drawers[i].querySelector('.tabs'),ids=lists[i];
@@ -71,6 +71,7 @@ function populate(i){
   const key='project-card-'+i+'-'+id;
   // 纸页和页签按项目定位。卡片在各自的袋口独立升起。
   s.className='sheet';
+  s.dataset.project=id;
   s.style.setProperty('--lean',[-.35,.25,-.4,.16,.45,-.23,.34,-.19][id]+'deg');
   s.style.setProperty('--card-x',x+'%');
 
@@ -81,7 +82,11 @@ function populate(i){
   s.style.setProperty('--place',place+'%');
   s.innerHTML=`
     <div class="folderFace">
-      <svg class="etching" aria-hidden="true" viewBox="0 0 330 74" preserveAspectRatio="xMaxYMin meet"><path d="${etchings[id]}"/></svg>
+      <svg class="paperRim" viewBox="0 0 960 18" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 20Q2 3 17 5Q101 1 164 6T299 5C366 1 463 10 533 5S671 9 740 5Q816 2 854 5T943 5Q958 6 960 20V26H0Z"/>
+        <path d="M4 17Q9 7 22 9L97 8M109 8L136 9M303 9Q351 6 421 10M642 10L727 9M828 8Q920 12 941 9"/>
+      </svg>
+      ${folderPrint(id,g.src)}
       <div class="edge">
         <button class="tab" aria-controls="${key}"><img alt="" src="${g.src}"><span>${g.title}</span><b aria-hidden="true"></b></button>
         <div class="slips"><span>${genre}</span><span>${info[1]}</span><span>${platform}</span></div>

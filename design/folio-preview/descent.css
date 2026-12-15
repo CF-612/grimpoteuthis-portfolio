@@ -1,7 +1,7 @@
 /* 以栖木的海面为分界。不同段落在交界处共享同一水色。 */
 main{overflow-x:clip}
 #about{background:radial-gradient(ellipse at 9% 46%,#ece1ef88,transparent 45%),linear-gradient(#fff9f0,#fff6eb 75%,#fbf3ec)!important}
-main>.folio:not(.notes){--surface-height:clamp(275px,26vw,410px);background:linear-gradient(#fbf3ec,#fff6ea 14%,#ffd2b3 calc(100% - var(--surface-height)),#75bbce)}
+main>.folio:not(.notes){--surface-height:clamp(305px,30vw,455px);background:linear-gradient(#fbf3ec,#fff6ea 14%,#ffd2b3 calc(100% - var(--surface-height)),#75bbce)}
 #archive::before{width:100vw;mask-image:linear-gradient(transparent,#000 20%,#000 73%,transparent)}
 #perch{position:relative}
 #perch .sea{height:var(--surface-height);background:none;border:0}
@@ -32,13 +32,13 @@ main>.folio:not(.notes){--surface-height:clamp(275px,26vw,410px);background:line
 #contact{background:#1c3262!important}
 #contact:after{
  content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;
- background:radial-gradient(ellipse 22% 36% at 66% 58%,#ff9a5338,transparent),url(seabed.webp) center bottom/100% 100% no-repeat;
+ background:radial-gradient(ellipse 22% 36% at 66% 58%,#dfcff738,transparent),url(seabed.webp) center bottom/100% 100% no-repeat;
  mask-image:linear-gradient(transparent,#000 24%)
 }
 #contact .mailbox-hint,#contact .mailbox-hint-label{color:#fff0c6}
 #contact .mailbox-hint path{stroke:#ffe7b8}
 #contact .contact-postmark{color:#acdcf7;opacity:.34}
-#contact .mail-geometry{filter:drop-shadow(0 0 15px #ffb15869)}
+#contact .mail-geometry{filter:drop-shadow(0 0 15px #d3bfec69)}
 body footer{background:#101c41;color:#fff3de;border-top:0}
 .depthField{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;user-select:none}
 .depthField .sun{
@@ -64,7 +64,7 @@ body footer{background:#101c41;color:#fff3de;border-top:0}
 @keyframes swim{to{transform:translate(17%,10%) rotate(4deg)}}
 @media(max-width:850px){
  #perch .sea:after{background-size:165% 100%}
- #contact:after{background:radial-gradient(ellipse 35% 30% at 64% 62%,#ff9a5338,transparent),url(seabed.webp) center bottom/100% auto no-repeat;mask-image:linear-gradient(transparent calc(100% - 49vw),#000 calc(100% - 34vw))}
+ #contact:after{background:radial-gradient(ellipse 35% 30% at 64% 62%,#dfcff738,transparent),url(seabed.webp) center bottom/100% auto no-repeat;mask-image:linear-gradient(transparent calc(100% - 49vw),#000 calc(100% - 34vw))}
  #contact{background:linear-gradient(#1c3262,#203769 70%,#101c41)!important}
  #gallery .depthField svg{opacity:.26}
  #gallery .artHead{gap:4px}
@@ -77,7 +77,7 @@ body footer{background:#101c41;color:#fff3de;border-top:0}
 .folio.notes{--join:#416b96}
 #contact{--join:#1c3262}
 body footer{box-shadow:0 -2px #101c41}
-#contact .mailbox{filter:drop-shadow(0 0 27px #ff835842)}
+#contact .mailbox{filter:drop-shadow(0 0 27px #cdc5ef42)}
 @media(max-width:850px){
  #contact:after{
   bottom:clamp(35px,calc(106px - 5vw),78px);
@@ -112,12 +112,12 @@ main>.folio:not(.notes)::before{
 #perch{background:radial-gradient(ellipse 55% 50% at 50% 51%,#fff8dcaa,transparent),linear-gradient(#ffd2b3,#ffddc4 36%,#f9d7cf 60%,#75bbce 95%)}
 #perch .sea:before{display:none}
 #perch .sea span{position:relative;left:auto;top:auto;transform:none;padding-bottom:clamp(50px,6vw,94px);text-align:center;color:#764656;text-shadow:none;font:clamp(15px,1.4vw,22px) note;letter-spacing:.25em}
-@font-face{font-family:perchPen;src:url(perch-brush.ttf) format("truetype");font-display:swap}
-#perch .sea b{
- margin:12px 0 0;color:#51334b;font:clamp(48px,6.5vw,96px)/1.28 perchPen,pen,serif;letter-spacing:.16em;padding-left:.16em;
- transition:letter-spacing .5s ease,padding-left .5s ease
+
+#perch .sea .perch-mark{
+ position:static;display:block;z-index:auto;width:min(68vw,clamp(290px,28vw,450px));height:auto;
+ object-fit:contain;margin:7px auto 0;transition:transform .55s ease;scale:1
 }
-#perch .sea:is(:hover,:focus-visible) b{letter-spacing:.22em;padding-left:.22em}
+#perch .sea:is(:hover,:focus-visible) .perch-mark{transform:translateY(-3px) scale(1.025)}
 /* 浅水里用紫藤色布脊和象牙白纸，潜到深处换成焦糖皮面和麦色横线纸。 */
 #projectArt{--cloth:#5c4776;--ink:#392747;--accent:#68466a;--slip:#e7d5ef}
 #collection .book{--cloth:#9e583c;--ink:#432e3b;--accent:#755041}
@@ -160,20 +160,20 @@ main>.folio:not(.notes)::before{
 @media(max-width:760px){
  #projectArt .artSpread{border-color:var(--cloth);background:#fffbf5}
 }
-/* 珊瑚漆、黄铜件、带暖色邮戳的信纸。 */
+/* 珍珠漆与藤紫邮戳。 */
 #contact .mail-message{
- color:#512d45;border-color:#f9c595;
- background:repeating-linear-gradient(0deg,transparent 0 29px,#a6676817 29px 30px),linear-gradient(155deg,#fffdf2,#ffe6d3);
- box-shadow:5px 6px #bc6a6899,0 12px 40px #0e233948
+ color:#413453;border-color:#ebd7da;
+ background:repeating-linear-gradient(0deg,transparent 0 29px,#74649717 29px 30px),linear-gradient(155deg,#fffdf6,#f2edf8);
+ box-shadow:5px 6px #9f91bc99,0 12px 40px #0e233948
 }
-#contact .mail-message:before{background:repeating-linear-gradient(145deg,#cf6652 0 10px,#fff3df 10px 18px,#6b749e 18px 28px,#fff3df 28px 36px)}
-#contact .mail-message .letter-kicker,#contact .mail-message p,#contact .mail-message p a,#contact .copy-status{color:#744053}
-#contact .letter-title{color:#563051}
-#contact .mail-message .letter-stamp{color:#8c403b;outline-color:#c66151;border-color:#fff;background:#ffc294}
-#contact .mail-mascot{background-color:#ae5962;opacity:.12}
-#contact .mail-message>div a,#contact .mail-message .copy-email{background:#ffffff88;color:#6a3541;border-color:#b88477}
-#contact .mail-message>div a{background:#a8433e;color:#fff;border-color:#a8433e}
-#contact .mail-message>div :is(a,button):hover{background:#63395d;color:white}
+#contact .mail-message:before{background:repeating-linear-gradient(145deg,#e7b89d 0 10px,#fff9ef 10px 18px,#9f89b9 18px 28px,#fff9ef 28px 36px)}
+#contact .mail-message .letter-kicker,#contact .mail-message p,#contact .mail-message p a,#contact .copy-status{color:#594769}
+#contact .letter-title{color:#463457}
+#contact .mail-message .letter-stamp{color:#67466c;outline-color:#a78cb5;border-color:#fff;background:#e3cfea}
+#contact .mail-mascot{background-color:#9380aa;opacity:.12}
+#contact .mail-message>div a,#contact .mail-message .copy-email{background:#ffffff88;color:#55416d;border-color:#9986af}
+#contact .mail-message>div a{background:#715884;color:#fff;border-color:#715884}
+#contact .mail-message>div :is(a,button):hover{background:#4c3b6a;color:white}
 .depthField .foam{
  position:absolute;width:clamp(84px,10vw,195px);height:auto;fill:none;
  stroke:#b2faff;stroke-width:1.25;opacity:.73;
