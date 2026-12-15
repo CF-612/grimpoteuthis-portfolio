@@ -52,6 +52,8 @@ function populate(i){
   const key='project-card-'+i+'-'+id;
   // 首层右缘为拉绳留位，单独打开年份抽屉时也适用。
   s.className='sheet '+(j===0?'right':side);
+  // 下层抽卡会自然覆盖本层纸面，把文字留在另一侧。
+  if(ids[j+1]!=null) s.classList.add('copy-'+fileNotes[ids[j+1]][0]);
   s.style.setProperty('--row',j);
   s.style.setProperty('--paper',papers[id]);
   s.style.setProperty('--place',place+'%');
@@ -65,7 +67,6 @@ function populate(i){
       </div>
     </div>
     <div class="pocket">
-      <button class="resting" data-game="${id}" aria-label="查看《${g.title}》作品档案"><img alt="" src="${g.src}"></button>
       <div class="flag off" id="${key}" role="group" aria-label="${g.title}项目卡">
         <button class="coverArt" data-game="${id}" aria-label="打开《${g.title}》作品档案"><img alt="${g.title}封面" src="${g.src}"></button>
         <div class="fileInfo"><strong>${topic}</strong><p>${note}</p></div>
@@ -75,12 +76,11 @@ function populate(i){
         </div>
       </div>
     </div>`;
-  const tab=s.querySelector('.tab'),card=s.querySelector('.flag'),rest=s.querySelector('.resting');
+  const tab=s.querySelector('.tab'),card=s.querySelector('.flag');
   function show(on){
     tab.setAttribute('aria-expanded',on);
     tab.querySelector('b').textContent=on?'−':'＋';
     tab.title=(on?'收起':'抽出')+g.title+'卡片';
-    rest.inert=on;
     card.inert=!on;
     card.classList.toggle('off',!on);
   }
