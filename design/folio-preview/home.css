@@ -196,7 +196,7 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 }
 
 /* 页签独立排布。纸面间距只由档案文字和页签决定。 */
-#box .inside{--pitch:98px;--lip:39px}
+#box .inside{--pitch:83px;--lip:39px}
 #box .sheet{transform-origin:50% 0;transform:rotate(var(--lean));left:-1%;right:-1%;border-top:2px solid #775244;background:linear-gradient(172deg,#fff3,transparent 40px),linear-gradient(180deg,transparent 35px,#623b2614 108px),var(--paper);box-shadow:inset 0 3px #fff6,0 -4px 8px #60351d1a}
 #box .tab{left:calc(5% + var(--place)*.90);transform:translate(calc(-1 * var(--place)),-100%);max-width:80%;height:calc(var(--lip) + 2px);top:3px;background:linear-gradient(180deg,#fff1,#fff3),var(--paper);border-radius:21px 18px 0 0;gap:8px;padding-inline:16px;box-shadow:inset 0 3px #fff6;font:18px/1.14 note}
 #box .tab img{width:25px;height:25px}
@@ -211,12 +211,12 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 
 #box .fileActions{position:relative}
 @container(max-width:930px){
- #box .inside{--pitch:99px;--lip:41px}
+ #box .inside{--pitch:85px;--lip:41px}
  #box .fileInfo strong{font-size:15px}
  #box .tab{font-size:16px}
 }
 @container(max-width:680px){
- #box .inside{--pitch:112px;--lip:45px}
+ #box .inside{--pitch:106px;--lip:45px}
  #box .credit{text-align:left;font-size:11px;line-height:1.23}
  #box .tab{font-size:14px;padding:0 9px;gap:5px}
  #box .tab img{width:22px;height:22px}
@@ -224,7 +224,7 @@ header nav{gap:clamp(12px,2.3vw,42px)}
  #box .pocket{--lift:174px}
 }
 @container(max-width:410px){
- #box .inside{--pitch:115px;--lip:47px}
+ #box .inside{--pitch:108px;--lip:47px}
  #box .pocket{--lift:170px}
  #box .tab{font-size:13px;gap:4px;padding:0 6px}
  #box .tab img{width:18px;height:18px}
@@ -245,11 +245,11 @@ header nav{gap:clamp(12px,2.3vw,42px)}
  #box .cord:after{font-size:10px}
 }
 @container(max-width:360px){
- #box .inside{--pitch:127px;--lip:56px}
+ #box .inside{--pitch:117px;--lip:56px}
  #box .sheet:first-child .tab{font-size:12px}
 }
 @container(max-width:315px){
- #box .inside{--pitch:138px;--lip:60px}
+ #box .inside{--pitch:122px;--lip:60px}
 }
 #box .cord{touch-action:none;user-select:none;cursor:grab}
 #box .cord:active{cursor:grabbing}
@@ -258,33 +258,30 @@ header nav{gap:clamp(12px,2.3vw,42px)}
  #box .cord:active:before{height:calc(31px + var(--pull,0px))}
 }
 
-/* 信息跟随所属页签。第一行是职责与荣誉，第二行是项目标签。 */
-#box .fileFacts{position:absolute;top:7px;left:calc(5% + var(--place)*.9);transform:translateX(calc(-1 * var(--place)));width:max-content;max-width:90%;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:start;gap:3px 12px;color:#513235;text-align:left;pointer-events:auto}
+/* 页签错落，纸面上的职责始终从同一条左边线开始。 */
+#box .fileFacts{position:absolute;inset:0 4% auto;height:calc(var(--pitch) - var(--lip) - 2px);display:flex;align-items:center;gap:clamp(14px,2.5cqw,26px);color:#513235;text-align:left;pointer-events:auto}
 #box .byline{display:contents}
-#box .byline strong{font:700 16px/1.25 system-ui;grid-area:1/1}
-#box .honors{grid-area:1/2;justify-self:start}
+#box .byline strong{font:700 clamp(14px,1.75cqw,18px)/1.2 system-ui;min-width:9.5em;padding-left:10px;border-left:3px solid #854b3e99}
+#box .byline span{display:flex;gap:6px}
+#box .byline em{font:clamp(12px,1.45cqw,15px)/1.25 system-ui;color:#593e39;padding:4px 10px;border-radius:3px;background:#fff9eab8;box-shadow:0 1px 1px #52281924}
 #box .honors:empty{display:none}
-#box .honors:not(:empty){font:14px/1.15 note;color:#853d24;transform:rotate(-1.5deg);border:1px solid #99563791;border-radius:4px;padding:1px 7px}
-#box .byline span{grid-area:2/1/3/3;display:flex;gap:6px}
-#box .byline em{font:13px/1.3 system-ui;color:#593e39;padding:1px 9px;border-radius:3px;background:#fff9eaa6;box-shadow:0 1px 1px #52281924}
-@container(max-width:930px){
- #box .byline strong{font-size:15px}
- #box .byline em{font-size:12px}
+#box .honors:not(:empty){font:clamp(12px,1.55cqw,16px)/1.15 note;color:#853d24;transform:rotate(-1.5deg);border:1px solid #99563791;border-radius:4px;padding:3px 8px}
+@container(max-width:790px){
+ #box .byline em{padding:3px 7px}
+ #box .fileFacts{gap:12px}
 }
 @container(max-width:680px){
- #box .fileFacts{gap:5px 8px;top:9px}
- #box .sheet[data-wing=left] .fileFacts{left:calc(7% + var(--place)*.88)}
- #box .sheet[data-wing=right] .fileFacts{left:calc(4% + var(--place)*.63)}
- #box .byline strong{font-size:12px}
- #box .honors:not(:empty){font-size:11px;padding:2px 4px}
- #box .byline span{gap:4px}
- #box .byline em{font-size:11px;padding:2px 5px}
- #box .sheet[data-wing]:first-child .fileFacts{left:4%;transform:none;max-width:85%}
+ #box .fileFacts{display:grid;grid-template-columns:auto auto;justify-content:start;align-content:center;gap:5px 10px}
+ #box .byline strong{font-size:13px;min-width:0;padding-left:6px}
+ #box .honors:not(:empty){font-size:12px;padding:2px 4px;justify-self:start}
+ #box .byline span{grid-area:2/1/3/3;gap:5px}
+ #box .byline em{font-size:12px;padding:2px 6px}
 }
-@container(max-width:355px){
+@container(max-width:370px){
  #box .fileFacts{column-gap:5px}
  #box .byline strong{font-size:11px}
  #box .honors:not(:empty){font-size:10px}
+ #box .byline em{font-size:11px}
 }
 /* 转盘下沿左右翻页，中央书签保留当前卡带的名称和页码。 */
 #collection #readout{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:12px 3px 0;background:none;border-radius:0;font:15px note}
