@@ -78,9 +78,12 @@ function populate(i){
   s.innerHTML=`
     <div class="folderFace">
       <svg class="etching" aria-hidden="true" viewBox="0 0 330 74" preserveAspectRatio="xMaxYMin meet"><path d="${etchings[id]}"/></svg>
-      <button class="tab" aria-controls="${key}"><img alt="" src="${g.src}"><span>${g.title}</span><b aria-hidden="true"></b></button>
+      <div class="edge">
+        <button class="tab" aria-controls="${key}"><img alt="" src="${g.src}"><span>${g.title}</span><b aria-hidden="true"></b></button>
+        <div class="slips"><span>${genre}</span><span>${info[1]}</span><span>${platform}</span></div>
+      </div>
       <div class="fileFacts">
-        <div class="byline"><strong>${role}</strong><span><em>${genre}</em><em>${info[1]}</em><em>${platform}</em></span></div>
+        <div class="byline">${role}<small>${info[1]} · ${platform}</small></div>
         <div class="honors" title="${credits.join(' · ')}">${awards[id]}</div>
       </div>
     </div>

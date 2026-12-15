@@ -228,9 +228,6 @@ header nav{gap:clamp(12px,2.3vw,42px)}
  #box .sheet[data-wing=left] .pocket{left:min(7%,var(--card-x))}
  #box .sheet:has([data-game="6"]) .pocket{left:11%}
  #box .sheet:has([data-game="7"]) .pocket{left:1.5%}
- #box .sheet[data-wing=right] .tab{max-width:45%;left:calc(3% + var(--place)*.46)}
- #box .sheet[data-wing=left] .tab{max-width:47%;left:calc(49% + var(--place)*.48)}
- #box .sheet:has([data-game="6"]) .tab{max-width:43%}
  #box .cord:after{font-size:10px}
 }
 #box .cord{touch-action:none;user-select:none;cursor:grab}
@@ -245,101 +242,62 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 #box .sheet{top:calc(var(--row)*var(--pitch) - var(--steps)*var(--nest) + var(--drift) + 10px + var(--lip));background:linear-gradient(178deg,#fff4,transparent 38px),repeating-linear-gradient(6deg,#75442d05 0 1px,transparent 1px 4px),var(--paper)}
 #box .etching{position:absolute;top:0;right:1%;width:36%;height:74px;stroke:#754030;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none;opacity:.32;pointer-events:none}
 #box .sheet:first-child .etching{right:6%}
-#box .fileFacts{position:absolute;top:8px;left:4%;display:flex;align-items:center;gap:20px;color:#513235;text-align:left;pointer-events:auto}
-#box .byline{position:relative;display:flex;align-items:center;gap:14px;padding:9px 17px 9px 27px;background:linear-gradient(98deg,#fff9e8,#fffcf2 76%,#f8edd6);border-radius:3px 2px 6px 2px;box-shadow:0 1px 1px #53301d45,1px 3px 4px #53301d24;transform:rotate(calc(-1 * var(--lean)))}
-#box .byline:before,#box .byline:after{content:"";position:absolute;left:7px;top:-13px;width:11px;height:32px;border:2px solid #786963;border-radius:8px;transform:rotate(12deg);box-shadow:inset 1px 1px #fffd,1px 1px #43261d52;pointer-events:none}
-#box .byline:after{top:-5px;left:10px;width:5px;height:19px;border-top:0;border-radius:0 0 5px 5px;box-shadow:1px 1px #fff9}
-#box .byline strong{font:700 clamp(14px,1.65cqw,17px)/1.25 system-ui;white-space:nowrap}
-#box .byline span{display:flex;align-items:center;border-left:1px dashed #9f795e;padding-left:13px;gap:9px}
-#box .byline em{font:clamp(12px,1.4cqw,14px)/1.35 system-ui;color:#674939;white-space:nowrap}
-#box .byline em+em:before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:#b48c71;margin:0 9px 3px 0}
-#box .honors:empty{display:none}
-#box .honors:not(:empty){font:700 clamp(13px,1.5cqw,16px)/1.2 note;color:#8b3f27;transform:rotate(-3deg);border:1px solid #a25239;border-radius:5px;padding:5px 10px;outline:1px solid #a2523999;outline-offset:-4px;background:#fff3ce45}
-#box .sheet:nth-child(even) .honors{transform:rotate(2deg)}
+/* 纸签以页签为锚点，贴着夹口向较宽的一侧展开。 */
+#box .edge{position:absolute;top:3px;left:calc(5% + var(--place)*.90);transform:translate(calc(-1 * var(--place)),-100%);width:max-content;max-width:46%;height:calc(var(--lip) + 2px)}
+#box .edge .tab{position:relative;inset:auto;transform:none;max-width:100%;height:100%;font:700 clamp(17px,2.1cqw,21px)/1.15 system-ui;color:#39222a;letter-spacing:.015em}
+#box .edge .tab span{text-wrap:balance}
+#box .tab b{opacity:.8}
+#box .slips{position:absolute;left:calc(100% + 24px);bottom:-7px;display:flex;gap:16px;align-items:center;width:max-content;pointer-events:none}
+#box .sheet[data-wing=left] .slips{left:auto;right:calc(100% + 24px)}
+#box .slips span{position:relative;display:block;background:#fff8e8;color:#665349;box-shadow:0 1px 3px #5c372738;border-radius:2px 3px 2px 4px;padding:5px 10px 5px 17px;font:clamp(12px,1.36cqw,14px)/1.25 system-ui;transform:rotate(-3deg)}
+#box .slips span:nth-child(2){transform:translateY(3px) rotate(2deg);background:#fffdf4}
+#box .slips span:nth-child(3){transform:translateY(-1px) rotate(-1deg)}
+#box .sheet:nth-child(even) .slips span:first-child{transform:translateY(2px) rotate(2deg)}
+#box .slips span:before{content:"";position:absolute;left:-1px;top:-9px;width:14px;height:24px;transform:rotate(-38deg);background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 26'%3E%3Cpath d='M11 16V6a4.5 4.5 0 0 0-9 0v14a5 5 0 0 0 10 0V9a3 3 0 0 0-6 0v10' stroke='%23766a60' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");filter:drop-shadow(1px 1px 0 #fff9)}
+#box .slips span:nth-child(2):before{transform:rotate(-24deg)}
+#box .fileFacts{position:absolute;top:17px;left:5%;display:flex;align-items:center;gap:17px;color:#604446;text-align:left}
+#box .byline{font:500 clamp(14px,1.55cqw,16px)/1.3 system-ui}
+#box .byline small,#box .honors:empty{display:none}
+#box .honors{font:14px/1.2 note;color:#894b37;transform:rotate(-2deg);border:1px solid #a252398c;border-radius:4px;padding:2px 8px}
+#box .sheet:nth-child(even) .honors{transform:rotate(1.5deg)}
+#box .etching{opacity:.22}
 @container(max-width:930px){
- #box .inside{--nest:20px}
- #box .fileFacts{gap:12px}
- #box .byline{gap:9px;padding:8px 10px 8px 24px}
- #box .byline span{padding-left:9px;gap:6px}
- #box .byline em+em:before{margin-right:6px}
-}
-@container(max-width:680px){
- #box .inside{--pitch:107px;--lip:43px;--nest:17px}
- #box .fileFacts{top:6px;gap:10px}
- #box .byline{display:grid;gap:3px;padding:5px 10px 5px 22px}
- #box .byline span{padding:0;border:0;gap:5px}
- #box .byline strong{font-size:13px}
- #box .byline em{font-size:12px}
- #box .byline:before{left:4px}
- #box .byline:after{left:7px}
- #box .honors:not(:empty){font-size:12px}
- #box .etching{width:45%;height:68px}
-}
-@container(max-width:460px){
- #box .inside{--pitch:106px;--lip:46px;--nest:3px}
- #box .sheet:not(:last-child) .etching{top:53px}
- #box .fileFacts{gap:7px}
- #box .byline{gap:3px;padding:5px 8px 5px 20px}
- #box .byline strong{font-size:12px}
- #box .byline em{font-size:11px}
- #box .byline span{gap:4px}
- #box .byline em+em:before{margin:0 4px 2px 0;width:3px;height:3px}
- #box .honors:not(:empty){font-size:11px;padding:5px 7px;max-width:7em;text-align:center;background:#ffefd5ba}
-
-}
-@container(max-width:365px){
- #box .inside{--pitch:115px;--lip:56px;--nest:0px}
- #box .honors:not(:empty){font-size:10px}
- #box .sheet:first-child .tab{font-size:12px}
-}
-@container(max-width:315px){
- #box .byline em{font-size:10px}
-}
-/* 每份档案有固定的贴签位置，换抽屉和开合卡片时不会重新随机排列。 */
-#box .sheet{--offset:3%;--roll:-1deg;--pin:10deg;--tape:2deg;--rise:2px}
-#box .sheet:has([data-game="1"]){--offset:9%;--roll:2deg;--pin:-13deg;--tape:-4deg;--rise:4px}
-#box .sheet:has([data-game="2"]){--offset:4%;--roll:-2deg;--pin:23deg;--tape:3deg;--rise:1px}
-#box .sheet:has([data-game="3"]){--offset:11%;--roll:1deg;--pin:-9deg;--tape:-3deg;--rise:6px}
-#box .sheet:has([data-game="4"]){--offset:5%;--roll:-2.5deg;--pin:16deg;--tape:4deg;--rise:0px}
-#box .sheet:has([data-game="5"]){--offset:3%;--roll:1.5deg;--pin:-12deg;--tape:-3deg;--rise:3px}
-#box .sheet:has([data-game="6"]){--offset:8%;--roll:2deg;--pin:21deg;--tape:-4deg;--rise:0px}
-#box .sheet:has([data-game="7"]){--offset:4%;--roll:-1.5deg;--pin:-14deg;--tape:3deg;--rise:2px}
-#box .fileFacts{left:var(--offset);top:calc(7px + var(--rise))}
-#box .byline{transform:rotate(var(--roll))}
-#box .byline:before,#box .byline:after{transform:rotate(var(--pin));transform-origin:50% 55%}
-#box .sheet:nth-child(3n+2) .byline:before{border-color:#7b5146}
-#box .sheet:nth-child(3n) .byline:before{border-color:#445768}
-#box .etching{overflow:hidden}
-@container(min-width:681px){
- #box .byline{padding:0;gap:0;background:none;box-shadow:none}
- #box .byline strong{background:#fff9e9;box-shadow:0 2px 4px #52281941;padding:10px 18px 10px 28px;border-radius:2px 2px 6px 2px}
- #box .byline span{margin-left:-6px;padding:6px 13px;background:#fff4d9df;box-shadow:0 2px 3px #50362222;transform:translateY(3px) rotate(var(--tape));border:0;clip-path:polygon(0 0,100% 0,99% 25%,100% 40%,99% 80%,100% 100%,0 100%,1% 78%,0 66%,1% 28%)}
- #box .sheet:nth-child(even) .byline span{background:#fffdf1e8}
- #box .sheet:nth-child(3n) .honors{transform:rotate(-6deg) translateY(3px)}
-}
-@container(min-width:681px) and (max-width:930px){
  #box .inside{--pitch:98px;--nest:4px}
- #box .byline strong{padding:8px 14px 8px 24px}
- #box .byline span{padding:5px 9px}
+ #box .edge .tab{padding-inline:9px;gap:5px}
+ #box .slips{gap:10px;left:calc(100% + 14px)}
+ #box .sheet[data-wing=left] .slips{right:calc(100% + 14px)}
+ #box .slips span{padding:4px 6px 4px 14px}
 }
-@container(max-width:680px){
- #box .fileFacts{top:calc(5px + var(--rise)*.6)}
- #box .byline span{transform:rotate(calc(var(--tape)*.3))}
- #box .sheet .etching{width:49%;right:0;top:40px;height:53px;opacity:.39}
+@container(max-width:760px){
+ #box .inside{--pitch:107px;--lip:47px;--nest:7px}
+ #box .sheet[data-wing=right] .edge{max-width:45%;left:calc(3% + var(--place)*.46)}
+ #box .sheet[data-wing=left] .edge{max-width:47%;left:calc(49% + var(--place)*.48)}
+ #box .sheet:has([data-game="6"]) .edge{max-width:43%}
+ #box .edge .tab{font-size:15px;padding-inline:7px}
+ #box .slips span:not(:first-child){display:none}
+ #box .fileFacts{top:15px;gap:12px}
+ #box .byline small{display:block;margin:2px 0 0;font:12px/1.25 system-ui;color:#68514a;letter-spacing:0}
+ #box .honors{font-size:12px}
+ #box .sheet .etching{width:49%;right:0;top:42px;height:53px;opacity:.3}
  #box .sheet:has(+ .sheet[data-wing=left]) .etching{right:auto;left:0}
  #box .sheet:last-child .etching{top:4px}
 }
-@container(max-width:520px){
- #box .inside{--nest:3px}
- #box .fileFacts{left:calc(1.5% + var(--offset)*.67)}
- #box .byline{transform:rotate(calc(var(--roll)*.65))}
+@container(max-width:460px){
+ #box .inside{--pitch:110px;--lip:49px;--nest:3px}
+ #box .edge .tab{font-size:14px;gap:3px;padding-inline:5px;letter-spacing:0}
+ #box .sheet:not(:last-child) .etching{top:50px}
+ #box .fileFacts{top:15px;gap:8px}
+ #box .byline{font-size:13px}
+ #box .honors{font-size:11px;padding:3px 5px}
+ #box .slips span{font-size:11px}
 }
-@container(max-width:365px){
- #box .byline{padding-right:5px}
- #box .byline span{gap:2px}
- #box .byline em+em:before{margin-right:2px}
- #box .fileFacts{left:calc(1% + var(--offset)*.45)}
- #box .honors:not(:empty){max-width:6.5em;font-size:10px;padding-inline:5px}
+@container(max-width:370px){
+ #box .inside{--pitch:118px;--lip:58px;--nest:0px}
+ #box .edge .tab{font-size:13px}
+ #box .byline{font-size:12px}
+ #box .honors{max-width:8em;text-align:center}
+ #box .slips{left:calc(100% + 10px)}
+ #box .sheet[data-wing=left] .slips{right:calc(100% + 10px)}
 }
 /* 转盘下沿左右翻页，中央书签保留当前卡带的名称和页码。 */
 #collection #readout{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:12px 3px 0;background:none;border-radius:0;font:15px note}
