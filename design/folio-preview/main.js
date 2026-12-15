@@ -13,7 +13,7 @@ let current=0;
 const groups=[[0,1,2,3,4,5,6,7],[0,2,3,4,5,6],[0,1,2,3,6,7],[4]], lists=[groups[0],[0,1,3,5],[2]];
 const names=['展示柜','2026','2025'];
 $('.rail').innerHTML='<button class="railSurface" title="收起当前抽屉" aria-label="收起当前抽屉"></button>'+['全部作品','策划作品','游戏美术','独立开发'].map((n,i)=>'<button class="filter" aria-pressed="'+(!i)+'">'+n+'</button>').join('');
-$('#drawers').innerHTML=names.map((n,i)=>'<div class="drawer"><div class="inside" inert><button class="cord" aria-label="收起全部卡片" title="收起全部卡片"></button><div class="tabs"></div></div><button class="face" aria-expanded="false">'+n+'</button></div>').join('');
+$('#drawers').innerHTML=names.map((n,i)=>'<div class="drawer"><div class="inside" inert><button class="cord"></button><div class="tabs"></div></div><button class="face" aria-expanded="false">'+n+'</button></div>').join('');
 const drawers=[...document.querySelectorAll('.drawer')];
 const entries=[
  ['为不会跳跃的骑士搭路，轮流跨过错位的故事。','六人团队','制作人 · 策划 · 美术','物理解谜','三教杯 · 最佳演出奖、优胜奖','我规划游戏的整体流程，设计最后一关，写了全部剧情和角色对白。前面关卡的具体设计由关卡策划负责。我也参与了程序与美术制作，负责风格审核、项目排期、版本整合、问题修复和上传。'],
@@ -57,7 +57,7 @@ function populate(i){
     <div class="folderFace">
       <button class="tab" aria-controls="${key}"><img alt="" src="${g.src}"><span>${g.title}</span><b aria-hidden="true"></b></button>
       <div class="fileFacts">
-        <div class="byline"><strong>${role}</strong><span>${genre} · ${info[1]} · ${platform}</span></div>
+        <div class="byline"><strong>${role}</strong><span><em>${genre}</em><em>${info[1]}</em><em>${platform}</em></span></div>
         <div class="honors" title="${credits.join(' · ')}">${awards[id]}</div>
       </div>
     </div>
@@ -78,11 +78,47 @@ function populate(i){
     tab.title=(on?'收起':'抽出')+g.title+'卡片';
     card.inert=!on;
     card.classList.toggle('off',!on);
+    if(s.isConnected)refreshCord(drawers[i]);
   }
   tab.onclick=()=>show(tab.ariaExpanded!=='true');
   card.querySelector('.putBack').onclick=()=>{show(false);tab.focus({preventScroll:true})};
   show(false);return s
- }))
+ }));
+ refreshCord(drawers[i]);
+}
+function refreshCord(drawer){
+ const cord=drawer.querySelector('.cord');
+ const hasCards=drawer.querySelector('.tab[aria-expanded="true"]');
+ cord.dataset.action=hasCards?'收卡':'出卡';
+ cord.title=hasCards?'收起全部卡片':'抽出全部卡片';
+ cord.setAttribute('aria-label',cord.title);
+}
+function bindCord(drawer){
+ const cord=drawer.querySelector('.cord');
+ let start,dragged=false;
+ function toggle(){
+  if(switching||!drawer.classList.contains('open'))return;
+  if(drawer.querySelector('.tab[aria-expanded="true"]'))retract(drawer);
+  else drawer.querySelectorAll('.tab').forEach(tab=>tab.click());
+ }
+ cord.onclick=e=>{if(!dragged||e.detail===0)toggle()};
+ cord.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  dragged=false;
+  start=e.clientY;
+  cord.setPointerCapture(e.pointerId);
+ };
+ cord.onpointermove=e=>{
+  if(!cord.hasPointerCapture(e.pointerId))return;
+  const dy=e.clientY-start;
+  if(Math.abs(dy)>6)dragged=true;
+  cord.style.setProperty('--pull',Math.min(56,Math.max(0,dy))+'px');
+ };
+ cord.onpointerup=e=>{
+  if(!cord.hasPointerCapture(e.pointerId))return;
+  if(e.clientY-start>=14){dragged=true;toggle()}
+ };
+ cord.onlostpointercapture=()=>cord.style.removeProperty('--pull');
 }
 function openDrawer(i){current=i;drawers.forEach((d,j)=>{d.classList.toggle('open',i===j);d.querySelector('.face').setAttribute('aria-expanded',i===j);d.querySelector('.inside').inert=i!==j})}
 const rail=[...document.querySelectorAll('.rail .filter')];
@@ -117,7 +153,7 @@ async function switchDrawer(next,group=lists[0]){
 drawers.forEach((d,i)=>{
  populate(i);
  d.querySelector('.face').onclick=()=>switchDrawer(current===i?-1:i);
- d.querySelector('.cord').onclick=()=>retract(d);
+ bindCord(d);
 });
 openDrawer(0);
 rail.forEach((b,i)=>b.onclick=()=>switchDrawer(0,groups[i]));

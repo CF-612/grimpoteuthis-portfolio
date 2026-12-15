@@ -82,7 +82,6 @@ header nav{gap:clamp(12px,2.3vw,42px)}
  #box .cord,#box .cord:hover{height:72px}
  #box .cord:before{height:31px}
  #box .cord:hover:before{height:35px}
- #box .cord:active:before{height:40px}
 }
 @media(min-width:701px){
  #hero .hero-copy{translate:0 -4vh}
@@ -221,7 +220,7 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 #box .pocket{left:var(--card-x);right:auto;--lift:166px}
 /* 袋口沿纸边裁切，卡片下缘伸入袋内。 */
 #box .flag{rotate:var(--tilt);transform-origin:50% 100%;inset:7px 2% -10px;padding-bottom:20px;box-shadow:0 2px 5px #56342745}
-#box .cord:after{content:"收卡";font: bold 12px note;white-space:nowrap}
+#box .cord:after{content:attr(data-action);font: bold 12px note;white-space:nowrap}
 #box .honors:not(:empty){border:1px solid #99563791;border-radius:5px;padding:3px 8px;color:#824329;font:14px/1.2 note;transform:rotate(-1.5deg)}
 #box .byline span{color:#674d48}
 #box .byline strong{border-left:3px solid #75402b80;padding-left:7px}
@@ -276,6 +275,30 @@ header nav{gap:clamp(12px,2.3vw,42px)}
 }
 @container(max-width:315px){
  #box .inside{--pitch:138px;--lip:60px}
+}
+/* 宽屏纸面用横向分栏，职责、项目属性和奖项共用一条中线。 */
+@container(min-width:681px){
+ #box .fileFacts{height:calc(var(--pitch) * .61);padding:0;grid-template-columns:1fr auto;column-gap:3%}
+ #box .byline{display:grid;grid-template-columns:minmax(max-content,31%) 1fr;align-items:center;gap:0;font-size:clamp(12px,1.45cqw,15px)}
+ #box .byline strong{border:0;padding:0 10px 0 0;white-space:nowrap;font:700 clamp(14px,1.77cqw,18px)/1.25 note}
+ #box .byline span{display:flex;align-items:center;justify-content:space-between;padding-inline:5%;border-inline:1px solid #72493559}
+ #box .byline em{font-style:normal}
+ #box .honors{grid-row:1;justify-self:center}
+ #box .honors:empty{display:none}
+ #box .fileFacts:has(.honors:empty){grid-template-columns:1fr}
+ #box .honors:not(:empty){font-size:clamp(12px,1.5cqw,15px);padding:4px 10px}
+ #box .sheet:first-child .honors{margin:0}
+ #box .sheet:first-child .fileFacts{right:9%}
+}
+#box .cord{touch-action:none;user-select:none;cursor:grab}
+#box .cord:active{cursor:grabbing}
+#box .cord:active:before{height:calc(80px + var(--pull,0px));transition:none}
+@container(max-width:779px){
+ #box .cord:active:before{height:calc(31px + var(--pull,0px))}
+}
+@container(max-width:680px){
+ #box .byline em{font-style:normal}
+ #box .byline em+em:before{content:" · "}
 }
 /* 转盘下沿左右翻页，中央书签保留当前卡带的名称和页码。 */
 #collection #readout{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:12px 3px 0;background:none;border-radius:0;font:15px note}
