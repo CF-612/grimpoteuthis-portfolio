@@ -14,7 +14,7 @@ const groups=[[0,1,2,3,4,5,6,7],[0,2,3,4,5,6],[0,1,2,3,6,7],[4]], lists=[groups[
 const names=['展示柜','2026','2025'];
 $('.rail').innerHTML='<button class="railSurface" title="收起当前抽屉" aria-label="收起当前抽屉"></button>'+['全部作品','策划作品','游戏美术','独立开发'].map((n,i)=>'<button class="filter" aria-pressed="'+(!i)+'">'+n+'</button>').join('');
 $('#drawers').innerHTML=names.map((n,i)=>'<div class="drawer"><div class="inside" inert><button class="cord" aria-label="拉绳收起'+n+'"></button><div class="tabs"></div></div><button class="face" aria-expanded="false">'+n+'</button></div>').join('');
-const drawers=[...document.querySelectorAll('.drawer')], state=[[0,1,2],[0,1,3],[2]];
+const drawers=[...document.querySelectorAll('.drawer')], state=[[],[],[]];
 const entries=[
  ['为不会跳跃的骑士搭路，轮流跨过错位的故事。','六人团队','制作人 · 策划 · 美术','物理解谜','三教杯 · 最佳演出奖、优胜奖','我规划游戏的整体流程，设计最后一关，写了全部剧情和角色对白。前面关卡的具体设计由关卡策划负责。我也参与了程序与美术制作，负责风格审核、项目排期、版本整合、问题修复和上传。'],
  ['安排战士出手次序，让神力在小队间传递。','团队项目','角色美术 · 动作设计','回合策略','全国大学生数字媒体科技作品及创意竞赛 · 国赛一等奖','我绘制了猎手与护卫、角色动作、半身像和遗物图标，也制作了部分界面和宣传素材。宣传五图的背景与游戏 LOGO 由团队 UI 成员制作。'],
@@ -28,14 +28,14 @@ const entries=[
 const originalFiles=window.portfolioData.games;
 // 页签在各自纸面内独立定位，不随抽卡、筛选或排序左右翻转。
 const fileNotes=[
- ['right',22,'流程与关卡','统筹整体流程，设计最后一关，撰写全部剧情和对白，负责版本整合。'],
- ['left',96,'角色与动作','绘制猎手和护卫的角色动作、半身像、遗物图标及部分宣传素材。'],
- ['left',5,'桌面规则','吞噬软件能获得能力，内存占用也会影响移动速度。'],
- ['right',92,'视角与遮挡','切换墙面检查遮挡，用胶带固定家具，让房间经得起查房。'],
- ['right',0,'创作缘起','为纪念宠物兔而作。策划案记录了跳跃机制和夜间城市的谜题流程。'],
- ['left',31,'修复流程','从村口柴房到宗祠，规划材料合成、拖拽修复和建筑知识反馈。'],
- ['right',58,'72 小时开发','从怪物草图到正式形象，档案还收录了过场、结局与技能树界面。'],
- ['left',80,'人物美术','离灯的立绘与跳跃切片，以及第二关祭司和尾王的设计。']
+ [85,'统筹整体流程，设计最后一关，撰写全部剧情和对白，负责版本整合。'],
+ [49,'绘制猎手和护卫的角色动作、半身像、遗物图标及部分宣传素材。'],
+ [7,'吞噬软件能获得能力，内存占用也会影响移动速度。'],
+ [29,'切换墙面检查遮挡，用胶带固定家具，让房间经得起查房。'],
+ [72,'为纪念宠物兔而作。策划案记录了跳跃机制和夜间城市的谜题流程。'],
+ [94,'从村口柴房到宗祠，规划材料合成、拖拽修复和建筑知识反馈。'],
+ [56,'从怪物草图到正式形象，档案还收录了过场、结局与技能树界面。'],
+ [14,'离灯的立绘与跳跃切片，以及第二关祭司和尾王的设计。']
 ];
 function populate(i){
  const holder=drawers[i].querySelector('.tabs'),ids=lists[i];
@@ -47,29 +47,32 @@ function populate(i){
   const genre=old?.tags.join(' · ')||info[3];
   const role=old?.role||info[2];
   const summary=old?.summary||info[0];
-  const [side,place,topic,note]=fileNotes[id];
+  const [place,note]=fileNotes[id];
   const credits=old?.recognition?.map(a=>a.text) || (id===0?['网易游戏雷火 × 三教杯 · 优胜奖、最佳演出奖']:id===1?[info[4]]:[]);
   const key='project-card-'+i+'-'+id;
-  // 首层右缘为拉绳留位，单独打开年份抽屉时也适用。
-  s.className='sheet '+(j===0?'right':side);
-  // 下层抽卡会自然覆盖本层纸面，把文字留在另一侧。
-  if(ids[j+1]!=null) s.classList.add('copy-'+fileNotes[ids[j+1]][0]);
+  // 纸页和页签按项目定位。卡片在各自的袋口独立升起。
+  s.className='sheet';
+  s.style.setProperty('--lean',[-.35,.25,-.4,.16,.45,-.23,.34,-.19][id]+'deg');
+  s.style.setProperty('--card-x',(j===0?53:[53,3,15,8,49,55,12,45][id])+'%');
+
+  s.style.setProperty('--drift',[0,3,-2,5,0,-4,4,0][j]+'px');
+  s.style.setProperty('--tilt',[-1.6,1.2,-.7,1.8,-1.3,.75,-1.8,1.3][id]+'deg');
   s.style.setProperty('--row',j);
   s.style.setProperty('--paper',papers[id]);
-  s.style.setProperty('--place',place+'%');
+  s.style.setProperty('--place',(j===0?9:100-place)+'%');
   s.innerHTML=`
     <div class="folderFace">
       <button class="tab" aria-controls="${key}"><img alt="" src="${g.src}"><span>${g.title}</span><b aria-hidden="true"></b></button>
       <div class="fileFacts">
         <div class="byline"><strong>${role}</strong><span>${genre}　/　${info[1]}　/　${platform}</span></div>
         <p class="synopsis">${summary}</p>
-        ${credits.map(text=>'<p class="credit">'+text+'</p>').join('')}
+        <div class="honors">${credits.map(text=>'<p class="credit">'+text+'</p>').join('')}</div>
       </div>
     </div>
     <div class="pocket">
       <div class="flag off" id="${key}" role="group" aria-label="${g.title}项目卡">
         <button class="coverArt" data-game="${id}" aria-label="打开《${g.title}》作品档案"><img alt="${g.title}封面" src="${g.src}"></button>
-        <div class="fileInfo"><strong>${topic}</strong><p>${note}</p></div>
+        <div class="fileInfo"><strong>${g.title}</strong><p>${note}</p></div>
         <div class="fileActions">
           <button class="readFile" data-game="${id}">查看<span>作品</span>档案</button>
           <button class="putBack" aria-label="收起《${g.title}》卡片">收起</button>
@@ -91,7 +94,7 @@ function populate(i){
 }
 function openDrawer(i){current=i;drawers.forEach((d,j)=>{d.classList.toggle('open',i===j);d.querySelector('.face').setAttribute('aria-expanded',i===j);d.querySelector('.inside').inert=i!==j})}
 drawers.forEach((d,i)=>{populate(i);d.querySelector('.face').onclick=()=>{clearTimeout(timer);rail.forEach((el,j)=>el.setAttribute('aria-pressed',groups[j]===lists[0]));openDrawer(current===i?-1:i)};d.querySelector('.cord').onclick=()=>openDrawer(-1)});openDrawer(0)
-const rail=[...document.querySelectorAll('.rail .filter')];rail.forEach((b,i)=>b.onclick=()=>{clearTimeout(timer);if(lists[0]===groups[i]&&current===0)return;openDrawer(-1);rail.forEach(x=>x.setAttribute('aria-pressed',x===b));timer=setTimeout(()=>{lists[0]=groups[i];state[0]=lists[0].slice(0,3);populate(0);openDrawer(0)},reduce?0:470)})
+const rail=[...document.querySelectorAll('.rail .filter')];rail.forEach((b,i)=>b.onclick=()=>{clearTimeout(timer);if(lists[0]===groups[i]&&current===0)return;openDrawer(-1);rail.forEach(x=>x.setAttribute('aria-pressed',x===b));timer=setTimeout(()=>{lists[0]=groups[i];state[0]=[];populate(0);openDrawer(0)},reduce?0:470)})
 const events=[['2026.12','和堂吉诃德一起攻克难关','网易游戏雷火 × 三教杯 · 最佳演出奖、优胜奖'],['2026.10','TROY 上线','绘制猎手、护卫及角色动作。'],['2026 年初','这里什么都没发生','Global Game Jam 北京 ACG 站现场人气投票第一名。'],['2025','新建文件夹','在成都参加聚光灯 48 小时 Game Jam。'],['初中','湖中栖木','开始构思石女的故事。']];
 function timeline(full){
  $('ol').innerHTML=events.slice(0,full?events.length:1).map(([y,n,d],i)=>'<li><div><time>'+y+'</time><b>'+n+'</b>'+d+'</div><img alt="" src="'+(i===4?'../dist/assets/authored/hero-painted-v11.webp':games[[0,1,3,2][i]].src)+'"></li>').join('');
