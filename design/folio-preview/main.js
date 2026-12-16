@@ -33,72 +33,41 @@ const originalFiles=window.portfolioData.games;
 // 页签在各自纸面内独立定位，不随抽卡、筛选或排序左右翻转。
 const fileLayout=[[9,51],[65,3],[93,14],[77,6],[23,54],[6,53],[92,18],[70,3]];
 const awards=['最佳演出奖 · 优胜奖','国赛一等奖','TapTap 年度参展入选','GGJ 现场人气第一','','省赛三等奖','优胜奖',''];
-// 每幅封面使用同一张横向画纸，图案基于各项目的角色、玩法与场景。
-const gameArt='../dist/assets/games/';
-function sketch(file,x,y,width,height,ink=false){
- const src=file.startsWith('p')?'folio-preview/'+file:gameArt+file;
- return `<image href="${src}.webp" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="xMidYMin meet" filter="${ink?'grayscale(1)':'url(#pencil)'}"/>`;
-}
-function motif(d){return '<path d="'+d+'"/>'}
-function wheel(x,y,r,teeth=10){
- let spokes='';
- for(let i=0;i<teeth;i++)spokes+=`<path transform="rotate(${360*i/teeth})" d="M0 -5V-${r}m-4 0v7h8v-7"/>`;
- return `<g transform="translate(${x} ${y})"><circle r="${r}"/><circle r="${r-6}"/><circle r="5"/>${spokes}</g>`;
-}
-const artwork=[
- motif('M0 94Q165 2 278 69T640 54M0 65Q84 96 167 85M154 40h40m-21-8h60M430 27h98m-60-8h29M416 67l133-9 74 9M232 81l215-16m-218 9 218-16m-197 14v27m38-30v30m100-37v39m28-42v42M489 37q8-9 14-1 5-9 12-8M534 47q5-7 11-2 4-6 9-5')+
- sketch('p5',155,10,79,105)+sketch('p3',276,15,106,180)+sketch('p4',416,23,70,125),
- motif('M2 61l78-31 83 31H2m23 5h120M48 71v31M59 71v30M108 71v30M119 71v30M488 54h139l-70-26-69 26m20 5h93M520 63v44M530 63v44M578 63v44M588 63v44')+
- sketch('p0',160,4,166,110,true)+sketch('p1',350,3,145,110,true)+sketch('p2',267,9,97,166,true),
- motif('M65 78h89V39h29V24h72m116 66h61V51h34V35h79m-358 9v-9h25l9 10h36v42h-70zM187 87l12-33h67l-9 33M413 22l17 61 8-19 14 18 8-6-14-17 18-1zM111 43h11v11h-11zM491 73h14V59h-14zM144 67h8v-8h-8z')+
- sketch('folder',268,11,285,162).replace('<image','<image style="clip-path:inset(0 58% 50% 0) fill-box"'),
- motif('M43 84h546M168 84V39h40M185 39V18l-21 21h43l-22-21M176 84h17M217 73l-6-22q-1-9 12-4l7 11h95l6-12q13-5 10 7l-5 20zM224 47v-9q0-12 15-12h71q17 0 17 13v10M274 27v29M225 74v9m99-9v9M364 83V66h28v17m-19-17q-19-29-5-27 7 2 10 25 9-34 17-23 5 7-17 25M399 35h52v37h-52zM404 67l15-18 12 11 8-8 9 11M249 17h61M202 14l7 8 8-8')+
- sketch('nothing',333,-72,235,133).replace('<image','<image style="clip-path:inset(55% 8% 0 49%) fill-box" transform="translate(15 25)"'),
- motif('M29 86h109V61h22V48h9v19h31V36h17v28h19V42h25v40h192V58h41V42h31v19h37V49h8v33h64M292 48l-24 46m24-46 24 46M343 30h52M350 24h20M241 25l3 9 8 2-8 2-3 9-2-9-9-2 9-2z')+
- wheel(292,48,42,12)+sketch('rabbit',350,-22,197,112).replace('<image','<image style="clip-path:inset(34% 62% 0 0) fill-box"'),
- motif('M0 81h640M196 81Q245 24 342 24T489 81M250 81Q270 39 341 39T437 81M200 69Q338-51 486 70M259 21v16m49-31v21m42-22v20m41-15v19m43-5v18M410 49l53-31 51 31h-104m15 4v28m69-29v29m-42-2V60h13v19M224 93h82m22 7h94m-26-9h91')+
- sketch('jiangnan',165,-29,235,132).replace('<image','<image style="clip-path:inset(26% 70% 0 0) fill-box"'),
- wheel(155,65,31,8)+wheel(475,47,40,9)+wheel(532,76,20,7)+
- motif('M93 87h482M76 66l19-17v21l21-16v26m406-45h38V19h15v36')+
- ['goblin','slime','troll','skeleton'].map((name,i)=>sketch('evidence/arsenal-'+name+'-v35',191+62*i,i===1?35:10,79,87)).join(''),
- motif('M26 81l112-44 42 20 46-33 70 52 122 9 54-39 24 12 71-34 66 54M474 12l2 9 9 3-9 2-2 9-3-9-9-2 9-3z')+
- sketch('evidence/light-comic-1-1',207,4,175,92,true)+sketch('evidence/light-comic-1-2',373,8,146,89,true)
-];
+// 直接使用各作品的宣传画。四人合影取自《特洛伊》五图的游戏库背景壁纸。
+const prints=['don','troy','folder','landlord','rabbit','bridge','arsenal','light'];
 function folderPrint(id){
- return `<div class="imprint" aria-hidden="true"><svg viewBox="0 0 640 112" fill="none" stroke="#512e3d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">${artwork[id]}</svg></div>`;
+ const src=(id<6?'folio-preview/prints/':'assets/games/')+prints[id]+'.webp';
+ return `<div class="imprint" aria-hidden="true"><img src="${src}" alt=""></div>`;
 }
-// 颜色跟随职责和玩法分类，排序、年份和筛选都不改变它们。
-const rolePins={
- lead:['#b96921','M4 10l3 11h14l3-11-6 4-4-9-4 9zM8 24h12'],
- plan:['#286c80','M7 4h14v20H7zM11 10h6m-6 4h6m-6 4h3M4 9h4m-4 6h4m-4 5h4'],
- art:['#ac475f','M5 22l2-6L19 4l5 5-12 12-7 1zM15 8l5 5M7 16l5 5'],
- code:['#6554a4','M9 8l-6 6 6 6m10-12 6 6-6 6M16 5l-4 18']
-};
-function pins(role){
- return role.split(/\s*[·&]\s*/).map(text=>{
+function roleRibbon(role){
+ const sections=role.split(/\s*[·&]\s*/).map(text=>{
   const kind=/制作人|队长/.test(text)?'lead':/策/.test(text)?'plan':/开发/.test(text)?'code':'art';
-  const [color,path]=rolePins[kind];
-  return `<span class="job" style="--enamel:${color}"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="${path}"/></svg>${text}</span>`;
- }).join('');
+  return `<span class="job" data-role="${kind}">${text}</span>`;
+ });
+ return `<div class="binding"><div class="weave">${sections.join('')}</div></div>`;
 }
 const categories=['puzzle','strategy','stealth','puzzle','platform','craft','craft','platform'];
 const seals=[
- ['三 教 杯','最佳演出奖','优胜奖'],['国 赛','一等奖',''],['TapTap','年度参展','入选'],
- ['GGJ','人气第一','北京 ACG 站'],null,['省 赛','三等奖',''],['腾 讯','优胜奖',''],null
+ [['三教杯','最佳演出奖'],['三教杯','优胜奖']],
+ [['国赛','一等奖']],[['TapTap','参展入选']],[['GGJ 北京','人气第一']],[],
+ [['省赛','三等奖']],[['腾讯','优胜奖']],[]
 ];
 function stamp(id,key,credits){
- if(!seals[id])return '';
- const [top,main,lower]=seals[id];
- return `<svg class="seal" role="img" aria-label="${awards[id]}" viewBox="0 0 108 108">
- <title>${credits.join(' · ')||awards[id]}</title>
- <circle cx="54" cy="54" r="51" stroke-width="3.4"/><circle cx="54" cy="54" r="46"/>
- <path id="${key}-arc" d="M16 54a38 32 0 0 1 76 0" stroke="none"/>
- <path d="M16 38h76M16 64h76M21 72q8 14 22 17m44-17Q79 86 65 89"/>
- <g fill="currentColor" stroke="none" text-anchor="middle">
-  <text font-size="13"><textPath href="#${key}-arc" startOffset="50%">✦ ${top} ✦</textPath></text>
-  <text x="54" y="58" font-size="${main.length>4?15:19}">${main}</text>
-  <text x="54" y="80" font-size="${id===3?10:13}">${lower||'★'}</text>
- </g></svg>`;
+ if(!seals[id].length)return '';
+ const marks=seals[id].map(([source,label],index)=>{
+  const arc=key+'-arc-'+index;
+  return `<svg class="seal" role="img" aria-label="${source} · ${label}" viewBox="0 0 110 110">
+   <title>${id===0?'网易游戏雷火 × 三教杯 · '+label:credits.join(' · ')||awards[id]}</title>
+   <circle cx="55" cy="55" r="51" stroke-width="2.6"/><circle cx="55" cy="55" r="46" stroke-dasharray="1 2"/>
+   <path id="${arc}" d="M17 55a38 29 0 0 1 76 0" stroke="none"/>
+   <path d="M18 39h74M18 65h74M27 75q8 12 20 13m36-13Q75 87 63 88"/>
+   <g fill="currentColor" stroke="none" text-anchor="middle">
+    <text font-size="13"><textPath href="#${arc}" startOffset="50%">✦ ${source} ✦</textPath></text>
+    <text x="55" y="59" font-size="${label.length>4?15:18}">${label}</text>
+    <text x="55" y="85" font-size="16">★</text>
+   </g></svg>`;
+ });
+ return `<div class="stamps">${marks.join('')}</div>`;
 }
 // 在纸张自身的坐标系中画出从左边缘经页签到右边缘的一条连续曲线。
 // 只观察宽度和页签尺寸，抽卡和收柜动画不参与轮廓计算。
@@ -171,13 +140,13 @@ function populate(i){
         <div class="slips"><span>${genre}</span><span>${info[1]}</span><span>${platform}</span></div>
       </div>
       <div class="fileFacts">
-        <div class="byline">${pins(role)}<small>${info[1]} · ${platform}</small></div>
+        <div class="byline">${roleRibbon(role)}<small>${info[1]} · ${platform}</small></div>
         ${stamp(id,key,credits)}
       </div>
     </div>
     <div class="pocket">
       <div class="flag off" id="${key}" role="group" aria-label="${g.title}项目卡">
-        ${awards[id] && id !== 2 ? `<svg class="medal" role="img" aria-label="${awards[id]}" viewBox="0 0 56 70" stroke="#673548" stroke-width="2" stroke-linejoin="round">
+        ${id !== 2 ? seals[id].map(([source,label])=>`<svg class="medal" role="img" aria-label="${source} · ${label}" viewBox="0 0 56 70" stroke="#673548" stroke-width="2" stroke-linejoin="round">
           <path d="M12 32 5 63l11-5 6 9 6-25 6 25 7-10 10 6-7-32Z" fill="#cb5450"/>
           <path d="M17 39 12 56m28-17 4 16" stroke="#ffd191"/>
           <path d="M28 2l6 4 8 0 3 7 7 5-1 8 2 7-6 5-3 8-8 1-8 4-7-4-9-1-3-8-6-5 2-8-1-8 7-4 3-7 8 0Z" fill="#eda040"/>
@@ -185,7 +154,7 @@ function populate(i){
           <circle cx="28" cy="26" r="16" stroke="#b36031" stroke-width="1.5" fill="#ffb74c"/>
           <path d="m28 12 4.1 8.6 9.7 1.4-7.2 6.7 2 9.2-8.6-4.4-8.6 4.4 2-9.2-7.2-6.7 9.7-1.4Z" fill="#fff8cd" stroke="#9d492e" stroke-width="1.7"/>
           <path d="M12 4q0 8 8 9-8 1-8 9-1-8-9-9 8-1 9-9" fill="#fffef5" stroke="none"/>
-        </svg>` : ""}
+        </svg>`).join('') : ""}
         <a class="coverArt" href="${g.href}" aria-label="打开《${g.title}》作品档案"><span class="photoPair"><img class="underprint" alt="" loading="lazy" src="${underprints[id]}"><img class="print" alt="${g.title}封面" src="${g.src}"></span></a>
         <div class="fileInfo"><a class="fileTitle" href="${g.href}">${g.title}</a><p>${summary}</p></div>
         <button class="putBack" title="收起卡片" aria-label="收起《${g.title}》卡片"></button>
@@ -224,9 +193,32 @@ function bindCord(drawer){
   if(drawer.querySelector('.tab[aria-expanded="true"]'))retract(drawer);
   else drawer.querySelectorAll('.tab').forEach(tab=>tab.click());
  }
- cord.onclick=e=>{if(!dragged||e.detail===0)toggle()};
+ // 点击先把绳子拉到最低点再触发。拖拽已经产生了位移，只需松手回弹。
+ const braid=cord.querySelector('.braid'),star=cord.querySelector('.pullStar');
+ let pressing=false;
+ cord.onclick=async e=>{
+  if((dragged&&e.detail!==0)||pressing||switching)return;
+  if(reduce){toggle();return}
+  pressing=true;
+  const rest=braid.offsetHeight;
+  const low=rest+(cord.offsetWidth<50?24:36);
+  const down=braid.animate([{height:rest+'px'},{height:low+'px'}],
+   {duration:145,easing:'cubic-bezier(.42,0,.62,1)',fill:'forwards'});
+  try{
+   await down.finished;
+   toggle();
+   braid.animate([low,rest-5,rest+2,rest].map((h,i)=>({
+    height:h+'px',offset:[0,.45,.73,1][i],easing:'ease-in-out'
+   })),{duration:410});
+   star.animate({rotate:['0deg','-9deg','5deg','-2deg','0deg']},{duration:480,easing:'ease-out'});
+  }finally{
+   down.cancel();
+   pressing=false;
+  }
+ };
  cord.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return;
+  if(!e.isPrimary||e.button!==0||pressing)return;
+  for(const effect of braid.getAnimations())effect.cancel();
   dragged=false;
   start=e.clientY;
   cord.setPointerCapture(e.pointerId);

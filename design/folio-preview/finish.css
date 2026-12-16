@@ -176,59 +176,127 @@
  #path .hunterScene img:first-child{top:14%}
  #path .hunterScene img+img{width:44%;left:53%}
 }
-/* 封面线稿压在夹口后，保留原始构图比例。 */
-#box .imprint{position:absolute;inset:3px 2% auto;height:calc(var(--pitch) + 4px);overflow:hidden;mix-blend-mode:multiply;opacity:.4;mask-image:linear-gradient(90deg,transparent 7%,#000 32% 72%,transparent 96%)}
-#box .imprint svg{position:absolute;width:clamp(465px,83%,715px);left:50%;translate:-50% 0;top:-2px}
-#box .sheet[data-project="1"] .imprint{opacity:.57}
-#box .slips span:first-child{color:#513c42}
-#box [data-kind=puzzle] .slips span:first-child{background:#ffdc8a}
-#box [data-kind=strategy] .slips span:first-child{background:#b9d5ff}
-#box [data-kind=stealth] .slips span:first-child{background:#ffbaa6}
-#box [data-kind=platform] .slips span:first-child{background:#e1c4f8}
-#box [data-kind=craft] .slips span:first-child{background:#b5edce}
-#box .slips span:nth-child(2){background:#fff7e5}
-#box .slips span:nth-child(3){background:#d8edf0}
-#box .sheet .fileFacts{inset:0 0 auto;display:block;pointer-events:none}
-#box .byline{position:absolute;left:2.6%;top:24px;color:#432f39;font:600 clamp(13px,1.55cqw,16px)/1.25 system-ui}
-@container(width > 760px){
- #box .sheet[data-project="1"] .byline{top:29px}
+/* 袋面右下方的原画压印。锚点跟随原图主体，左右淡出以消除矩形裁切边。 */
+#box .imprint{
+ --w:36%;--right:10%;--anchor:50% 50%;--height:80px;
+ position:absolute;width:var(--w);right:var(--right);top:calc(var(--pitch) - var(--nest) - var(--height) + 4px);
+ height:var(--height);overflow:hidden;mix-blend-mode:multiply;opacity:.36;
+ mask-image:linear-gradient(90deg,transparent,#000 22% 85%,transparent),linear-gradient(transparent,#000 24%);
+ mask-composite:intersect
 }
-#box .job{display:inline-flex;gap:5px;align-items:center;margin-right:10px;white-space:nowrap}
-#box .job svg{
- width:25px;height:25px;box-sizing:border-box;padding:2px;border-radius:50%;border:2px solid #fff0cd;
- outline:1px solid #623a48;fill:none;stroke:#fff9dd;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;
- background:radial-gradient(circle at 25% 10%,#ffffff61,transparent 42%),var(--enamel);
- box-shadow:0 3px 1px #68394266,inset 0 -2px #4020334a
-}
-#box .seal{position:absolute;width:clamp(90px,10.5cqw,111px);right:5%;top:3px;fill:none;color:#a33828;stroke:currentColor;stroke-width:1.35;opacity:.84;rotate:-12deg;font-family:note,system-ui;font-weight:bold;mix-blend-mode:multiply}
-#box .sheet:nth-child(even) .seal{rotate:10deg}
-#box .sheet:first-child .seal{right:9%;top:7px}
+#box .imprint img{display:block;width:100%;max-width:none;height:100%;object-fit:cover;object-position:var(--anchor);filter:url(#pencil)}
+#box [data-project="0"] .imprint{--w:31%;--right:27%;--anchor:50% 8%;--height:83px}
+#box [data-project="0"] .imprint img{object-position:50% 8%;object-fit:cover}
+#box [data-project="1"] .imprint{--w:36%;--right:28%;--anchor:50% 26%;--height:84px;opacity:.5;mask-image:linear-gradient(90deg,transparent 29%,#000 49% 95%,transparent),linear-gradient(transparent,#000 22%)}
+#box [data-project="1"] .imprint img{filter:blur(.48px) url(#pencil)}
+#box [data-project="2"] .imprint{--w:24%;--right:32%;--anchor:50% 50%}
+#box [data-project="3"] .imprint{--w:36%;--right:11%;--anchor:50% 30%}
+#box [data-project="4"] .imprint{--w:27%;--right:2%;--anchor:50% 91%;opacity:.45;mask-image:linear-gradient(90deg,transparent,#000 16% 85%,transparent),linear-gradient(transparent,#000 25%),linear-gradient(120deg,black 0 44%,transparent 54%);mask-composite:intersect}
+#box [data-project="5"] .imprint{--w:38%;--right:15%;opacity:.31}
+#box [data-project="6"] .imprint{--w:26%;--right:27%;--anchor:50% 49%}
+#box [data-project="7"] .imprint{--w:37%;--right:1%;--anchor:50% 22%;top:1px;--height:68px;opacity:.4}
 @container(max-width:760px){
- #box .sheet .imprint{opacity:.35;mask-image:linear-gradient(90deg,transparent 18%,black 44% 69%,transparent 94%)}
- #box .imprint svg{left:53%;top:7px}
- #box .seal{width:85px;right:3%;top:9px}
- #box .sheet:first-child .seal{right:8%;top:13px}
- #box .job{margin-right:6px;gap:4px}
- #box .job svg{width:21px;height:21px}
- #box .byline small{font:12px/1.3 note;color:#5b4147}
-}
-@container(520px < width <= 760px){
- #box .sheet:is([data-project="3"],[data-project="4"]) .byline{top:8px}
+ #box .sheet[data-project] .imprint{width:48%;height:83px;top:calc(var(--pitch) - 85px)}
+ #box [data-project="1"] .imprint{--right:24%}
+ #box .sheet[data-project="7"] .imprint{top:3px;height:72px}
+ #box [data-project="4"] .imprint{--anchor:50% 90%}
 }
 @container(max-width:520px){
- #box .sheet[data-wing=left] .slips{bottom:-7px}
- #box .sheet[data-wing=left]:not([data-project="3"]) .byline{top:18px}
- #box .sheet[data-project="3"] .slips{bottom:-3px}
- #box .byline{left:3.6%;top:12px;display:grid;gap:3px;font-size:12px}
- #box .sheet[data-project="3"] .byline{grid-template-columns:auto auto;gap:5px 0}
- #box .sheet[data-project="3"] .byline small{grid-column:1/-1}
- #box .job{gap:5px}
- #box .job svg{width:19px;height:19px;padding:1px}
- #box .byline small{margin:0;font-size:11px}
- #box .seal{width:77px;right:3%;top:12px}
- #box .sheet:first-child .seal{right:6%;top:21px}
- #box .imprint svg{width:418px;left:53%;top:24px}
- #box .sheet .imprint{mask-image:linear-gradient(90deg,transparent 24%,black 44% 67%,transparent 89%)}
+ #box .sheet[data-project] .imprint{width:57%;right:11%;height:76px;top:calc(var(--pitch) - 76px)}
+ #box .sheet[data-project="0"] .imprint img{object-fit:cover;object-position:50% 4%}
+ #box .sheet[data-project="0"] .imprint{right:21%;width:48%;height:61px;top:calc(var(--pitch) - 62px)}
+ #box .sheet[data-project="1"] .imprint img{filter:blur(.32px) url(#pencil)}
+ #box .sheet[data-project="1"] .imprint{right:34%;width:62%;height:61px;top:calc(var(--pitch) - 66px)}
+ #box .sheet:is([data-project="2"],[data-project="6"]) .imprint{right:31%;height:68px;top:calc(var(--pitch) - 68px)}
+ #box .sheet:is([data-project="4"],[data-project="7"]) .imprint{right:1%;width:53%;top:22px}
+}
+/* 一条从纸背折到正面的织带，职能用固定线色区分。 */
+#box .sheet .folderFace .fileFacts{inset:0 0 auto;display:block;pointer-events:none}
+#box .byline{
+ position:absolute;left:-2px;top:28px;color:#543640;font:clamp(16px,1.83cqw,19px)/1.22 note,serif;
+}
+#box .sheet[data-project="4"] .byline{top:12px}
+#box .sheet[data-project="7"] .byline{top:21px}
+#box .binding{
+ position:relative;width:max-content;transform-origin:0 50%;rotate:-1deg;
+ filter:drop-shadow(0 2px 1px #54303d3b)
+}
+#box .sheet:nth-child(even) .binding{rotate:1deg}
+#box .binding:before{content:"";position:absolute;top:-4px;left:0;width:8px;height:9px;background:#ae795c;clip-path:polygon(0 55%,100% 0,100% 100%,0 100%)}
+#box .weave{
+ display:flex;align-items:center;position:relative;gap:.54em;
+ padding:7px 1.6em 7px 1.25em;white-space:nowrap;
+ background:linear-gradient(90deg,#bf8866,#ffdfac 4px,#fff4d9 10px,#ffe8b3 14px,transparent 19px),
+ repeating-linear-gradient(118deg,#edbf8521 0 1px,transparent 1px 3px),#fff4d7;
+ clip-path:polygon(0 0,100% 0,calc(100% - .58em) 50%,100% 100%,0 100%);
+ border-radius:3px 0 0 3px
+}
+#box .weave:before{content:"";position:absolute;inset:3px .75em 3px 3px;border-block:1px dashed #c28c6699}
+#box .job{color:var(--thread);font-weight:600;letter-spacing:.04em;text-shadow:0 1px #fff}
+#box .job+.job:before{content:"";display:inline-block;vertical-align:middle;width:.23em;height:.23em;rotate:45deg;background:#bb8862;margin-right:.54em}
+#box .job[data-role=lead]{--thread:#98542c}
+#box .job[data-role=plan]{--thread:#266668}
+#box .job[data-role=art]{--thread:#9a4659}
+#box .job[data-role=code]{--thread:#644d85}
+/* 夹在袋口的分类票和资料纸 */
+#box [data-kind=puzzle]{--ticket:#93602c}
+#box [data-kind=strategy]{--ticket:#416694}
+#box [data-kind=stealth]{--ticket:#a64e46}
+#box [data-kind=platform]{--ticket:#73528b}
+#box [data-kind=craft]{--ticket:#397261}
+#box .slips span{color:#5d4241;background:#fffae9;box-shadow:0 1px 0 #936c5d,1px 3px 3px #67343242;border:1px solid #92634f7d}
+#box .slips span:first-child{background:linear-gradient(#fff1,transparent 60%),var(--ticket);color:#fffbed;border:1px solid #4a2b32a3;box-shadow:inset 0 0 0 2px var(--ticket),inset 0 0 0 3px #fff2bf8a,0 1px 0 #522f37,1px 4px 4px #62364050;font-weight:600;padding-left:19px;padding-right:10px}
+#box .slips span:first-child:before{filter:drop-shadow(1px 1px #ffedc1)}
+/* 在纸面上用同色系印泥盖章，一项一枚。 */
+#box .stamps{position:absolute;display:flex;right:2%;top:2px;gap:2px;mix-blend-mode:multiply;color:#99615c}
+#box .seal{width:clamp(76px,9.7cqw,96px);fill:none;stroke:currentColor;stroke-width:1.35;opacity:.81;rotate:-12deg;font-family:note,system-ui;font-weight:600}
+#box .sheet:nth-child(even) .seal{rotate:8deg}
+#box [data-project="0"] .stamps{right:5.2%;top:3px;color:#497576}
+#box [data-project="0"] .seal{width:clamp(73px,8.8cqw,88px)}
+#box .seal+.seal{rotate:9deg;translate:-4px 3px}
+#box [data-project="2"] .stamps{color:#98612c}
+#box [data-project="3"] .stamps{color:#555f89}
+#box [data-project="5"] .stamps{color:#5a7543}
+#box .flag .medal+.medal{left:clamp(22px,3.3cqw,34px);rotate:24deg;top:-10px}
+@container(max-width:900px){
+ #box .byline{font-size:15px}
+ #box .weave{padding:6px 1.25em 6px 1em;gap:.38em}
+ #box .slips span:first-child{padding-inline:15px 7px}
+}
+@container(max-width:760px){
+ #box .byline{top:14px}
+ #box .weave{padding:5px 1.25em 5px 1em}
+ #box .byline small{padding-left:13px}
+ #box .byline small{font:12px/1.2 note;color:#513b44;margin:4px 0 0 3px}
+ #box .seal{width:80px}
+ #box .sheet[data-project="4"] .byline{top:6px}
+ #box [data-project="0"] .stamps{top:7px;right:6%}
+ #box .sheet[data-wing=left] .slips{bottom:-6px}
+ #box .sheet[data-project="3"] .byline{top:6px}
+ #box .sheet[data-project="3"] .byline small{margin-top:2px}
+ #box .flag .medal+.medal{left:clamp(18px,5.8cqw,27px);top:-8px}
+}
+@container(max-width:520px){
+ #box .byline{top:16px;font-size:14px}
+ #box .weave{padding:5px 1.3em 5px 1em;gap:.3em}
+ #box .job+.job:before{margin-right:.3em}
+ #box .byline small{font-size:11px}
+ #box .seal{width:73px}
+ #box .sheet[data-project="4"] .byline{top:7px}
+ #box .sheet[data-project="7"] .byline{top:18px}
+ #box .sheet[data-project="4"] .imprint{height:62px;top:31px}
+ #box [data-project="0"] .stamps{right:2%;top:14px}
+ #box [data-project="0"] .seal{width:clamp(56px,18.5cqw,78px)}
+ #box .sheet[data-project="3"] .slips{bottom:0}
+ #box .sheet[data-project="3"] .byline{top:9px}
+ #box .sheet[data-project="3"] .byline small{margin-top:3px}
+}
+@container(max-width:340px){
+ #box .byline{font-size:13px}
+ #box .sheet[data-project="0"] .byline{top:20px}
+ #box .sheet[data-project="1"] .byline{top:10px}
+ #box .sheet[data-project="1"] .slips{bottom:-2px}
+ #box [data-project="0"] .stamps{top:22px}
 }
 /* 挂星的绳长跟手，坠子保持原来的比例。 */
 #box .inside .cord{
@@ -258,32 +326,22 @@
  #box .pullStar b{font-size:10px}
  #box .cord .braid{width:6px}
 }
-#box .sheet[data-project="1"] .seal{top:1px;right:1.65%;rotate:-8deg;width:clamp(76px,9cqw,93px)}
-#box .sheet[data-project="1"] .seal text:nth-child(2){translate:0 -2px}
-#box .sheet[data-project="5"] .seal{right:3%;top:0}
-/* 首页入口与标题的星光和笔触呼应。 */
-#hero .startLinks{gap:16px;align-items:center}
+/* 入口沿用题字的细线和衬线字。 */
+#hero .startLinks{gap:clamp(20px,2.6vw,36px);align-items:center}
 #hero .startLinks :is(a,button){
- --trim:#edc799;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
- padding:8px 19px 8px 14px;color:#fff7de;background:linear-gradient(160deg,#a65e71,#71445f);
- border:1.6px solid #733f54;border-radius:12px 24px 12px 24px;box-shadow:0 3px #62394e,0 6px 10px #82434c26;
- font:18px note,serif;letter-spacing:.045em;white-space:nowrap;transition:translate .22s,box-shadow .22s;transform:none
+ position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:15px;
+ background:transparent;box-shadow:none;border:0;border-radius:0;padding:10px 1px;
+ color:#714456;font:500 clamp(16px,1.4vw,20px)/1.5 'Songti SC',SimSun,serif;letter-spacing:.13em;
+ transition:color .25s;transform:none
 }
-#hero .startLinks button{--trim:#cd8882;background:linear-gradient(130deg,#fffcf3,#ffe9d6);color:#723f55;box-shadow:0 3px #bb8182,0 6px 10px #82434c20;border-color:#975769}
-#hero .startLinks :is(a,button):before{content:"";position:absolute;inset:3px;border:1px solid var(--trim);border-radius:9px 21px 9px 21px;opacity:.76}
-#hero .startLinks :is(a,button):after{content:"✦";position:absolute;right:-4px;top:-8px;font:19px Georgia;color:#ffdc95;-webkit-text-stroke:.8px #98596a;transition:rotate .4s}
-#hero .startLinks svg{width:32px;height:30px;transition:transform .28s;rotate:-7deg}
-#hero .startLinks :is(a,button):is(:hover,:focus-visible){translate:0 -3px}
-#hero .startLinks :is(a,button):is(:hover,:focus-visible) svg{transform:rotate(12deg) translateY(-3px)}
-#hero .startLinks :is(a,button):hover:after{rotate:90deg}
-#hero .startLinks :is(a,button):active{translate:0 2px;box-shadow:none}
-@media(max-width:1080px){
- #hero .startLinks{gap:11px}
- #hero .startLinks :is(a,button){font-size:15px;gap:5px;padding:8px 14px 8px 11px}
- #hero .startLinks svg{width:25px;height:24px}
-}
-@media(max-width:360px){
- #hero .startLinks :is(a,button){font-size:14px;padding-inline:10px}
+#hero .startLinks :is(a,button):before{content:"";position:absolute;inset:auto 1px 3px 0;height:1px;background:linear-gradient(90deg,#965869,#bb8769);transform-origin:left;transition:scale .28s}
+#hero .startLinks :is(a,button):after{content:"";width:21px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:skewX(44deg);margin-right:4px;transition:translate .28s}
+#hero .startLinks :is(a,button):is(:hover,:focus-visible){color:#993e55}
+#hero .startLinks :is(a,button):is(:hover,:focus-visible):after{translate:5px 0}
+#hero .startLinks :is(a,button):is(:hover,:focus-visible):before{scale:1.05 1}
+@media(max-width:700px){
+ #hero .startLinks :is(a,button){gap:9px;font-size:15px;letter-spacing:.08em}
+ #hero .startLinks :is(a,button):after{width:16px;height:5px}
 }
 /* 烟灰蛸带着气泡下潜，回程时从气泡里游出来。 */
 #path .tideToggle{display:grid;justify-items:center;position:relative;border:none;margin:0 auto;padding:0 0 8px;background:none;color:#ffedbf;font:18px/1.35 note;letter-spacing:.1em;touch-action:manipulation}
