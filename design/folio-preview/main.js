@@ -17,7 +17,7 @@ let current=0;
 const groups=[[0,1,2,3,4,5,6,7],[0,2,3,4,5,6],[0,1,2,3,6,7],[4]], lists=[groups[0],[0,1,3,5],[2]];
 const names=['展示柜','2026','2025'];
 $('.rail').innerHTML='<button class="railSurface" title="收起当前抽屉" aria-label="收起当前抽屉"></button>'+['全部作品','策划作品','游戏美术','独立开发'].map((n,i)=>'<button class="filter" aria-pressed="'+(!i)+'">'+n+'</button>').join('');
-$('#drawers').innerHTML=names.map((n,i)=>'<div class="drawer"><div class="inside" inert><button class="cord"></button><div class="tabs"></div></div><button class="face" aria-expanded="false">'+n+'</button></div>').join('');
+$('#drawers').innerHTML=names.map((n,i)=>'<div class="drawer"><div class="inside" inert><button class="cord" type="button"><span class="braid" aria-hidden="true"></span><span class="pullStar" aria-hidden="true"><svg viewBox="0 0 68 92" stroke-width="2.2" stroke="#653b49" stroke-linejoin="round"><path d="M26 66L20 89l12-8 3 7 5-9 10 4-7-20" fill="#ba6566"/><path d="M28 71l-3 11m14-12 5 9" stroke="#ffe5aa"/><circle cx="34" cy="9" r="7" fill="#76bbbc"/><circle cx="32" cy="7" r="2" stroke="none" fill="#fff5ce"/><path d="M31 16v7m6-7v7" stroke-width="3"/><path d="M29 22Q34 14 39 22l7 12 14 3q9 2 3 10L53 58l1 14q0 8-8 5l-12-6-13 6q-8 3-7-6l1-13L5 47q-6-8 3-10l14-3Z" fill="#db8b46"/><path d="M29 19Q34 11 39 19l7 12 14 3q9 2 3 10L53 55l1 14q0 8-8 5l-12-6-13 6q-8 3-7-6l1-13L5 44q-6-8 3-10l14-3Z" fill="var(--gold)"/><path d="M10 39l15-4 8-13" fill="none" stroke="#fff8cd" stroke-width="4" stroke-linecap="round"/><circle cx="54" cy="40" r="2" fill="#fff8cd" stroke="none"/></svg><b></b></span></button><div class="tabs"></div></div><button class="face" aria-expanded="false">'+n+'</button></div>').join('');
 const drawers=[...document.querySelectorAll('.drawer')];
 const entries=[
  ['为不会跳跃的骑士搭路，轮流跨过错位的故事。','六人团队','制作人 · 策划 · 美术','物理解谜','三教杯 · 最佳演出奖、优胜奖','我规划游戏的整体流程，设计最后一关，写了全部剧情和角色对白。前面关卡的具体设计由关卡策划负责。我也参与了程序与美术制作，负责风格审核、项目排期、版本整合、问题修复和上传。'],
@@ -33,25 +33,73 @@ const originalFiles=window.portfolioData.games;
 // 页签在各自纸面内独立定位，不随抽卡、筛选或排序左右翻转。
 const fileLayout=[[9,51],[65,3],[93,14],[77,6],[23,54],[6,53],[92,18],[70,3]];
 const awards=['最佳演出奖 · 优胜奖','国赛一等奖','TapTap 年度参展入选','GGJ 现场人气第一','','省赛三等奖','优胜奖',''];
-// 每个项目在文件夹上留一幅单色边饰，沿纸边裁切。
-// 以 150 × 86 的印框截取项目原画。只对印框使用铅笔描边，保留原稿。
-const imprints=[
- ['folio-preview/p3.webp',152,11,-2,36],
- ['folio-preview/p2.webp',84,34,3,64],
- [null,280,-16,-9,32],
- [null,256,-92,-65,64],
- [null,220,18,-47,82],
- [null,224,33,-40,33],
- ['../dist/assets/games/evidence/arsenal-goblin-v35.webp',136,7,-14,29],
- ['../dist/assets/games/evidence/light-art-1.webp',276,-95,-25,80]
-];
-function folderPrint(id,cover){
- const [src,width,x,y,center]=imprints[id];
- return `<div class="imprint" aria-hidden="true" style="--print-x:${center}%">
-  <img alt="" src="${src||cover}" style="width:${width/1.5}%;left:${x/1.5}%;top:${y/0.86}%;filter:${id===1?'grayscale(1)':'url(#pencil)'}">
- </div>`;
+// 每幅封面使用同一张横向画纸，图案基于各项目的角色、玩法与场景。
+const gameArt='../dist/assets/games/';
+function sketch(file,x,y,width,height,ink=false){
+ const src=file.startsWith('p')?'folio-preview/'+file:gameArt+file;
+ return `<image href="${src}.webp" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="xMidYMin meet" filter="${ink?'grayscale(1)':'url(#pencil)'}"/>`;
 }
-
+function motif(d){return '<path d="'+d+'"/>'}
+function wheel(x,y,r,teeth=10){
+ let spokes='';
+ for(let i=0;i<teeth;i++)spokes+=`<path transform="rotate(${360*i/teeth})" d="M0 -5V-${r}m-4 0v7h8v-7"/>`;
+ return `<g transform="translate(${x} ${y})"><circle r="${r}"/><circle r="${r-6}"/><circle r="5"/>${spokes}</g>`;
+}
+const artwork=[
+ motif('M0 94Q165 2 278 69T640 54M0 65Q84 96 167 85M154 40h40m-21-8h60M430 27h98m-60-8h29M416 67l133-9 74 9M232 81l215-16m-218 9 218-16m-197 14v27m38-30v30m100-37v39m28-42v42M489 37q8-9 14-1 5-9 12-8M534 47q5-7 11-2 4-6 9-5')+
+ sketch('p5',155,10,79,105)+sketch('p3',276,15,106,180)+sketch('p4',416,23,70,125),
+ motif('M2 61l78-31 83 31H2m23 5h120M48 71v31M59 71v30M108 71v30M119 71v30M488 54h139l-70-26-69 26m20 5h93M520 63v44M530 63v44M578 63v44M588 63v44')+
+ sketch('p0',160,4,166,110,true)+sketch('p1',350,3,145,110,true)+sketch('p2',267,9,97,166,true),
+ motif('M65 78h89V39h29V24h72m116 66h61V51h34V35h79m-358 9v-9h25l9 10h36v42h-70zM187 87l12-33h67l-9 33M413 22l17 61 8-19 14 18 8-6-14-17 18-1zM111 43h11v11h-11zM491 73h14V59h-14zM144 67h8v-8h-8z')+
+ sketch('folder',268,11,285,162).replace('<image','<image style="clip-path:inset(0 58% 50% 0) fill-box"'),
+ motif('M43 84h546M168 84V39h40M185 39V18l-21 21h43l-22-21M176 84h17M217 73l-6-22q-1-9 12-4l7 11h95l6-12q13-5 10 7l-5 20zM224 47v-9q0-12 15-12h71q17 0 17 13v10M274 27v29M225 74v9m99-9v9M364 83V66h28v17m-19-17q-19-29-5-27 7 2 10 25 9-34 17-23 5 7-17 25M399 35h52v37h-52zM404 67l15-18 12 11 8-8 9 11M249 17h61M202 14l7 8 8-8')+
+ sketch('nothing',333,-72,235,133).replace('<image','<image style="clip-path:inset(55% 8% 0 49%) fill-box" transform="translate(15 25)"'),
+ motif('M29 86h109V61h22V48h9v19h31V36h17v28h19V42h25v40h192V58h41V42h31v19h37V49h8v33h64M292 48l-24 46m24-46 24 46M343 30h52M350 24h20M241 25l3 9 8 2-8 2-3 9-2-9-9-2 9-2z')+
+ wheel(292,48,42,12)+sketch('rabbit',350,-22,197,112).replace('<image','<image style="clip-path:inset(34% 62% 0 0) fill-box"'),
+ motif('M0 81h640M196 81Q245 24 342 24T489 81M250 81Q270 39 341 39T437 81M200 69Q338-51 486 70M259 21v16m49-31v21m42-22v20m41-15v19m43-5v18M410 49l53-31 51 31h-104m15 4v28m69-29v29m-42-2V60h13v19M224 93h82m22 7h94m-26-9h91')+
+ sketch('jiangnan',165,-29,235,132).replace('<image','<image style="clip-path:inset(26% 70% 0 0) fill-box"'),
+ wheel(155,65,31,8)+wheel(475,47,40,9)+wheel(532,76,20,7)+
+ motif('M93 87h482M76 66l19-17v21l21-16v26m406-45h38V19h15v36')+
+ ['goblin','slime','troll','skeleton'].map((name,i)=>sketch('evidence/arsenal-'+name+'-v35',191+62*i,i===1?35:10,79,87)).join(''),
+ motif('M26 81l112-44 42 20 46-33 70 52 122 9 54-39 24 12 71-34 66 54M474 12l2 9 9 3-9 2-2 9-3-9-9-2 9-3z')+
+ sketch('evidence/light-comic-1-1',207,4,175,92,true)+sketch('evidence/light-comic-1-2',373,8,146,89,true)
+];
+function folderPrint(id){
+ return `<div class="imprint" aria-hidden="true"><svg viewBox="0 0 640 112" fill="none" stroke="#512e3d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">${artwork[id]}</svg></div>`;
+}
+// 颜色跟随职责和玩法分类，排序、年份和筛选都不改变它们。
+const rolePins={
+ lead:['#b96921','M4 10l3 11h14l3-11-6 4-4-9-4 9zM8 24h12'],
+ plan:['#286c80','M7 4h14v20H7zM11 10h6m-6 4h6m-6 4h3M4 9h4m-4 6h4m-4 5h4'],
+ art:['#ac475f','M5 22l2-6L19 4l5 5-12 12-7 1zM15 8l5 5M7 16l5 5'],
+ code:['#6554a4','M9 8l-6 6 6 6m10-12 6 6-6 6M16 5l-4 18']
+};
+function pins(role){
+ return role.split(/\s*[·&]\s*/).map(text=>{
+  const kind=/制作人|队长/.test(text)?'lead':/策/.test(text)?'plan':/开发/.test(text)?'code':'art';
+  const [color,path]=rolePins[kind];
+  return `<span class="job" style="--enamel:${color}"><svg aria-hidden="true" viewBox="0 0 28 28"><path d="${path}"/></svg>${text}</span>`;
+ }).join('');
+}
+const categories=['puzzle','strategy','stealth','puzzle','platform','craft','craft','platform'];
+const seals=[
+ ['三 教 杯','最佳演出奖','优胜奖'],['国 赛','一等奖',''],['TapTap','年度参展','入选'],
+ ['GGJ','人气第一','北京 ACG 站'],null,['省 赛','三等奖',''],['腾 讯','优胜奖',''],null
+];
+function stamp(id,key,credits){
+ if(!seals[id])return '';
+ const [top,main,lower]=seals[id];
+ return `<svg class="seal" role="img" aria-label="${awards[id]}" viewBox="0 0 108 108">
+ <title>${credits.join(' · ')||awards[id]}</title>
+ <circle cx="54" cy="54" r="51" stroke-width="3.4"/><circle cx="54" cy="54" r="46"/>
+ <path id="${key}-arc" d="M16 54a38 32 0 0 1 76 0" stroke="none"/>
+ <path d="M16 38h76M16 64h76M21 72q8 14 22 17m44-17Q79 86 65 89"/>
+ <g fill="currentColor" stroke="none" text-anchor="middle">
+  <text font-size="13"><textPath href="#${key}-arc" startOffset="50%">✦ ${top} ✦</textPath></text>
+  <text x="54" y="58" font-size="${main.length>4?15:19}">${main}</text>
+  <text x="54" y="80" font-size="${id===3?10:13}">${lower||'★'}</text>
+ </g></svg>`;
+}
 // 在纸张自身的坐标系中画出从左边缘经页签到右边缘的一条连续曲线。
 // 只观察宽度和页签尺寸，抽卡和收柜动画不参与轮廓计算。
 function traceFolder(edge){
@@ -105,6 +153,7 @@ function populate(i){
   // 纸页和页签按项目定位。卡片在各自的袋口独立升起。
   s.className='sheet';
   s.dataset.project=id;
+  s.dataset.kind=categories[id];
   s.style.setProperty('--lean',[-.35,.25,-.4,.16,.45,-.23,.34,-.19][id]+'deg');
   s.style.setProperty('--card-x',x+'%');
 
@@ -116,14 +165,14 @@ function populate(i){
   s.innerHTML=`
     <div class="folderFace">
       <svg class="paperRim" aria-hidden="true"><path/><path class="tone"/><path class="rimLight"/></svg>
-      ${folderPrint(id,g.src)}
+      ${folderPrint(id)}
       <div class="edge">
         <button class="tab" aria-controls="${key}"><img alt="" src="${g.src}"><span>${g.title}</span><b aria-hidden="true"></b></button>
         <div class="slips"><span>${genre}</span><span>${info[1]}</span><span>${platform}</span></div>
       </div>
       <div class="fileFacts">
-        <div class="byline">${role}<small>${info[1]} · ${platform}</small></div>
-        <div class="honors" title="${credits.join(' · ')}">${awards[id]}</div>
+        <div class="byline">${pins(role)}<small>${info[1]} · ${platform}</small></div>
+        ${stamp(id,key,credits)}
       </div>
     </div>
     <div class="pocket">
@@ -163,6 +212,7 @@ function refreshCord(drawer){
  const cord=drawer.querySelector('.cord');
  const hasCards=drawer.querySelector('.tab[aria-expanded="true"]');
  cord.dataset.action=hasCards?'收卡':'出卡';
+ cord.querySelector('b').textContent=cord.dataset.action;
  cord.title=hasCards?'收起全部卡片':'抽出全部卡片';
  cord.setAttribute('aria-label',cord.title);
 }
@@ -281,10 +331,23 @@ function memoryNode([date,title,caption],index){
  return item;
 }
 moments.append(memoryNode(events[0],0));
-tideToggle.onclick=()=>{
+let swimming=false;
+tideToggle.onclick=async()=>{
+ if(swimming)return;
+ swimming=true;
  const expand=tideToggle.getAttribute('aria-expanded')!=='true';
  tideToggle.setAttribute('aria-expanded',expand);
- tideToggle.querySelector('span').textContent=expand?'收起时间线':'展开完整时间线';
+ tideToggle.querySelector('.diveLabel').textContent=expand?'收起时间线':'展开完整时间线';
+ if(!reduce){
+  const swimmer=tideToggle.querySelector('.dive');
+  const dive=swimmer.animate([
+   {transform:'translateY(0)'},
+   {transform:expand?'translateY(17px) rotate(8deg)':'translateY(-26px) rotate(-10deg)',offset:.67},
+   {transform:'translateY(0)'}
+  ],{duration:490,easing:'ease-in-out'});
+  await dive.finished.catch(()=>{});
+ }
+ swimming=false;
  if(expand){
   moments.append(...events.slice(1).map((event,i)=>memoryNode(event,i+1)));
   moments.children[1].scrollIntoView({behavior:reduce?'instant':'smooth',block:'nearest'});
@@ -334,7 +397,3 @@ document.addEventListener('click',e=>{
  present('<small>个人原创企划　 /　A PERCH IN THE SEA</small><h2>湖中栖木</h2><p>我从初中开始构思这个故事。首页里坠落的石女，正随着黄金之神体内倾泻而出的海水，再次落向深海。</p><h3>阿瓦隆 · 两次回到原路</h3><p>第一次来到悬崖，石女只能落到低处绕路。学会二段跳后，她就能从对岸跳回来。再过一段时间，泥地里的灌木长成巨树，通往上层雨林的路才会出现。</p><a href="folio-preview/p7.webp" target="_blank"><img alt="阿瓦隆地图规划" src="folio-preview/p7.webp"></a><h3>概念动态分镜 · 初剪</h3><p>个人概念策划，尚未制作成可玩游戏。部分概念图和分镜画面使用 AI 辅助制作。</p><video controls playsinline preload="none" src="folio-preview/c2.mp4"></video>');
  }
 });
-const octo=document.createElement('button');octo.className='littleFriend';octo.ariaLabel='和小章鱼打招呼';octo.innerHTML='<img src="../dist/assets/octopus.png" alt="">';
-$('#path').append(octo);
-octo.onclick=()=>{if(!reduce)octo.animate([{transform:'rotate(0)'},{transform:'translate(-38px,-45px) rotate(-30deg)'},{transform:'rotate(12deg)'},{transform:'rotate(0)'}],{duration:850})};
-
